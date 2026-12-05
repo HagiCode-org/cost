@@ -3,15 +3,7 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import {
-  collectPlaceholderDifferences,
-  collectPlaceholders,
-  collectScalarPaths,
-  difference,
-  readYamlLocaleFile,
-  resolveHagi18nConfig,
-  walkYamlFiles,
-} from "@hagicode/hagi18n"
+import { collectPlaceholderDifferences, collectPlaceholders, collectScalarPaths, difference, readYamlLocaleFile, resolveHagi18nConfig, walkYamlFiles } from "@hagicode/hagi18n"
 
 const DEFAULT_GENERATED_ROOT = "src/i18n/generated-locales"
 
@@ -125,14 +117,9 @@ function compareDocumentShape(baseDocument, localeDocument, locale, relativeFile
     issues.push(`[${locale}] ${relativeFilePath} extra key: ${keyPath}`)
   })
 
-  const placeholderIssues = collectPlaceholderDifferences(
-    collectPlaceholders(baseDocument.data),
-    collectPlaceholders(localeDocument.data),
-  )
+  const placeholderIssues = collectPlaceholderDifferences(collectPlaceholders(baseDocument.data), collectPlaceholders(localeDocument.data))
   placeholderIssues.forEach((issue) => {
-    issues.push(
-      `[${locale}] ${relativeFilePath} placeholder mismatch at ${issue.path}: expected ${JSON.stringify(issue.expected)}, got ${JSON.stringify(issue.actual)}`,
-    )
+    issues.push(`[${locale}] ${relativeFilePath} placeholder mismatch at ${issue.path}: expected ${JSON.stringify(issue.expected)}, got ${JSON.stringify(issue.actual)}`)
   })
 
   return issues
@@ -141,10 +128,7 @@ function compareDocumentShape(baseDocument, localeDocument, locale, relativeFile
 async function readLocaleDocuments(config, locale, relativeFilePaths) {
   const documents = new Map()
   for (const relativeFilePath of relativeFilePaths) {
-    documents.set(
-      relativeFilePath,
-      await readYamlLocaleFile(config.localesRoot, locale, relativeFilePath),
-    )
+    documents.set(relativeFilePath, await readYamlLocaleFile(config.localesRoot, locale, relativeFilePath))
   }
   return documents
 }
@@ -242,12 +226,7 @@ async function findGeneratedJsonFiles(directory, prefix = "") {
 }
 
 async function checkResources(expected) {
-  const expectedFiles = new Map(
-    expected.resources.map((resource) => [
-      path.posix.join(resource.locale, resource.relativeFilePath),
-      resource.content,
-    ]),
-  )
+  const expectedFiles = new Map(expected.resources.map((resource) => [path.posix.join(resource.locale, resource.relativeFilePath), resource.content]))
   const existingFiles = await findGeneratedJsonFiles(expected.generatedRoot)
   const issues = []
 
@@ -306,14 +285,10 @@ async function main() {
   const options = parseArgs(process.argv.slice(2))
   const result = await generateI18nResources(options)
   const action = result.checked ? "validated" : "generated"
-  console.log(
-    `i18n resources ${action}: ${result.resourceCount} files for ${result.locales.length} locales (${result.namespaces.join(", ")})`,
-  )
+  console.log(`i18n resources ${action}: ${result.resourceCount} files for ${result.locales.length} locales (${result.namespaces.join(", ")})`)
 }
 
-const isDirectRun = process.argv[1]
-  ? fileURLToPath(import.meta.url) === path.resolve(process.argv[1])
-  : false
+const isDirectRun = process.argv[1] ? fileURLToPath(import.meta.url) === path.resolve(process.argv[1]) : false
 
 if (isDirectRun) {
   main().catch((error) => {

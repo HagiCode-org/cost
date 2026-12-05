@@ -1,10 +1,6 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
-import {
-  costFeatureShowcaseGalleryManifest,
-  costFeatureShowcasePanelOrder,
-  getCostFeatureShowcaseContent,
-} from "@/features/home/content/cost-feature-showcase-content"
+import { costFeatureShowcaseGalleryManifest, costFeatureShowcasePanelOrder, getCostFeatureShowcaseContent } from "@/features/home/content/cost-feature-showcase-content"
 import i18n from "@/i18n/config"
 
 describe("cost feature showcase content", () => {
@@ -15,9 +11,7 @@ describe("cost feature showcase content", () => {
 
     for (const [group, manifest] of Object.entries(costFeatureShowcaseGalleryManifest)) {
       for (const entry of manifest) {
-        expect(`/img/home/interesting/${group}/${entry.fileName}`).toMatch(
-          /^\/img\/home\/interesting\/(dungeons|heroes)\/.+\.(avif|webp)$/,
-        )
+        expect(`/img/home/interesting/${group}/${entry.fileName}`).toMatch(/^\/img\/home\/interesting\/(dungeons|heroes)\/.+\.(avif|webp)$/)
       }
     }
   })
@@ -30,9 +24,7 @@ describe("cost feature showcase content", () => {
     const enContent = getCostFeatureShowcaseContent(i18n.t.bind(i18n))
 
     expect(zhContent.section.title).toBe("HagiCode 三大核心能力")
-    expect(enContent.section.title).toBe(
-      "The three core Hagicode capabilities",
-    )
+    expect(enContent.section.title).toBe("The three core Hagicode capabilities")
 
     for (const manifest of Object.values(costFeatureShowcaseGalleryManifest)) {
       const zhAssets = manifest.map((entry) => i18n.getFixedT("zh-CN")(entry.altKey))

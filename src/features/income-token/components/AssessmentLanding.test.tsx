@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 import i18n from "@/i18n/config"
 import * as regionModule from "@/lib/region"
@@ -38,11 +38,7 @@ describe("AssessmentLanding currency flow", () => {
   })
 
   it("restores USD state from URL query parameters", () => {
-    window.history.replaceState(
-      {},
-      "",
-      "/?region=cn-mainland&currency=USD&incomePreset=55&income=55&city=tier1&model=gpt-5&multiplier=5&dailyTokens=100",
-    )
+    window.history.replaceState({}, "", "/?region=cn-mainland&currency=USD&incomePreset=55&income=55&city=tier1&model=gpt-5&multiplier=5&dailyTokens=100")
 
     renderWithProviders(<AssessmentLanding />)
 
@@ -68,11 +64,7 @@ describe("AssessmentLanding currency flow", () => {
 
   it("lets explicit region drive fallback defaults while preserving valid explicit form values", async () => {
     vi.restoreAllMocks()
-    window.history.replaceState(
-      {},
-      "",
-      "/?region=international&currency=EUR&incomePreset=55&income=55&city=tier1&model=gpt-5-mini&multiplier=5&dailyTokens=100",
-    )
+    window.history.replaceState({}, "", "/?region=international&currency=EUR&incomePreset=55&income=55&city=tier1&model=gpt-5-mini&multiplier=5&dailyTokens=100")
 
     renderWithProviders(<AssessmentLanding />)
 
@@ -93,10 +85,14 @@ describe("AssessmentLanding currency flow", () => {
     renderWithProviders(<AssessmentLanding />)
 
     expect(
-      screen.getByRole("option", { name: /OpenAI · GPT-5.4 mini · Previous-generation lightweight coding model.*OpenAI API Pricing/ }),
+      screen.getByRole("option", {
+        name: /OpenAI · GPT-5.4 mini · Previous-generation lightweight coding model.*OpenAI API Pricing/,
+      }),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole("option", { name: /DeepSeek · DeepSeek-V4.1-Flash · Off-peak, cache miss.*DeepSeek Models & Pricing/ }),
+      screen.getByRole("option", {
+        name: /DeepSeek · DeepSeek-V4.1-Flash · Off-peak, cache miss.*DeepSeek Models & Pricing/,
+      }),
     ).toBeInTheDocument()
   })
 
@@ -113,11 +109,7 @@ describe("AssessmentLanding currency flow", () => {
   })
 
   it("canonicalizes legacy model query parameters and writes back canonical IDs", async () => {
-    window.history.replaceState(
-      {},
-      "",
-      "/?region=cn-mainland&currency=CNY&incomePreset=26&income=26&city=tier1&model=deepseek-v4-flash&multiplier=5&dailyTokens=100",
-    )
+    window.history.replaceState({}, "", "/?region=cn-mainland&currency=CNY&incomePreset=26&income=26&city=tier1&model=deepseek-v4-flash&multiplier=5&dailyTokens=100")
 
     renderWithProviders(<AssessmentLanding />)
 
@@ -129,11 +121,7 @@ describe("AssessmentLanding currency flow", () => {
   })
 
   it("keeps historical MiniMax links on their matching legacy model", async () => {
-    window.history.replaceState(
-      {},
-      "",
-      "/?region=cn-mainland&currency=CNY&incomePreset=26&income=26&city=tier1&model=minimax-m2-5&multiplier=5&dailyTokens=100",
-    )
+    window.history.replaceState({}, "", "/?region=cn-mainland&currency=CNY&incomePreset=26&income=26&city=tier1&model=minimax-m2-5&multiplier=5&dailyTokens=100")
 
     renderWithProviders(<AssessmentLanding />)
 

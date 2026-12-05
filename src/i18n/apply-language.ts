@@ -1,10 +1,4 @@
-import i18n, {
-  getResolvedLanguage,
-  persistLanguagePreference,
-  resolveSupportedLanguage,
-  syncLanguageQueryParam,
-  type SupportedLanguage,
-} from "@/i18n/config"
+import i18n, { getResolvedLanguage, persistLanguagePreference, resolveSupportedLanguage, syncLanguageQueryParam, type SupportedLanguage } from "@/i18n/config"
 import { injectAllSchemas } from "@/lib/seo/schema-generator"
 import { updateSEO } from "@/lib/seo/utils"
 import { setLocale, type AppDispatch } from "@/lib/store"

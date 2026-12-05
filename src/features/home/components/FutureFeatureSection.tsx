@@ -25,9 +25,7 @@ export function FutureFeatureSection({ items }: FutureFeatureSectionProps) {
           <h2 id="roadmap-title" className="display-type text-4xl font-semibold sm:text-5xl">
             {t("futureFeatures.sectionTitle")}
           </h2>
-          <p className="text-base leading-8 text-muted-foreground sm:text-lg">
-            {t("futureFeatures.sectionDescription")}
-          </p>
+          <p className="text-base leading-8 text-muted-foreground sm:text-lg">{t("futureFeatures.sectionDescription")}</p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {items.map((item) => (

@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 import { HomePage } from "./HomePage"
 import i18n from "@/i18n/config"
@@ -33,9 +33,16 @@ describe("HomePage", () => {
   it("switches the page copy to English", async () => {
     renderWithProviders(<HomePage />)
 
-    fireEvent.change(screen.getByRole("combobox", { name: "选择语言" }), { target: { value: "en-US" } })
+    fireEvent.change(screen.getByRole("combobox", { name: "选择语言" }), {
+      target: { value: "en-US" },
+    })
 
-    expect(await screen.findByRole("heading", { level: 1, name: /Calculate whether the Agent era makes you replaceable/i })).toBeInTheDocument()
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: /Calculate whether the Agent era makes you replaceable/i,
+      }),
+    ).toBeInTheDocument()
     expect(screen.getByRole("heading", { level: 3, name: "Smart" })).toBeInTheDocument()
     expect(screen.getByRole("heading", { level: 3, name: "Efficient" })).toBeInTheDocument()
     expect(screen.getByRole("heading", { level: 3, name: "Interesting" })).toBeInTheDocument()
@@ -44,23 +51,17 @@ describe("HomePage", () => {
   it("keeps China-mainland city labels after switching the UI language", async () => {
     renderWithProviders(<HomePage />)
 
-    fireEvent.change(screen.getByRole("combobox", { name: "选择语言" }), { target: { value: "en-US" } })
+    fireEvent.change(screen.getByRole("combobox", { name: "选择语言" }), {
+      target: { value: "en-US" },
+    })
 
     expect(await screen.findByText(/Current default region: China mainland/)).toBeInTheDocument()
-    expect(
-      screen.getByRole("option", { name: "Beijing / Shanghai / Shenzhen / Guangzhou" }),
-    ).toBeInTheDocument()
-    expect(
-      screen.queryByRole("option", { name: /Global tier 1 metro/ }),
-    ).not.toBeInTheDocument()
+    expect(screen.getByRole("option", { name: "Beijing / Shanghai / Shenzhen / Guangzhou" })).toBeInTheDocument()
+    expect(screen.queryByRole("option", { name: /Global tier 1 metro/ })).not.toBeInTheDocument()
   })
 
   it("hydrates the form from query parameters", () => {
-    window.history.replaceState(
-      {},
-      "",
-      "/?incomePreset=40&income=40&city=tier2&model=deepseek-v4-flash&multiplier=3&dailyTokens=120"
-    )
+    window.history.replaceState({}, "", "/?incomePreset=40&income=40&city=tier2&model=deepseek-v4-flash&multiplier=3&dailyTokens=120")
 
     renderWithProviders(<HomePage />)
 
@@ -127,16 +128,10 @@ describe("HomePage", () => {
     })
 
     expect(await screen.findByText("获得新称号")).toBeInTheDocument()
-    await waitFor(() =>
-      expect(localStorage.getItem("cost-special-titles")).toContain("craftsman-spirit")
-    )
+    await waitFor(() => expect(localStorage.getItem("cost-special-titles")).toContain("craftsman-spirit"))
 
     cleanup()
-    window.history.replaceState(
-      {},
-      "",
-      "/?incomePreset=26&income=26&city=tier1&model=gpt-5&multiplier=5&dailyTokens=0"
-    )
+    window.history.replaceState({}, "", "/?incomePreset=26&income=26&city=tier1&model=gpt-5&multiplier=5&dailyTokens=0")
 
     renderWithProviders(<HomePage />)
 
@@ -149,12 +144,8 @@ describe("HomePage", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "复制当前页面链接" }))
 
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
-      expect.stringContaining("lang=zh-CN")
-    )
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
-      expect.stringContaining("theme=light")
-    )
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(expect.stringContaining("lang=zh-CN"))
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(expect.stringContaining("theme=light"))
     expect(await screen.findByRole("button", { name: "复制当前页面链接" })).toHaveTextContent("链接已复制")
   })
 
@@ -183,9 +174,7 @@ describe("HomePage", () => {
 
     expect(showcase).not.toBeNull()
     const showcaseElement = showcase as HTMLElement
-    expect(
-      showcaseElement.compareDocumentPosition(notice) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy()
+    expect(showcaseElement.compareDocumentPosition(notice) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 
     const showcaseScope = within(showcaseElement)
     expect(showcaseScope.getByRole("heading", { level: 3, name: "智能" })).toBeInTheDocument()

@@ -1,5 +1,5 @@
 import { fireEvent, render } from "@testing-library/react"
-import { beforeAll, beforeEach, describe, expect, it } from "vitest"
+import { beforeAll, beforeEach, describe, expect, it } from "vite-plus/test"
 
 import { LinkHagicode } from "./link-hagicode"
 import { installGaEventTracking } from "@hagicode/hagilight-core/analytics-events"

@@ -29,27 +29,15 @@ function hasExactZeroTokenInput(rawInput: SpecialTitleInput) {
 }
 
 function matchesPromptAlchemist({ rawInput }: SpecialTitleRuleContext) {
-  return (
-    hasValidPositiveTokenInput(rawInput) &&
-    (rawInput.performanceMultiplier ?? 0) >= 6 &&
-    (rawInput.dailyTokenUsageM ?? 0) <= 20
-  )
+  return hasValidPositiveTokenInput(rawInput) && (rawInput.performanceMultiplier ?? 0) >= 6 && (rawInput.dailyTokenUsageM ?? 0) <= 20
 }
 
 function matchesAllInOperator({ rawInput }: SpecialTitleRuleContext) {
-  return (
-    hasValidPositiveTokenInput(rawInput) &&
-    (rawInput.dailyTokenUsageM ?? 0) >= 150 &&
-    (rawInput.performanceMultiplier ?? 0) >= 3
-  )
+  return hasValidPositiveTokenInput(rawInput) && (rawInput.dailyTokenUsageM ?? 0) >= 150 && (rawInput.performanceMultiplier ?? 0) >= 3
 }
 
 function matchesMinimalistRunner({ rawInput }: SpecialTitleRuleContext) {
-  return (
-    hasValidPositiveTokenInput(rawInput) &&
-    (rawInput.dailyTokenUsageM ?? 0) <= 5 &&
-    (rawInput.performanceMultiplier ?? 0) >= 2
-  )
+  return hasValidPositiveTokenInput(rawInput) && (rawInput.dailyTokenUsageM ?? 0) <= 5 && (rawInput.performanceMultiplier ?? 0) >= 2
 }
 
 export const specialTitleCatalog: SpecialTitleDefinition[] = [
@@ -81,24 +69,18 @@ export const specialTitleCatalog: SpecialTitleDefinition[] = [
     id: "cost-tamer",
     translationKey: "costTamer",
     source: "output",
-    matches: ({ calculationResult }) =>
-      calculationResult !== null &&
-      calculationResult.costEffectivenessRatio >= 2.5 &&
-      calculationResult.aiCostShareOfSalary <= 0.15,
+    matches: ({ calculationResult }) => calculationResult !== null && calculationResult.costEffectivenessRatio >= 2.5 && calculationResult.aiCostShareOfSalary <= 0.15,
   },
   {
     id: "danger-oracle",
     translationKey: "dangerOracle",
     source: "output",
-    matches: ({ calculationResult }) =>
-      calculationResult !== null &&
-      (calculationResult.effectivePeopleEquivalent >= 2.5 || isHighRiskDangerBand(calculationResult)),
+    matches: ({ calculationResult }) => calculationResult !== null && (calculationResult.effectivePeopleEquivalent >= 2.5 || isHighRiskDangerBand(calculationResult)),
   },
   {
     id: "budget-coordinator",
     translationKey: "budgetCoordinator",
     source: "output",
-    matches: ({ calculationResult }) =>
-      calculationResult !== null && calculationResult.affordableWorkflowCount >= 8,
+    matches: ({ calculationResult }) => calculationResult !== null && calculationResult.affordableWorkflowCount >= 8,
   },
 ]

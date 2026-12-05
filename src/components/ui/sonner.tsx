@@ -11,21 +11,11 @@ const Toaster = ({ ...props }: ToasterProps) => {
       className="toaster group"
       position="top-center"
       icons={{
-        success: (
-          <CircleCheckIcon className="size-4" />
-        ),
-        info: (
-          <InfoIcon className="size-4" />
-        ),
-        warning: (
-          <TriangleAlertIcon className="size-4" />
-        ),
-        error: (
-          <OctagonXIcon className="size-4" />
-        ),
-        loading: (
-          <Loader2Icon className="size-4 animate-spin" />
-        ),
+        success: <CircleCheckIcon className="size-4" />,
+        info: <InfoIcon className="size-4" />,
+        warning: <TriangleAlertIcon className="size-4" />,
+        error: <OctagonXIcon className="size-4" />,
+        loading: <Loader2Icon className="size-4 animate-spin" />,
       }}
       style={
         {
@@ -43,12 +33,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
           description: "text-sm leading-6 text-muted-foreground",
           success:
             "border-emerald-300/70 bg-[color-mix(in_oklab,var(--background)_88%,white_12%)] text-foreground dark:border-emerald-700/60 dark:bg-[color-mix(in_oklab,var(--popover)_92%,black_8%)]",
-          error:
-            "border-destructive/40 bg-[color-mix(in_oklab,var(--background)_90%,white_10%)] text-foreground dark:bg-[color-mix(in_oklab,var(--popover)_92%,black_8%)]",
-          warning:
-            "border-amber-300/70 bg-[color-mix(in_oklab,var(--background)_90%,white_10%)] text-foreground dark:border-amber-700/60 dark:bg-[color-mix(in_oklab,var(--popover)_92%,black_8%)]",
-          info:
-            "border-sky-300/70 bg-[color-mix(in_oklab,var(--background)_90%,white_10%)] text-foreground dark:border-sky-700/60 dark:bg-[color-mix(in_oklab,var(--popover)_92%,black_8%)]",
+          error: "border-destructive/40 bg-[color-mix(in_oklab,var(--background)_90%,white_10%)] text-foreground dark:bg-[color-mix(in_oklab,var(--popover)_92%,black_8%)]",
+          warning: "border-amber-300/70 bg-[color-mix(in_oklab,var(--background)_90%,white_10%)] text-foreground dark:border-amber-700/60 dark:bg-[color-mix(in_oklab,var(--popover)_92%,black_8%)]",
+          info: "border-sky-300/70 bg-[color-mix(in_oklab,var(--background)_90%,white_10%)] text-foreground dark:border-sky-700/60 dark:bg-[color-mix(in_oklab,var(--popover)_92%,black_8%)]",
           icon: "text-foreground/90",
         },
       }}

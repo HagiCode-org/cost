@@ -1,5 +1,5 @@
 import { screen } from "@testing-library/react"
-import { beforeEach, describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it } from "vite-plus/test"
 
 import { HagicodeBoostSection } from "./HagicodeBoostSection"
 import i18n from "@/i18n/config"
@@ -20,13 +20,7 @@ describe("HagicodeBoostSection", () => {
   })
 
   it("repeats the boosted final verdict inside the agent report panel and the standalone conclusion panel", () => {
-    renderWithProviders(
-      <HagicodeBoostSection
-        baseInput={baseInput}
-        selectedCurrency="CNY"
-        region="cn-mainland"
-      />,
-    )
+    renderWithProviders(<HagicodeBoostSection baseInput={baseInput} selectedCurrency="CNY" region="cn-mainland" />)
 
     expect(screen.getByText("套上 Hagicode 之后")).toBeInTheDocument()
   })

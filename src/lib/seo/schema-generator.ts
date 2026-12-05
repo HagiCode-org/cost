@@ -28,13 +28,7 @@ export function buildAllSchemas(language: SupportedLanguage = "zh-CN") {
         url: siteConfig.origin,
         description: siteConfig.description,
         logo: resolveAbsoluteAssetUrl("og-image.svg"),
-        sameAs: [
-          HAGICODE_MAIN_URL,
-          HAGICODE_DOCS_URL,
-          HAGICODE_BUILDER_URL,
-          HAGICODE_SOUL_URL,
-          HAGICODE_TRAIT_URL,
-        ],
+        sameAs: [HAGICODE_MAIN_URL, HAGICODE_DOCS_URL, HAGICODE_BUILDER_URL, HAGICODE_SOUL_URL, HAGICODE_TRAIT_URL],
       },
     },
     {
@@ -76,11 +70,7 @@ export function buildAllSchemas(language: SupportedLanguage = "zh-CN") {
           "@id": organizationId,
         },
         primaryImageOfPage: seo.image,
-        relatedLink: [
-          HAGICODE_MAIN_URL,
-          HAGICODE_DOCS_URL,
-          HAGICODE_BUILDER_URL,
-        ],
+        relatedLink: [HAGICODE_MAIN_URL, HAGICODE_DOCS_URL, HAGICODE_BUILDER_URL],
       },
     },
   ]

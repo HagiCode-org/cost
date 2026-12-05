@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it } from "vite-plus/test"
 
 import { resolveSEOConfig } from "@/config/seo"
 import { getSupportedLanguageMetadata, supportedLanguages } from "@/i18n/config"
@@ -17,30 +17,14 @@ describe("SEO runtime updates", () => {
 
     expect(document.title).toBe("Agent 时代，你会不会被淘汰？ | HagiCode")
     expect(document.documentElement.lang).toBe("zh-CN")
-    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
-      "https://cost.hagicode.com/",
-    )
-    expect(document.head.querySelector('meta[property="og:url"]')?.getAttribute("content")).toBe(
-      "https://cost.hagicode.com/",
-    )
-    expect(document.head.querySelector('meta[name="twitter:url"]')?.getAttribute("content")).toBe(
-      "https://cost.hagicode.com/",
-    )
-    expect(document.head.querySelector('meta[property="og:site_name"]')?.getAttribute("content")).toBe(
-      "我会被AI替代吗",
-    )
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://cost.hagicode.com/")
+    expect(document.head.querySelector('meta[property="og:url"]')?.getAttribute("content")).toBe("https://cost.hagicode.com/")
+    expect(document.head.querySelector('meta[name="twitter:url"]')?.getAttribute("content")).toBe("https://cost.hagicode.com/")
+    expect(document.head.querySelector('meta[property="og:site_name"]')?.getAttribute("content")).toBe("我会被AI替代吗")
     expect(document.head.querySelectorAll('link[rel="alternate"]').length).toBe(supportedLanguages.length + 1)
-    expect(document.head.querySelector('link[rel="alternate"][hreflang="x-default"]')?.getAttribute("href")).toBe(
-      "https://cost.hagicode.com/",
-    )
-    expect(
-      Array.from(document.head.querySelectorAll('meta[property="og:locale:alternate"]')).map((element) =>
-        element.getAttribute("content"),
-      ),
-    ).toEqual(
-      supportedLanguages
-        .filter((language) => language !== "zh-CN")
-        .map((language) => getSupportedLanguageMetadata(language).ogLocale),
+    expect(document.head.querySelector('link[rel="alternate"][hreflang="x-default"]')?.getAttribute("href")).toBe("https://cost.hagicode.com/")
+    expect(Array.from(document.head.querySelectorAll('meta[property="og:locale:alternate"]')).map((element) => element.getAttribute("content"))).toEqual(
+      supportedLanguages.filter((language) => language !== "zh-CN").map((language) => getSupportedLanguageMetadata(language).ogLocale),
     )
   })
 
@@ -51,26 +35,14 @@ describe("SEO runtime updates", () => {
 
     expect(document.documentElement.lang).toBe("fr-FR")
     expect(document.head.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(expectedSeo.description)
-    expect(document.head.querySelector('meta[name="keywords"]')?.getAttribute("content")).toBe(
-      expectedSeo.keywords.join(", "),
-    )
-    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
-      "https://cost.hagicode.com/?lang=fr-FR",
-    )
+    expect(document.head.querySelector('meta[name="keywords"]')?.getAttribute("content")).toBe(expectedSeo.keywords.join(", "))
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://cost.hagicode.com/?lang=fr-FR")
     expect(document.head.querySelector('meta[property="og:locale"]')?.getAttribute("content")).toBe("fr_FR")
-    expect(
-      Array.from(document.head.querySelectorAll('meta[property="og:locale:alternate"]')).map((element) =>
-        element.getAttribute("content"),
-      ),
-    ).toEqual(
-      supportedLanguages
-        .filter((language) => language !== "fr-FR")
-        .map((language) => getSupportedLanguageMetadata(language).ogLocale),
+    expect(Array.from(document.head.querySelectorAll('meta[property="og:locale:alternate"]')).map((element) => element.getAttribute("content"))).toEqual(
+      supportedLanguages.filter((language) => language !== "fr-FR").map((language) => getSupportedLanguageMetadata(language).ogLocale),
     )
     expect(document.head.querySelector('meta[name="twitter:title"]')?.getAttribute("content")).toBe(expectedSeo.title)
-    expect(document.head.querySelector('meta[name="twitter:url"]')?.getAttribute("content")).toBe(
-      "https://cost.hagicode.com/?lang=fr-FR",
-    )
+    expect(document.head.querySelector('meta[name="twitter:url"]')?.getAttribute("content")).toBe("https://cost.hagicode.com/?lang=fr-FR")
 
     const alternateLinks = Array.from(document.head.querySelectorAll('link[rel="alternate"]')).map((link) => ({
       hrefLang: link.getAttribute("hreflang"),

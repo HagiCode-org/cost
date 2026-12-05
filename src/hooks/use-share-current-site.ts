@@ -34,25 +34,26 @@ export function useShareCurrentSite({ hasResult }: UseShareCurrentSiteOptions) {
     }
   }, [shareState])
 
-  const shareCurrentSite = useCallback(async (extraText?: string) => {
-    try {
-      const shareUrl = buildShareUrl({
-        href: window.location.href,
-        language,
-        theme,
-      })
+  const shareCurrentSite = useCallback(
+    async (extraText?: string) => {
+      try {
+        const shareUrl = buildShareUrl({
+          href: window.location.href,
+          language,
+          theme,
+        })
 
-      const content = extraText
-        ? `${extraText}\n${shareUrl}`
-        : shareUrl
+        const content = extraText ? `${extraText}\n${shareUrl}` : shareUrl
 
-      await copyTextToClipboard(content)
-      captureSiteEvent("assessment_shared", { has_result: hasResult })
-      setShareState("copied")
-    } catch {
-      setShareState("error")
-    }
-  }, [hasResult, language, theme])
+        await copyTextToClipboard(content)
+        captureSiteEvent("assessment_shared", { has_result: hasResult })
+        setShareState("copied")
+      } catch {
+        setShareState("error")
+      }
+    },
+    [hasResult, language, theme],
+  )
 
   return {
     shareState,

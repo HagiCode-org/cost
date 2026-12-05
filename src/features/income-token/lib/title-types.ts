@@ -1,25 +1,9 @@
 import type { CityTier } from "../content/benchmark-data"
 import type { CalculationResult } from "./calculate-ai-risk"
 
-export const specialTitleIds = [
-  "craftsman-spirit",
-  "prompt-alchemist",
-  "all-in-operator",
-  "minimalist-runner",
-  "cost-tamer",
-  "danger-oracle",
-  "budget-coordinator",
-] as const
+export const specialTitleIds = ["craftsman-spirit", "prompt-alchemist", "all-in-operator", "minimalist-runner", "cost-tamer", "danger-oracle", "budget-coordinator"] as const
 
-export const specialTitleTranslationKeys = [
-  "craftsmanSpirit",
-  "promptAlchemist",
-  "allInOperator",
-  "minimalistRunner",
-  "costTamer",
-  "dangerOracle",
-  "budgetCoordinator",
-] as const
+export const specialTitleTranslationKeys = ["craftsmanSpirit", "promptAlchemist", "allInOperator", "minimalistRunner", "costTamer", "dangerOracle", "budgetCoordinator"] as const
 
 export type SpecialTitleId = (typeof specialTitleIds)[number]
 export type SpecialTitleTranslationKey = (typeof specialTitleTranslationKeys)[number]

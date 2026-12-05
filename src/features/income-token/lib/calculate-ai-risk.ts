@@ -128,12 +128,9 @@ export function normalizeAnnualIncomeCny(input: SalaryCurrencyInput) {
 export function calculateMixedCostPer1mTokenCny(modelId: string): number {
   const model = getSelectedModel(modelId)
   const ratio = pricingData.inputOutputRatio
-  const mixedCost =
-    (ratio * model.inputCostPer1mToken + model.outputCostPer1mToken) / (ratio + 1)
+  const mixedCost = (ratio * model.inputCostPer1mToken + model.outputCostPer1mToken) / (ratio + 1)
 
-  return model.currency === "USD"
-    ? mixedCost * pricingData.exchangeRateUsdToCny
-    : mixedCost
+  return model.currency === "USD" ? mixedCost * pricingData.exchangeRateUsdToCny : mixedCost
 }
 
 export function calculateAiCost(input: EvaluationInput) {
@@ -174,10 +171,7 @@ export function calculateTokenCeilings(annualBudgetCny: number): TokenCeiling[] 
 
   return pricingData.models.map((model) => {
     const provider = pricingData.providers.find((item) => item.id === model.providerId)
-    const budget =
-      model.currency === "USD"
-        ? annualBudgetCny / pricingData.exchangeRateUsdToCny
-        : annualBudgetCny
+    const budget = model.currency === "USD" ? annualBudgetCny / pricingData.exchangeRateUsdToCny : annualBudgetCny
 
     const inputTokens = Math.floor((budget / model.inputCostPer1mToken) * 1_000_000)
     const outputTokens = Math.floor((budget / model.outputCostPer1mToken) * 1_000_000)
@@ -220,19 +214,10 @@ export function evaluate(input: EvaluationInput): CalculationResult {
   const { mixedCostPer1mTokenCny, dailyAiCostCny, annualAiCostCny } = calculateAiCost(input)
   const efficiencyGainRatio = Math.max(0, input.performanceMultiplier - 1)
   const aiCostShareOfSalary = annualTotalCostCny > 0 ? annualAiCostCny / annualTotalCostCny : 0
-  const costEffectivenessRatio =
-    aiCostShareOfSalary > 0
-      ? efficiencyGainRatio / aiCostShareOfSalary
-      : efficiencyGainRatio > 0
-        ? Number.POSITIVE_INFINITY
-        : 0
-  const affordableWorkflowCount =
-    annualAiCostCny > 0 ? annualTotalCostCny / annualAiCostCny : 0
+  const costEffectivenessRatio = aiCostShareOfSalary > 0 ? efficiencyGainRatio / aiCostShareOfSalary : efficiencyGainRatio > 0 ? Number.POSITIVE_INFINITY : 0
+  const affordableWorkflowCount = annualAiCostCny > 0 ? annualTotalCostCny / annualAiCostCny : 0
   const effectivePeopleEquivalent = calculateEffectivePeopleEquivalent(input)
-  const { fullBudgetTotalTokens, fullBudgetWorkdayTokens } = calculateFullBudgetTokenCapacity(
-    annualTotalCostCny,
-    input.modelId
-  )
+  const { fullBudgetTotalTokens, fullBudgetWorkdayTokens } = calculateFullBudgetTokenCapacity(annualTotalCostCny, input.modelId)
   const tokenCeilings = calculateTokenCeilings(annualTotalCostCny)
 
   return {

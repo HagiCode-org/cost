@@ -42,38 +42,26 @@ export function getCurrencyLabel(currency: SalaryCurrency, language: SupportedLa
 }
 
 export function getExchangeRateText(language: SupportedLanguage) {
-  return language === "zh-CN"
-    ? `1 USD = ${pricingData.exchangeRateUsdToCny} CNY`
-    : `1 USD = ${pricingData.exchangeRateUsdToCny} CNY`
+  return language === "zh-CN" ? `1 USD = ${pricingData.exchangeRateUsdToCny} CNY` : `1 USD = ${pricingData.exchangeRateUsdToCny} CNY`
 }
 
 export function normalizeIncomeInputToAnnualCny(amount: number, currency: SalaryCurrency) {
   const annualAmount = amount * salaryInputUnitMap[currency]
 
-  return currency === "USD"
-    ? annualAmount * pricingData.exchangeRateUsdToCny
-    : annualAmount
+  return currency === "USD" ? annualAmount * pricingData.exchangeRateUsdToCny : annualAmount
 }
 
 export function convertAnnualCnyToSalaryInput(annualIncomeCny: number, currency: SalaryCurrency) {
-  const annualAmount = currency === "USD"
-    ? annualIncomeCny / pricingData.exchangeRateUsdToCny
-    : annualIncomeCny
+  const annualAmount = currency === "USD" ? annualIncomeCny / pricingData.exchangeRateUsdToCny : annualIncomeCny
 
   return annualAmount / salaryInputUnitMap[currency]
 }
 
 export function convertCnyAmountToCurrency(amountCny: number, currency: SalaryCurrency) {
-  return currency === "USD"
-    ? amountCny / pricingData.exchangeRateUsdToCny
-    : amountCny
+  return currency === "USD" ? amountCny / pricingData.exchangeRateUsdToCny : amountCny
 }
 
-export function formatCurrencyAmount(
-  amount: number,
-  currency: SalaryCurrency,
-  options: Intl.NumberFormatOptions = {},
-) {
+export function formatCurrencyAmount(amount: number, currency: SalaryCurrency, options: Intl.NumberFormatOptions = {}) {
   const formatterOptions: Intl.NumberFormatOptions = {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
@@ -83,11 +71,7 @@ export function formatCurrencyAmount(
   return `${currencySymbolMap[currency]}${amount.toLocaleString(currencyLocaleMap[currency], formatterOptions)}`
 }
 
-export function formatCurrencyAmountFromCny(
-  amountCny: number,
-  currency: SalaryCurrency,
-  options: Intl.NumberFormatOptions = {},
-) {
+export function formatCurrencyAmountFromCny(amountCny: number, currency: SalaryCurrency, options: Intl.NumberFormatOptions = {}) {
   return formatCurrencyAmount(convertCnyAmountToCurrency(amountCny, currency), currency, options)
 }
 

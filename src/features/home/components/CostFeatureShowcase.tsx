@@ -23,10 +23,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import {
-  getCostFeatureShowcaseContent,
-  type CostFeaturePanelId,
-} from "@/features/home/content/cost-feature-showcase-content"
+import { getCostFeatureShowcaseContent, type CostFeaturePanelId } from "@/features/home/content/cost-feature-showcase-content"
 import { LinkHagicode } from "@/components/link-hagicode"
 import styles from "./CostFeatureShowcase.module.css"
 
@@ -81,31 +78,28 @@ export function CostFeatureShowcase() {
   const content = useMemo(() => getCostFeatureShowcaseContent(t), [t])
 
   return (
-    <section
-      aria-labelledby="cost-feature-showcase-title"
-      className={styles.featureShowcase}
-    >
+    <section aria-labelledby="cost-feature-showcase-title" className={styles.featureShowcase}>
       <div className={styles.inner}>
         <div className={styles.header}>
-          <span className={styles.eyebrow}><LinkHagicode>{content.section.eyebrow}</LinkHagicode></span>
+          <span className={styles.eyebrow}>
+            <LinkHagicode>{content.section.eyebrow}</LinkHagicode>
+          </span>
           <h2 id="cost-feature-showcase-title" className={styles.title}>
             <LinkHagicode>{content.section.title}</LinkHagicode>
           </h2>
         </div>
 
         <div className={styles.panelStack}>
-          <article
-            aria-labelledby={panelIds.smart}
-            className={styles.panel}
-            data-panel-id="smart"
-          >
+          <article aria-labelledby={panelIds.smart} className={styles.panel} data-panel-id="smart">
             <div className={styles.panelCopy}>
               <span className={styles.panelBadge}>{content.panels.smart.badge}</span>
               <h3 id={panelIds.smart} className={styles.panelTitle}>
                 {content.panels.smart.title}
               </h3>
               <p className={styles.panelSubtitle}>{content.panels.smart.subtitle}</p>
-              <p className={styles.panelDescription}><LinkHagicode>{content.panels.smart.description}</LinkHagicode></p>
+              <p className={styles.panelDescription}>
+                <LinkHagicode>{content.panels.smart.description}</LinkHagicode>
+              </p>
 
               <div className={styles.smartMetricCard}>
                 <div>
@@ -120,7 +114,9 @@ export function CostFeatureShowcase() {
                     </div>
                   </div>
                   <div className={styles.comparisonBarRow}>
-                    <span><LinkHagicode>{content.panels.smart.comparison.hagicode}</LinkHagicode></span>
+                    <span>
+                      <LinkHagicode>{content.panels.smart.comparison.hagicode}</LinkHagicode>
+                    </span>
                     <div className={styles.comparisonBarTrack}>
                       <div className={styles.comparisonBarFillAccent} style={{ width: "100%" }} />
                     </div>
@@ -153,11 +149,7 @@ export function CostFeatureShowcase() {
             </div>
           </article>
 
-          <article
-            aria-labelledby={panelIds.efficient}
-            className={styles.panel}
-            data-panel-id="efficient"
-          >
+          <article aria-labelledby={panelIds.efficient} className={styles.panel} data-panel-id="efficient">
             <div className={styles.panelCopy}>
               <span className={styles.panelBadge}>{content.panels.efficient.badge}</span>
               <h3 id={panelIds.efficient} className={styles.panelTitle}>
@@ -241,11 +233,7 @@ export function CostFeatureShowcase() {
             </div>
           </article>
 
-          <article
-            aria-labelledby={panelIds.interesting}
-            className={styles.panel}
-            data-panel-id="interesting"
-          >
+          <article aria-labelledby={panelIds.interesting} className={styles.panel} data-panel-id="interesting">
             <div className={styles.panelCopy}>
               <span className={styles.panelBadge}>{content.panels.interesting.badge}</span>
               <h3 id={panelIds.interesting} className={styles.panelTitle}>
@@ -324,13 +312,7 @@ export function CostFeatureShowcase() {
                     <ul className={styles.galleryTrack}>
                       {content.panels.interesting.gallery.dungeons.assets.map((asset, index) => (
                         <li key={`${asset.src}-${index}`} className={styles.galleryCard}>
-                          <img
-                            alt={asset.alt}
-                            className={styles.galleryImage}
-                            decoding="async"
-                            loading="lazy"
-                            src={asset.src}
-                          />
+                          <img alt={asset.alt} className={styles.galleryImage} decoding="async" loading="lazy" src={asset.src} />
                         </li>
                       ))}
                     </ul>
@@ -348,13 +330,7 @@ export function CostFeatureShowcase() {
                     <ul className={`${styles.galleryTrack} ${styles.galleryTrackReverse}`}>
                       {content.panels.interesting.gallery.heroes.assets.map((asset, index) => (
                         <li key={`${asset.src}-${index}`} className={styles.galleryCard}>
-                          <img
-                            alt={asset.alt}
-                            className={styles.galleryImage}
-                            decoding="async"
-                            loading="lazy"
-                            src={asset.src}
-                          />
+                          <img alt={asset.alt} className={styles.galleryImage} decoding="async" loading="lazy" src={asset.src} />
                         </li>
                       ))}
                     </ul>

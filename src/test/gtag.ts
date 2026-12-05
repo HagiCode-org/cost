@@ -1,4 +1,4 @@
-import { vi } from "vitest"
+import { vi } from "vite-plus/test"
 
 /** Test-only view of the global that Hagilight's click tracking reads (`globalThis.gtag`). */
 type GtagWindow = Window & { gtag?: (...args: unknown[]) => void }

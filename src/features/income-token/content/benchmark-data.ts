@@ -2,15 +2,7 @@ import { resolveContentLanguage, type SupportedLanguage } from "@/i18n/config"
 
 export type CityTier = "tier1" | "new-tier1" | "tier2" | "other"
 
-export type JobFamily =
-  | "backend"
-  | "frontend"
-  | "qa"
-  | "product"
-  | "ui"
-  | "operations"
-  | "admin"
-  | "other"
+export type JobFamily = "backend" | "frontend" | "qa" | "product" | "ui" | "operations" | "admin" | "other"
 
 export interface CityCoefficient {
   tier: CityTier
@@ -172,11 +164,7 @@ export const benchmarkData: BenchmarkData = {
   source: "综合行业报告与公开统计数据（2026 Q1）",
 }
 
-export function getCityTierLabel(
-  cityTier: CityTier,
-  region: "cn-mainland" | "international",
-  language: SupportedLanguage,
-) {
+export function getCityTierLabel(cityTier: CityTier, region: "cn-mainland" | "international", language: SupportedLanguage) {
   const city = benchmarkData.cityCoefficients.find((item) => item.tier === cityTier)
   const contentLanguage = resolveContentLanguage(language)
 

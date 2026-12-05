@@ -7,33 +7,18 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
-import {
-  defaultIncomePresetByCurrency,
-  getCityOptions,
-  getIncomeOptions,
-  getModelOptions,
-  salaryCurrencyOptions,
-} from "@/features/income-token/content/form-options"
+import { defaultIncomePresetByCurrency, getCityOptions, getIncomeOptions, getModelOptions, salaryCurrencyOptions } from "@/features/income-token/content/form-options"
 import { benchmarkData, type CityTier } from "@/features/income-token/content/benchmark-data"
 import { pricingData, resolveCanonicalModelId } from "@/features/income-token/content/pricing-data"
 import { buildResultViewModel, type ResultViewModel } from "@/features/income-token/lib/build-result-view-model"
-import {
-  convertAnnualCnyToSalaryInput,
-  formatSalaryInputValue,
-  getDefaultSalaryCurrency,
-  isSalaryCurrency,
-  type SalaryCurrency,
-} from "@/features/income-token/lib/currency"
+import { convertAnnualCnyToSalaryInput, formatSalaryInputValue, getDefaultSalaryCurrency, isSalaryCurrency, type SalaryCurrency } from "@/features/income-token/lib/currency"
 import { evaluate, normalizeAnnualIncomeCny, type EvaluationInput } from "@/features/income-token/lib/calculate-ai-risk"
 import { buildAssessmentCompletedProperties } from "@/features/income-token/lib/analytics-properties"
 import { evaluateSpecialTitles } from "@/features/income-token/lib/evaluate-special-titles"
 import { captureSiteEvent } from "@/lib/posthog-events"
 import { mergeEarnedTitleIds, readEarnedTitleIds, writeEarnedTitleIds } from "@/features/income-token/lib/title-storage"
 import { getResolvedExperienceContext, getResolvedLanguage } from "@/i18n/config"
-import {
-  getDefaultCityTierForRegion,
-  type SiteRegion,
-} from "@/lib/region"
+import { getDefaultCityTierForRegion, type SiteRegion } from "@/lib/region"
 import { cn } from "@/lib/utils"
 import { useHydrated } from "@/hooks/use-hydrated"
 import { ResultSections } from "./ResultSections"
@@ -73,10 +58,7 @@ function getInitialSelectedCurrency(params: URLSearchParams, region: SiteRegion)
 }
 
 function getValidIncomePresetValues(currency: SalaryCurrency) {
-  return new Set([
-    ...getIncomeOptions(currency).map((option) => option.value),
-    CUSTOM_INCOME_VALUE,
-  ])
+  return new Set([...getIncomeOptions(currency).map((option) => option.value), CUSTOM_INCOME_VALUE])
 }
 
 function getInitialIncomePreset(params: URLSearchParams, currency: SalaryCurrency) {
@@ -174,18 +156,9 @@ interface AssessmentLandingProps {
 
 export function AssessmentLanding({ onResultChange }: AssessmentLandingProps) {
   const isHydrated = useHydrated()
-  const initialState = useMemo(
-    () => (isHydrated ? getPreferredAssessmentState() : getDefaultAssessmentState()),
-    [isHydrated],
-  )
+  const initialState = useMemo(() => (isHydrated ? getPreferredAssessmentState() : getDefaultAssessmentState()), [isHydrated])
 
-  return (
-    <AssessmentLandingForm
-      key={isHydrated ? "hydrated" : "server"}
-      initialState={initialState}
-      onResultChange={onResultChange}
-    />
-  )
+  return <AssessmentLandingForm key={isHydrated ? "hydrated" : "server"} initialState={initialState} onResultChange={onResultChange} />
 }
 
 function AssessmentLandingForm({
@@ -222,10 +195,8 @@ function AssessmentLandingForm({
         salaryCurrency: selectedCurrency,
       })
     : null
-  const hasValidMultiplier =
-    performanceMultiplier !== "" && Number.isFinite(multiplierValue) && multiplierValue >= 1
-  const hasValidDailyTokens =
-    dailyTokenUsage !== "" && Number.isFinite(tokenValue) && tokenValue >= 0
+  const hasValidMultiplier = performanceMultiplier !== "" && Number.isFinite(multiplierValue) && multiplierValue >= 1
+  const hasValidDailyTokens = dailyTokenUsage !== "" && Number.isFinite(tokenValue) && tokenValue >= 0
   const isZeroTokenSpecialPath = hasValidIncome && hasValidMultiplier && hasValidDailyTokens && tokenValue === 0
   const isValid = hasValidIncome && hasValidMultiplier && hasValidDailyTokens && tokenValue > 0
   const incomeUnitKey = selectedCurrency === "CNY" ? "assessment.form.units.cny" : "assessment.form.units.usd"
@@ -268,18 +239,7 @@ function AssessmentLandingForm({
       calculationResult,
       earnedTitleIds: storedEarnedTitleIds,
     })
-  }, [
-    calculationResult,
-    cityTier,
-    hasValidDailyTokens,
-    hasValidMultiplier,
-    isZeroTokenSpecialPath,
-    modelId,
-    multiplierValue,
-    normalizedAnnualIncomeCny,
-    storedEarnedTitleIds,
-    tokenValue,
-  ])
+  }, [calculationResult, cityTier, hasValidDailyTokens, hasValidMultiplier, isZeroTokenSpecialPath, modelId, multiplierValue, normalizedAnnualIncomeCny, storedEarnedTitleIds, tokenValue])
 
   useEffect(() => {
     onResultChange?.(result)
@@ -318,9 +278,7 @@ function AssessmentLandingForm({
     if (matchedTitleSignature !== previousMatchedTitleSignatureRef.current) {
       previousMatchedTitleSignatureRef.current = matchedTitleSignature
       if (rawTitleEvaluation.newlyEarnedTitles.length > 0) {
-        const titleNames = rawTitleEvaluation.newlyEarnedTitles
-          .map((title) => t(`assessment.titles.catalog.${title.translationKey}.name`))
-          .join(" / ")
+        const titleNames = rawTitleEvaluation.newlyEarnedTitles.map((title) => t(`assessment.titles.catalog.${title.translationKey}.name`)).join(" / ")
 
         toast.success(t("assessment.titles.toast.title"), {
           description: t("assessment.titles.toast.description", { titles: titleNames }),
@@ -331,10 +289,7 @@ function AssessmentLandingForm({
     }
 
     const mergedTitleIds = mergeEarnedTitleIds(storedEarnedTitleIds, rawTitleEvaluation.matchedTitleIds)
-    if (
-      mergedTitleIds.length === storedEarnedTitleIds.length &&
-      mergedTitleIds.every((titleId, index) => titleId === storedEarnedTitleIds[index])
-    ) {
+    if (mergedTitleIds.length === storedEarnedTitleIds.length && mergedTitleIds.every((titleId, index) => titleId === storedEarnedTitleIds[index])) {
       return
     }
 
@@ -367,16 +322,7 @@ function AssessmentLandingForm({
       const nextUrl = `${window.location.pathname}?${nextSearch}${window.location.hash}`
       window.history.replaceState({}, "", nextUrl)
     }
-  }, [
-    cityTier,
-    dailyTokenUsage,
-    incomeAmount,
-    incomePreset,
-    modelId,
-    performanceMultiplier,
-    region,
-    selectedCurrency,
-  ])
+  }, [cityTier, dailyTokenUsage, incomeAmount, incomePreset, modelId, performanceMultiplier, region, selectedCurrency])
 
   function handleCurrencySelect(nextCurrency: SalaryCurrency) {
     if (nextCurrency === selectedCurrency) return
@@ -385,16 +331,11 @@ function AssessmentLandingForm({
 
     if (incomePreset === CUSTOM_INCOME_VALUE) {
       if (normalizedAnnualIncomeCny !== null) {
-        setIncomeAmount(
-          formatSalaryInputValue(convertAnnualCnyToSalaryInput(normalizedAnnualIncomeCny, nextCurrency)),
-        )
+        setIncomeAmount(formatSalaryInputValue(convertAnnualCnyToSalaryInput(normalizedAnnualIncomeCny, nextCurrency)))
       }
     } else {
       const currentPreset = getIncomeOptions(selectedCurrency).find((option) => option.value === incomePreset)
-      const nextPreset =
-        (currentPreset
-          ? getIncomeOptions(nextCurrency).find((option) => option.id === currentPreset.id)?.value
-          : undefined) ?? defaultIncomePresetByCurrency[nextCurrency]
+      const nextPreset = (currentPreset ? getIncomeOptions(nextCurrency).find((option) => option.id === currentPreset.id)?.value : undefined) ?? defaultIncomePresetByCurrency[nextCurrency]
 
       setIncomePreset(nextPreset)
       setIncomeAmount(nextPreset)
@@ -433,29 +374,21 @@ function AssessmentLandingForm({
                   </div>
                   <h1 className="display-type text-4xl sm:text-5xl lg:text-6xl">{t("assessment.hero.title")}</h1>
                 </div>
-                <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-                  {t("assessment.hero.subtitle")}
-                </p>
+                <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">{t("assessment.hero.subtitle")}</p>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
                 <div className="mint-card p-4">
                   <p className="mono-label text-muted-foreground">{questionOrder[0]}</p>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                    {t("assessment.form.regionHint", { region: t(`assessment.regions.${region}`) })}
-                  </p>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{t("assessment.form.regionHint", { region: t(`assessment.regions.${region}`) })}</p>
                 </div>
                 <div className="mint-card p-4">
                   <p className="mono-label text-muted-foreground">{questionOrder[1]}</p>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                    {t("assessment.form.currencyHint", { unit: t(incomeUnitKey) })}
-                  </p>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{t("assessment.form.currencyHint", { unit: t(incomeUnitKey) })}</p>
                 </div>
                 <div className="mint-card p-4">
                   <p className="mono-label text-muted-foreground">{questionOrder[2]}</p>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                    {t("assessment.form.exchangeRateHint", { rate: pricingData.exchangeRateUsdToCny })}
-                  </p>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{t("assessment.form.exchangeRateHint", { rate: pricingData.exchangeRateUsdToCny })}</p>
                 </div>
               </div>
             </div>
@@ -467,11 +400,7 @@ function AssessmentLandingForm({
               <Label id="currency-label" className="mt-3 block display-type text-[1.7rem] sm:text-[2rem]">
                 {t("assessment.form.currency")}
               </Label>
-              <div
-                className="mt-5 grid gap-3 sm:grid-cols-2"
-                role="radiogroup"
-                aria-labelledby="currency-label"
-              >
+              <div className="mt-5 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-labelledby="currency-label">
                 {salaryCurrencyOptions.map((option) => {
                   const isActive = selectedCurrency === option.value
 
@@ -484,10 +413,7 @@ function AssessmentLandingForm({
                       onClick={() => handleCurrencySelect(option.value)}
                       role="radio"
                       aria-checked={isActive}
-                      className={cn(
-                        "h-14 justify-start rounded-[1.25rem] px-5 text-left text-base",
-                        isActive && "border-foreground/80",
-                      )}
+                      className={cn("h-14 justify-start rounded-[1.25rem] px-5 text-left text-base", isActive && "border-foreground/80")}
                     >
                       {language === "zh-CN" ? option.label : option.labelEn}
                     </Button>
@@ -501,11 +427,7 @@ function AssessmentLandingForm({
               <Label id="income-amount-label" className="mt-3 block display-type text-[1.7rem] sm:text-[2rem]">
                 {t("assessment.form.incomeAmount", { unit: t(incomeUnitKey) })}
               </Label>
-              <div
-                className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
-                role="radiogroup"
-                aria-labelledby="income-amount-label"
-              >
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3" role="radiogroup" aria-labelledby="income-amount-label">
                 {incomeOptions.map((option) => {
                   const isActive = incomePreset === option.value
 
@@ -518,10 +440,7 @@ function AssessmentLandingForm({
                       onClick={() => handleIncomePresetSelect(option.value)}
                       role="radio"
                       aria-checked={isActive}
-                      className={cn(
-                        "h-14 justify-start rounded-[1.25rem] px-5 text-left text-base",
-                        isActive && "border-foreground/80",
-                      )}
+                      className={cn("h-14 justify-start rounded-[1.25rem] px-5 text-left text-base", isActive && "border-foreground/80")}
                     >
                       {language === "zh-CN" ? option.label : option.labelEn}
                     </Button>
@@ -535,18 +454,13 @@ function AssessmentLandingForm({
                   onClick={() => handleIncomePresetSelect(CUSTOM_INCOME_VALUE)}
                   role="radio"
                   aria-checked={incomePreset === CUSTOM_INCOME_VALUE}
-                  className={cn(
-                    "h-14 justify-start rounded-[1.25rem] px-5 text-left text-base",
-                    incomePreset === CUSTOM_INCOME_VALUE && "border-foreground/80",
-                  )}
+                  className={cn("h-14 justify-start rounded-[1.25rem] px-5 text-left text-base", incomePreset === CUSTOM_INCOME_VALUE && "border-foreground/80")}
                 >
                   {t("assessment.form.incomeCustom")}
                 </Button>
               </div>
 
-              <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                {t("assessment.form.presetHint", { unit: t(incomeUnitKey) })}
-              </p>
+              <p className="mt-4 text-sm leading-6 text-muted-foreground">{t("assessment.form.presetHint", { unit: t(incomeUnitKey) })}</p>
 
               {incomePreset === CUSTOM_INCOME_VALUE ? (
                 <div className="mt-4 space-y-2">
@@ -563,9 +477,7 @@ function AssessmentLandingForm({
                     }}
                     className="h-14 rounded-full px-5 text-base"
                   />
-                  <p className="text-sm leading-6 text-muted-foreground">
-                    {t("assessment.form.incomeCustomHint", { unit: t(incomeUnitKey) })}
-                  </p>
+                  <p className="text-sm leading-6 text-muted-foreground">{t("assessment.form.incomeCustomHint", { unit: t(incomeUnitKey) })}</p>
                 </div>
               ) : null}
             </div>
@@ -664,14 +576,7 @@ function AssessmentLandingForm({
         </div>
       </div>
 
-      {result && evaluationInput ? (
-        <ResultSections
-          result={result}
-          baseInput={evaluationInput}
-          selectedCurrency={selectedCurrency}
-          region={region}
-        />
-      ) : null}
+      {result && evaluationInput ? <ResultSections result={result} baseInput={evaluationInput} selectedCurrency={selectedCurrency} region={region} /> : null}
     </div>
   )
 }

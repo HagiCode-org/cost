@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import { getSupportedLanguageMetadata, supportedLanguages } from "@/i18n/config"
 import { resolveSEOConfig } from "./seo"

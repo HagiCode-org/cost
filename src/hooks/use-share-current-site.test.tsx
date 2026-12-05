@@ -1,6 +1,6 @@
 import { act, cleanup, renderHook } from "@testing-library/react"
 import type { ReactNode } from "react"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 import { ThemeProvider } from "@/contexts/theme-context"
 import "@/i18n/config"
@@ -67,9 +67,11 @@ describe("useShareCurrentSite assessment_shared", () => {
   })
 
   it("sends no event and reports the error state when the clipboard write fails", async () => {
-    setClipboard(vi.fn(async () => {
-      throw new Error("permission denied")
-    }))
+    setClipboard(
+      vi.fn(async () => {
+        throw new Error("permission denied")
+      }),
+    )
     const { result } = renderHook(() => useShareCurrentSite({ hasResult: true }), { wrapper })
 
     await act(async () => {

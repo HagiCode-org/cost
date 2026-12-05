@@ -97,10 +97,7 @@ const expectOne = (count, label) => {
 
 expectOne(countOccurrences(html, "https://www.googletagmanager.com/gtag/js?id=G-EN03FMT2Q4"), "Google Analytics loader")
 expectOne(countOccurrences(html, `gtag('config', "G-EN03FMT2Q4")`), "Google Analytics gtag('config') initialization")
-expectOne(
-  countMatches(html, /<script[^>]*GoogleAnalytics\.astro_astro_type_script[^>]*>/gu),
-  "click-listener script",
-)
+expectOne(countMatches(html, /<script[^>]*GoogleAnalytics\.astro_astro_type_script[^>]*>/gu), "click-listener script")
 expectOne(countOccurrences(html, "sdk.51.la/js-sdk-pro.min.js"), "51LA SDK loader")
 expectOne(countOccurrences(html, "LA.init("), "51LA initialization")
 expectOne(countOccurrences(visibleHtml, "<hagilight-promoto-banner"), "promotion banner")
@@ -126,9 +123,7 @@ for (const [, locale, template] of localeTemplates) {
 
 // Every RSS link in every footer (visible and locale templates) must resolve to a published feed file.
 const footerSegments = [...html.matchAll(/<footer[\s\S]*?<\/footer>/gu)].map(([segment]) => segment)
-const rssHrefs = new Set(
-  footerSegments.flatMap((segment) => [...segment.matchAll(/href="([^"]*rss[^"]*\.xml)"/gu)].map(([, href]) => href)),
-)
+const rssHrefs = new Set(footerSegments.flatMap((segment) => [...segment.matchAll(/href="([^"]*rss[^"]*\.xml)"/gu)].map(([, href]) => href)))
 if (rssHrefs.size === 0) {
   throw new Error("Built footers link to no RSS feed")
 }

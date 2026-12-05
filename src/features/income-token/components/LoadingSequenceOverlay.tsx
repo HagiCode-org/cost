@@ -4,12 +4,7 @@ import { useTranslation } from "react-i18next"
 import { Progress } from "@/components/ui/progress"
 import { Loader2 } from "lucide-react"
 
-const loadingSteps = [
-  "loading.steps.cost",
-  "loading.steps.pricing",
-  "loading.steps.replacement",
-  "loading.steps.timeline",
-] as const
+const loadingSteps = ["loading.steps.cost", "loading.steps.pricing", "loading.steps.replacement", "loading.steps.timeline"] as const
 
 export function LoadingSequenceOverlay() {
   const { t } = useTranslation()
@@ -53,17 +48,8 @@ export function LoadingSequenceOverlay() {
         <h2 className="mt-4 text-lg font-semibold">{t("loading.title")}</h2>
         <div className="mt-6 space-y-3">
           {loadingSteps.map((stepKey, index) => (
-            <p
-              key={stepKey}
-              className={`text-sm transition-all duration-300 ${
-                index <= stepIndex
-                  ? "text-foreground"
-                  : "text-muted-foreground/40"
-              }`}
-            >
-              {index <= stepIndex ? (
-                <span className="mr-2 text-primary">{index < stepIndex ? "\u2713" : "\u25B6"}</span>
-              ) : null}
+            <p key={stepKey} className={`text-sm transition-all duration-300 ${index <= stepIndex ? "text-foreground" : "text-muted-foreground/40"}`}>
+              {index <= stepIndex ? <span className="mr-2 text-primary">{index < stepIndex ? "\u2713" : "\u25B6"}</span> : null}
               {t(stepKey)}
             </p>
           ))}

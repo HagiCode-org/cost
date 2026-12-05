@@ -60,13 +60,7 @@ function createThemeStore(defaultTheme: Theme): ThemeStore {
   }
 }
 
-export function ThemeProvider({
-  children,
-  defaultTheme = "dark",
-}: {
-  children: ReactNode
-  defaultTheme?: Theme
-}) {
+export function ThemeProvider({ children, defaultTheme = "dark" }: { children: ReactNode; defaultTheme?: Theme }) {
   const store = useMemo(() => createThemeStore(defaultTheme), [defaultTheme])
   const theme = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot)
 

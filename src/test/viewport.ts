@@ -1,5 +1,5 @@
 import { act } from "@testing-library/react"
-import { vi } from "vitest"
+import { vi } from "vite-plus/test"
 
 type MatchMediaListener = (event: MediaQueryListEvent) => void
 

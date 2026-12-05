@@ -1,6 +1,6 @@
 import { readdir, readFile } from "node:fs/promises"
 import path from "node:path"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 const SOURCE_ROOT = path.resolve(process.cwd(), "src")
 const BLANK_TARGET = /target(?:=|:\s*)["']_blank["']/u

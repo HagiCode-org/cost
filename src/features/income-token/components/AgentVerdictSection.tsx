@@ -42,11 +42,7 @@ function MobileDetailTooltip({ label, formula, explanation }: DetailTooltipProps
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <button
-          type="button"
-          className={mobileTooltipTriggerClassName}
-          aria-label={detailAriaLabel}
-        >
+        <button type="button" className={mobileTooltipTriggerClassName} aria-label={detailAriaLabel}>
           ?
         </button>
       </DialogTrigger>
@@ -57,12 +53,7 @@ function MobileDetailTooltip({ label, formula, explanation }: DetailTooltipProps
       >
         <div className="relative flex h-full min-h-0 flex-col">
           <DialogClose asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="absolute top-[max(env(safe-area-inset-top),1rem)] right-4 z-10 shrink-0 rounded-full px-3"
-            >
+            <Button type="button" variant="ghost" size="sm" className="absolute top-[max(env(safe-area-inset-top),1rem)] right-4 z-10 shrink-0 rounded-full px-3">
               {t("results.summary.closeDetail")}
             </Button>
           </DialogClose>
@@ -93,11 +84,7 @@ function DetailTooltip({ label, formula, explanation }: DetailTooltipProps) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <button
-          type="button"
-          className={desktopTooltipTriggerClassName}
-          aria-label={detailAriaLabel}
-        >
+        <button type="button" className={desktopTooltipTriggerClassName} aria-label={detailAriaLabel}>
           ?
         </button>
       </TooltipTrigger>
@@ -128,18 +115,10 @@ export function AgentVerdictSection({ data }: AgentVerdictSectionProps) {
   const { shareState, shareCurrentSite } = useShareCurrentSite({ hasResult: true })
   const [detailOpen, setDetailOpen] = useState(false)
 
-  const shareLabel =
-    shareState === "copied"
-      ? t("share.copied")
-      : shareState === "error"
-        ? t("share.failed")
-        : t("share.currentSite")
+  const shareLabel = shareState === "copied" ? t("share.copied") : shareState === "error" ? t("share.failed") : t("share.currentSite")
 
   return (
-    <section
-      className="glass-panel surface-outline mx-auto min-w-0 w-full max-w-7xl rounded-[1.5rem] p-5 sm:rounded-[2rem] sm:p-8"
-      aria-labelledby="agent-verdict-heading"
-    >
+    <section className="glass-panel surface-outline mx-auto min-w-0 w-full max-w-7xl rounded-[1.5rem] p-5 sm:rounded-[2rem] sm:p-8" aria-labelledby="agent-verdict-heading">
       <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="flex min-w-0 items-start gap-4">
           <div className="min-w-0 space-y-2">
@@ -174,10 +153,7 @@ export function AgentVerdictSection({ data }: AgentVerdictSectionProps) {
           aria-label={t("results.summary.detailCollapseAria")}
         >
           <span>{t("results.summary.detailCollapseLabel")}</span>
-          <ChevronDown
-            className={cn("size-4 shrink-0 transition-transform", detailOpen && "rotate-180")}
-            aria-hidden="true"
-          />
+          <ChevronDown className={cn("size-4 shrink-0 transition-transform", detailOpen && "rotate-180")} aria-hidden="true" />
         </CollapsibleTrigger>
         <CollapsibleContent>
           <div className="grid gap-4 md:grid-cols-3">
@@ -199,20 +175,10 @@ export function AgentVerdictSection({ data }: AgentVerdictSectionProps) {
 
             <div className="rounded-[1.25rem] border border-border/80 bg-background p-4">
               <p className="mono-label text-muted-foreground">{t("results.summary.performanceMultiplier")}</p>
-              <MetricValue
-                className="mt-1"
-                label={t("results.summary.performanceMultiplier")}
-                value={data.performanceMultiplierFormatted}
-                explanation={data.performanceMultiplierExplanation}
-              />
+              <MetricValue className="mt-1" label={t("results.summary.performanceMultiplier")} value={data.performanceMultiplierFormatted} explanation={data.performanceMultiplierExplanation} />
               <div className="mt-4">
                 <p className="text-xs text-muted-foreground">{t("results.summary.dailyTokenUsage")}</p>
-                <MetricValue
-                  className="mt-1"
-                  label={t("results.summary.dailyTokenUsage")}
-                  value={data.dailyTokenUsageFormatted}
-                  explanation={data.dailyTokenUsageExplanation}
-                />
+                <MetricValue className="mt-1" label={t("results.summary.dailyTokenUsage")} value={data.dailyTokenUsageFormatted} explanation={data.dailyTokenUsageExplanation} />
               </div>
             </div>
 
@@ -256,12 +222,7 @@ export function AgentVerdictSection({ data }: AgentVerdictSectionProps) {
                 <TrendingUp className="size-4 text-primary" aria-hidden="true" />
                 <p className="font-medium">{t("results.summary.dailyAiCost")}</p>
               </div>
-              <MetricValue
-                label={t("results.summary.dailyAiCost")}
-                value={data.dailyAiCostFormatted}
-                formula={data.dailyAiCostFormula}
-                explanation={data.dailyAiCostExplanation}
-              />
+              <MetricValue label={t("results.summary.dailyAiCost")} value={data.dailyAiCostFormatted} formula={data.dailyAiCostFormula} explanation={data.dailyAiCostExplanation} />
             </div>
 
             <div className="rounded-[1.25rem] border border-border/80 bg-muted/45 p-4">
@@ -297,9 +258,7 @@ export function AgentVerdictSection({ data }: AgentVerdictSectionProps) {
         <div className="rounded-[1.5rem] border border-border/80 bg-background p-4">
           <div className="mb-4">
             <p className="mono-label text-muted-foreground">{t("results.hagicode.currentLabel")}</p>
-            <p className="mt-1 text-sm font-semibold text-foreground">
-              {data.effectivePeopleEquivalentFormatted}
-            </p>
+            <p className="mt-1 text-sm font-semibold text-foreground">{data.effectivePeopleEquivalentFormatted}</p>
           </div>
           <AgentScaleIndicator
             title={t("results.summary.dangerScale")}
@@ -314,9 +273,7 @@ export function AgentVerdictSection({ data }: AgentVerdictSectionProps) {
         <div className="rounded-[1.5rem] border border-border/80 bg-background p-4">
           <div className="mb-4">
             <p className="mono-label text-muted-foreground">{t("results.hagicode.currentLabel")}</p>
-            <p className="mt-1 text-sm font-semibold text-foreground">
-              {data.costEffectivenessFormatted}
-            </p>
+            <p className="mt-1 text-sm font-semibold text-foreground">{data.costEffectivenessFormatted}</p>
           </div>
           <AgentScaleIndicator
             title={t("results.summary.costEffectivenessScale")}

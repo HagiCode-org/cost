@@ -3,14 +3,7 @@ import { ExternalLink, Globe2, Menu, MoonStar, Share2, Sparkles, SunMedium } fro
 import { useTranslation } from "react-i18next"
 
 import { Button } from "@/components/ui/button"
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { LinkHagicode } from "@/components/link-hagicode"
 import { gaEventAttributes } from "@hagicode/hagilight-core/analytics-events"
 import { getExternalLinkRel } from "@/lib/link-policy"
@@ -18,12 +11,7 @@ import { useTheme } from "@/contexts/theme-context"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { useShareCurrentSite, type ShareState } from "@/hooks/use-share-current-site"
 import { applyLanguagePreference } from "@/i18n/apply-language"
-import {
-  getResolvedLanguage,
-  resolveSupportedLanguage,
-  supportedLanguageMetadata,
-  type SupportedLanguage,
-} from "@/i18n/config"
+import { getResolvedLanguage, resolveSupportedLanguage, supportedLanguageMetadata, type SupportedLanguage } from "@/i18n/config"
 import { useAppDispatch } from "@/lib/store"
 import { formatAppVersion, getAppVersion } from "@/lib/version"
 
@@ -129,39 +117,16 @@ function MobileHomeHeader({
         <BrandMark compact name={t("site.name")} tagline={t("site.tagline")} />
 
         <div className="flex shrink-0 items-center gap-2">
-          <LanguageControls
-            compact
-            currentLanguage={currentLanguage}
-            disabled={isApplyingLanguage}
-            onChange={changeLanguage}
-            t={t}
-          />
+          <LanguageControls compact currentLanguage={currentLanguage} disabled={isApplyingLanguage} onChange={changeLanguage} t={t} />
 
-          <Button
-            type="button"
-            variant="outline"
-            size="icon-sm"
-            onClick={() => toggleTheme()}
-            aria-label={t("header.themeToggle")}
-          >
-            <SunMedium
-              className="size-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0"
-              aria-hidden="true"
-            />
-            <MoonStar
-              className="absolute size-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100"
-              aria-hidden="true"
-            />
+          <Button type="button" variant="outline" size="icon-sm" onClick={() => toggleTheme()} aria-label={t("header.themeToggle")}>
+            <SunMedium className="size-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" aria-hidden="true" />
+            <MoonStar className="absolute size-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" aria-hidden="true" />
           </Button>
 
           <Sheet open={isNavigationOpen} onOpenChange={setIsNavigationOpen}>
             <SheetTrigger asChild>
-              <Button
-                type="button"
-                variant="outline"
-                size="icon-sm"
-                aria-label={t("header.navigationLabel")}
-              >
+              <Button type="button" variant="outline" size="icon-sm" aria-label={t("header.navigationLabel")}>
                 <Menu className="size-[18px]" aria-hidden="true" />
               </Button>
             </SheetTrigger>
@@ -267,12 +232,7 @@ export const HomeHeader = forwardRef<HTMLElement, { hasResult?: boolean }>(funct
     setTheme(theme === "light" ? "dark" : "light")
   }
 
-  const shareLabel =
-    shareState === "copied"
-      ? t("header.shareCopied")
-      : shareState === "error"
-        ? t("header.shareFailed")
-        : t("header.share")
+  const shareLabel = shareState === "copied" ? t("header.shareCopied") : shareState === "error" ? t("header.shareFailed") : t("header.share")
 
   if (isMobile) {
     return (
@@ -319,31 +279,14 @@ export const HomeHeader = forwardRef<HTMLElement, { hasResult?: boolean }>(funct
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button
-            type="button"
-            variant={shareState === "error" ? "destructive" : "outline"}
-            className="px-4"
-            onClick={() => void shareCurrentSite()}
-            aria-label={t("header.shareAria")}
-          >
+          <Button type="button" variant={shareState === "error" ? "destructive" : "outline"} className="px-4" onClick={() => void shareCurrentSite()} aria-label={t("header.shareAria")}>
             <Share2 className="size-4" aria-hidden="true" />
             {shareLabel}
           </Button>
 
-          <LanguageControls
-            currentLanguage={currentLanguage}
-            disabled={isApplyingLanguage}
-            onChange={changeLanguage}
-            t={t}
-          />
+          <LanguageControls currentLanguage={currentLanguage} disabled={isApplyingLanguage} onChange={changeLanguage} t={t} />
 
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={() => toggleTheme()}
-            aria-label={t("header.themeToggle")}
-          >
+          <Button type="button" variant="outline" size="icon" onClick={() => toggleTheme()} aria-label={t("header.themeToggle")}>
             <SunMedium className="size-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" aria-hidden="true" />
             <MoonStar className="absolute size-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" aria-hidden="true" />
           </Button>

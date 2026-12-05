@@ -60,7 +60,8 @@ const providers: PricingProvider[] = [
     sourceLabelEn: "OpenAI API Pricing",
     sourceUrl: "https://developers.openai.com/api/docs/pricing#latest-models",
     sourceNote: "使用 OpenAI 第一方 API 标准档位；Batch、Flex、Fast 和区域处理附加费未计入。Token 估算使用已选档位的输入/输出价格，缓存读写价单独披露。文档不保证特定账户或地区的访问权限。",
-    sourceNoteEn: "Uses OpenAI first-party API standard rates; Batch, Flex, Fast, and regional processing uplifts are excluded. Token estimates use the selected tier's input/output rates; cache rates are disclosed separately. Documentation does not confirm access for a specific account or region.",
+    sourceNoteEn:
+      "Uses OpenAI first-party API standard rates; Batch, Flex, Fast, and regional processing uplifts are excluded. Token estimates use the selected tier's input/output rates; cache rates are disclosed separately. Documentation does not confirm access for a specific account or region.",
   },
   {
     id: "anthropic",
@@ -69,7 +70,8 @@ const providers: PricingProvider[] = [
     sourceLabelEn: "Anthropic Claude Pricing",
     sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
     sourceNote: "使用 Anthropic 第一方 Claude API 标准档位；云市场平台可能采用不同价格。Token 估算使用已选档位的输入/输出价格，缓存读写价单独披露。文档不保证特定账户访问权限。",
-    sourceNoteEn: "Uses Anthropic first-party Claude API standard rates; cloud marketplace platforms may differ. Token estimates use the selected tier's input/output rates; cache rates are disclosed separately. Documentation does not confirm account access.",
+    sourceNoteEn:
+      "Uses Anthropic first-party Claude API standard rates; cloud marketplace platforms may differ. Token estimates use the selected tier's input/output rates; cache rates are disclosed separately. Documentation does not confirm account access.",
   },
   {
     id: "deepseek",
@@ -78,7 +80,8 @@ const providers: PricingProvider[] = [
     sourceLabelEn: "DeepSeek Models & Pricing",
     sourceUrl: "https://api-docs.deepseek.com/quick_start/pricing/",
     sourceNote: "缓存命中非保证；峰值时段按官方 UTC 时间表区分。Token 估算使用已选档位的输入/输出价格，缓存读写价单独披露。文档不保证特定账户访问权限。",
-    sourceNoteEn: "Cache hits are not guaranteed; peak rates follow the provider's UTC schedule. Token estimates use the selected tier's input/output rates; cache rates are disclosed separately. Documentation does not confirm account access.",
+    sourceNoteEn:
+      "Cache hits are not guaranteed; peak rates follow the provider's UTC schedule. Token estimates use the selected tier's input/output rates; cache rates are disclosed separately. Documentation does not confirm account access.",
   },
   {
     id: "glm",
@@ -87,7 +90,8 @@ const providers: PricingProvider[] = [
     sourceLabelEn: "BigModel API Pricing (China)",
     sourceUrl: "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
     sourceNote: "仅使用中国 BigModel 平台人民币价格，不适用于国际 Z.AI；缓存存储标注为限时免费。Token 估算使用已选档位的输入/输出价格，缓存读写价单独披露。文档不保证特定账户访问权限。",
-    sourceNoteEn: "Uses Chinese BigModel CNY rates, not international Z.AI pricing; cache storage is marked temporarily free. Token estimates use the selected tier's input/output rates; cache rates are disclosed separately. Documentation does not confirm account access.",
+    sourceNoteEn:
+      "Uses Chinese BigModel CNY rates, not international Z.AI pricing; cache storage is marked temporarily free. Token estimates use the selected tier's input/output rates; cache rates are disclosed separately. Documentation does not confirm account access.",
   },
   {
     id: "minimax",
@@ -96,14 +100,12 @@ const providers: PricingProvider[] = [
     sourceLabelEn: "MiniMax Pay-as-you-go Pricing",
     sourceUrl: "https://platform.minimax.io/docs/guides/pricing-paygo.md",
     sourceNote: "使用公开的标准 PAYG 档位；优先级服务另计。Token 估算使用已选档位的输入/输出价格，缓存读写价单独披露。文档不保证特定账户访问权限。",
-    sourceNoteEn: "Uses the published standard PAYG tier; priority service is separate. Token estimates use the selected tier's input/output rates; cache rates are disclosed separately. Documentation does not confirm account access.",
+    sourceNoteEn:
+      "Uses the published standard PAYG tier; priority service is separate. Token estimates use the selected tier's input/output rates; cache rates are disclosed separately. Documentation does not confirm account access.",
   },
 ]
 
-type ModelDefinition = Omit<
-  ModelPricing,
-  "sourceLabel" | "sourceLabelEn" | "sourceNote" | "sourceNoteEn" | "sourceSyncedAt"
->
+type ModelDefinition = Omit<ModelPricing, "sourceLabel" | "sourceLabelEn" | "sourceNote" | "sourceNoteEn" | "sourceSyncedAt">
 
 function createModel(model: ModelDefinition): ModelPricing {
   const provider = providers.find((item) => item.id === model.providerId)
@@ -538,8 +540,10 @@ export const pricingData: PricingData = {
       cacheReadCostPer1mToken: 0.003,
       pricingContext: "非高峰时段 00:00-01:00、04:00-06:00、10:00-24:00 UTC；未命中缓存",
       pricingContextEn: "Off-peak 00:00-01:00, 04:00-06:00, and 10:00-24:00 UTC; cache miss",
-      pricingNote: "周一至周五 01:00-04:00、06:00-10:00 UTC（中国法定节假日除外）为峰值档；缓存命中行单列。历史 ID `deepseek-v4-flash` 与 `deepseek-v4-flash-vision-exp` 仍由官方路由至此模型；`deepseek-chat` 和 `deepseek-reasoner` 未确认等价路由。",
-      pricingNoteEn: "Peak is 01:00-04:00 and 06:00-10:00 UTC Monday-Friday, excluding Chinese public holidays; cache-hit rows are listed separately. The provider confirms legacy IDs `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` route here; equivalence for `deepseek-chat` and `deepseek-reasoner` is unverified.",
+      pricingNote:
+        "周一至周五 01:00-04:00、06:00-10:00 UTC（中国法定节假日除外）为峰值档；缓存命中行单列。历史 ID `deepseek-v4-flash` 与 `deepseek-v4-flash-vision-exp` 仍由官方路由至此模型；`deepseek-chat` 和 `deepseek-reasoner` 未确认等价路由。",
+      pricingNoteEn:
+        "Peak is 01:00-04:00 and 06:00-10:00 UTC Monday-Friday, excluding Chinese public holidays; cache-hit rows are listed separately. The provider confirms legacy IDs `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` route here; equivalence for `deepseek-chat` and `deepseek-reasoner` is unverified.",
       sourceUrl: deepSeekPricingUrl,
       availabilityStatus: "available",
       legacyIds: ["deepseek-v4-flash", "deepseek-v4-flash-vision-exp"],
@@ -831,7 +835,8 @@ export const pricingData: PricingData = {
       pricingContext: "标准 PAYG；显式缓存写入与被动缓存写入分别计价",
       pricingContextEn: "Standard PAYG; explicit and passive cache writes differ",
       pricingNote: "PAYG 定价页列输入 $0.60；Anthropic 兼容缓存指南列 $0.30，官方文档相互矛盾。此处暂按 PAYG 表列价，不能视为确定的发票费率。显式写入 $0.375；被动写入不额外收费。",
-      pricingNoteEn: "The PAYG page lists $0.60 input, while the Anthropic-compatible cache guide lists $0.30; the official pages conflict. This snapshot provisionally follows PAYG and is not a definitive invoice rate. Explicit writes cost $0.375; passive writes have no additional charge.",
+      pricingNoteEn:
+        "The PAYG page lists $0.60 input, while the Anthropic-compatible cache guide lists $0.30; the official pages conflict. This snapshot provisionally follows PAYG and is not a definitive invoice rate. Explicit writes cost $0.375; passive writes have no additional charge.",
       sourceUrl: miniMaxPricingUrl,
       availabilityStatus: "available",
     }),
@@ -879,16 +884,7 @@ export const pricingData: PricingData = {
 export function getLocalizedModelCopy(
   model: Pick<
     ModelPricing,
-    | "description"
-    | "descriptionEn"
-    | "pricingContext"
-    | "pricingContextEn"
-    | "pricingNote"
-    | "pricingNoteEn"
-    | "sourceLabel"
-    | "sourceLabelEn"
-    | "sourceNote"
-    | "sourceNoteEn"
+    "description" | "descriptionEn" | "pricingContext" | "pricingContextEn" | "pricingNote" | "pricingNoteEn" | "sourceLabel" | "sourceLabelEn" | "sourceNote" | "sourceNoteEn"
   >,
   language: SupportedLanguage,
 ) {
@@ -905,10 +901,7 @@ export function getProviderById(providerId: string) {
   return pricingData.providers.find((provider) => provider.id === providerId)
 }
 
-export function getLocalizedProviderCopy(
-  provider: Pick<PricingProvider, "sourceLabel" | "sourceLabelEn" | "sourceNote" | "sourceNoteEn">,
-  language: SupportedLanguage,
-) {
+export function getLocalizedProviderCopy(provider: Pick<PricingProvider, "sourceLabel" | "sourceLabelEn" | "sourceNote" | "sourceNoteEn">, language: SupportedLanguage) {
   return {
     sourceLabel: language === "zh-CN" ? provider.sourceLabel : provider.sourceLabelEn,
     sourceNote: language === "zh-CN" ? provider.sourceNote : provider.sourceNoteEn,

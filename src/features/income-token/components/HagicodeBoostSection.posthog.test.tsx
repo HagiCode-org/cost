@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, screen } from "@testing-library/react"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 import i18n from "@/i18n/config"
 import { renderWithProviders } from "@/test/render"
@@ -72,9 +72,11 @@ describe("HagicodeBoostSection boost_cta_clicked", () => {
   })
 
   it("still sends boost_cta_clicked when the share fails, but sends no assessment_shared", async () => {
-    setClipboard(vi.fn(async () => {
-      throw new Error("permission denied")
-    }))
+    setClipboard(
+      vi.fn(async () => {
+        throw new Error("permission denied")
+      }),
+    )
     renderWithProviders(<HagicodeBoostSection baseInput={baseInput} selectedCurrency="CNY" region="cn-mainland" />)
 
     await act(async () => {

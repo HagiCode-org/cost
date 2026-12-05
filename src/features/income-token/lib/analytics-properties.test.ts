@@ -1,12 +1,8 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import { getIncomeOptions } from "../content/form-options"
 import { SITE_POSTHOG_EVENTS } from "@/lib/posthog-events"
-import {
-  buildAssessmentCompletedProperties,
-  resolveIncomePresetKey,
-  resolveVerdictTone,
-} from "./analytics-properties"
+import { buildAssessmentCompletedProperties, resolveIncomePresetKey, resolveVerdictTone } from "./analytics-properties"
 
 const PRESET_KEYS = ["starter", "growth", "senior", "staff", "principal"]
 
@@ -46,25 +42,28 @@ describe("resolveVerdictTone", () => {
 describe("buildAssessmentCompletedProperties", () => {
   it("builds the three enumerated properties", () => {
     expect(
-      buildAssessmentCompletedProperties({ currency: "CNY", incomePreset: "26", verdictTone: "warning" }),
+      buildAssessmentCompletedProperties({
+        currency: "CNY",
+        incomePreset: "26",
+        verdictTone: "warning",
+      }),
     ).toEqual({ currency: "CNY", income_preset: "growth", verdict_tone: "warning" })
   })
 
   it("drops the event (returns null) for an unknown tone", () => {
     expect(
-      buildAssessmentCompletedProperties({ currency: "USD", incomePreset: "custom", verdictTone: "neutral" }),
+      buildAssessmentCompletedProperties({
+        currency: "USD",
+        incomePreset: "custom",
+        verdictTone: "neutral",
+      }),
     ).toBeNull()
   })
 
   it("only ever produces values that the event table allows", () => {
     const table = SITE_POSTHOG_EVENTS.assessment_completed as Record<string, { values?: readonly string[] }>
     const allowed = Object.fromEntries(Object.entries(table).map(([key, spec]) => [key, spec.values ?? []]))
-    const samples = [
-      ...getIncomeOptions("CNY").map((option) => option.value),
-      ...getIncomeOptions("USD").map((option) => option.value),
-      "custom",
-      "999",
-    ]
+    const samples = [...getIncomeOptions("CNY").map((option) => option.value), ...getIncomeOptions("USD").map((option) => option.value), "custom", "999"]
     for (const currency of ["CNY", "USD"] as const) {
       for (const incomePreset of samples) {
         for (const verdictTone of ["safe", "warning", "danger"]) {

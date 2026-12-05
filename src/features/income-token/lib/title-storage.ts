@@ -45,17 +45,11 @@ export function readEarnedTitleIds(storage?: Storage | null): SpecialTitleId[] {
   }
 }
 
-export function mergeEarnedTitleIds(
-  currentTitleIds: readonly SpecialTitleId[],
-  matchedTitleIds: readonly SpecialTitleId[]
-): SpecialTitleId[] {
+export function mergeEarnedTitleIds(currentTitleIds: readonly SpecialTitleId[], matchedTitleIds: readonly SpecialTitleId[]): SpecialTitleId[] {
   return normalizeEarnedTitleIds([...currentTitleIds, ...matchedTitleIds])
 }
 
-export function writeEarnedTitleIds(
-  titleIds: readonly SpecialTitleId[],
-  storage?: Storage | null
-): SpecialTitleId[] {
+export function writeEarnedTitleIds(titleIds: readonly SpecialTitleId[], storage?: Storage | null): SpecialTitleId[] {
   const normalizedTitleIds = normalizeEarnedTitleIds(titleIds)
   const targetStorage = getStorage(storage)
   if (!targetStorage) return normalizedTitleIds
@@ -66,7 +60,7 @@ export function writeEarnedTitleIds(
       JSON.stringify({
         version: SPECIAL_TITLE_STORAGE_VERSION,
         earnedTitleIds: normalizedTitleIds,
-      })
+      }),
     )
   } catch {
     return normalizedTitleIds

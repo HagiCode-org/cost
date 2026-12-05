@@ -62,10 +62,7 @@ export function getIncomeOptions(currency: SalaryCurrency): IncomeOption[] {
   return incomeOptionConfig[currency]
 }
 
-export function getCityOptions(
-  region: SiteRegion,
-  language: SupportedLanguage,
-): Array<{ value: CityTier, label: string }> {
+export function getCityOptions(region: SiteRegion, language: SupportedLanguage): Array<{ value: CityTier; label: string }> {
   return benchmarkData.cityCoefficients.map((city) => ({
     value: city.tier,
     label: getCityTierLabel(city.tier, region, language),
@@ -83,9 +80,7 @@ export function getModelOptions(language: SupportedLanguage): ModelOption[] {
       providerName: provider?.name ?? model.providerId,
       label: model.name,
       description: copy.description,
-      pricingContext: [copy.pricingContext, copy.sourceLabel, getModelAvailabilityLabel(model.availabilityStatus, language)]
-        .filter(Boolean)
-        .join(" · "),
+      pricingContext: [copy.pricingContext, copy.sourceLabel, getModelAvailabilityLabel(model.availabilityStatus, language)].filter(Boolean).join(" · "),
       availabilityStatus: model.availabilityStatus,
       sourceLabel: copy.sourceLabel,
     }

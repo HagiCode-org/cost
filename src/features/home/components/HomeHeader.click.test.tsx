@@ -1,5 +1,5 @@
 import { fireEvent, screen } from "@testing-library/react"
-import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest"
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vite-plus/test"
 
 import { HomeHeader } from "./HomeHeader"
 import i18n from "@/i18n/config"

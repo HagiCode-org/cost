@@ -9,18 +9,7 @@ export const defaultNamespace = "translation"
 export const supportedNamespaces = [defaultNamespace] as const
 export type SupportedNamespace = (typeof supportedNamespaces)[number]
 
-export const supportedLanguages = [
-  "en-US",
-  "zh-CN",
-  "zh-Hant",
-  "ja-JP",
-  "ko-KR",
-  "de-DE",
-  "fr-FR",
-  "es-ES",
-  "pt-BR",
-  "ru-RU",
-] as const
+export const supportedLanguages = ["en-US", "zh-CN", "zh-Hant", "ja-JP", "ko-KR", "de-DE", "fr-FR", "es-ES", "pt-BR", "ru-RU"] as const
 export type SupportedLanguage = (typeof supportedLanguages)[number]
 
 export interface SupportedLanguageMetadata {
@@ -106,10 +95,7 @@ export function normalizeSupportedLanguage(value: unknown): SupportedLanguage | 
   return languageAliases.get(trimmed.toLowerCase()) ?? null
 }
 
-export function resolveSupportedLanguage(
-  value: unknown,
-  fallback: SupportedLanguage = defaultLanguage,
-): SupportedLanguage {
+export function resolveSupportedLanguage(value: unknown, fallback: SupportedLanguage = defaultLanguage): SupportedLanguage {
   return normalizeSupportedLanguage(value) ?? fallback
 }
 
@@ -153,10 +139,7 @@ export function getStoredLanguage(storage: Storage | undefined = globalThis.loca
   }
 }
 
-export function persistLanguagePreference(
-  language: SupportedLanguage,
-  storage: Storage | undefined = globalThis.localStorage,
-) {
+export function persistLanguagePreference(language: SupportedLanguage, storage: Storage | undefined = globalThis.localStorage) {
   try {
     storage?.setItem(languagePreferenceStorageKey, language)
   } catch {
@@ -212,19 +195,17 @@ export function syncLanguageQueryParam(
   history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`)
 }
 
-i18n
-  .use(initReactI18next)
-  .init({
-    resources,
-    fallbackLng: defaultLanguage,
-    supportedLngs: [...supportedLanguages],
-    lng: defaultLanguage,
-    defaultNS: defaultNamespace,
-    ns: [...supportedNamespaces],
-    interpolation: {
-      escapeValue: false,
-    },
-  })
+void i18n.use(initReactI18next).init({
+  resources,
+  fallbackLng: defaultLanguage,
+  supportedLngs: [...supportedLanguages],
+  lng: defaultLanguage,
+  defaultNS: defaultNamespace,
+  ns: [...supportedNamespaces],
+  interpolation: {
+    escapeValue: false,
+  },
+})
 
 export function getResolvedLanguage(): SupportedLanguage {
   const language = i18n.resolvedLanguage ?? i18n.language ?? defaultLanguage

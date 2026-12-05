@@ -27,9 +27,7 @@ export function HeroSection(props: HeroSectionProps) {
               {props.eyebrow}
             </Badge>
             <div className="space-y-4">
-              <h1 className="display-type max-w-4xl text-5xl font-semibold leading-none text-balance sm:text-6xl lg:text-7xl">
-                {props.title}
-              </h1>
+              <h1 className="display-type max-w-4xl text-5xl font-semibold leading-none text-balance sm:text-6xl lg:text-7xl">{props.title}</h1>
               <p className="max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">{props.description}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">

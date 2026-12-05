@@ -28,12 +28,7 @@ export function ComplianceFooterSection({ data }: ComplianceFooterSectionProps) 
           <p className="font-medium text-foreground">{t("results.compliance.referenceTitle")}</p>
           {data.pricingReferences.map((reference) => (
             <div key={reference.referenceId} className="space-y-1">
-              <a
-                href={reference.sourceUrl}
-                target="_blank"
-                rel={getExternalLinkRel(reference.sourceUrl)}
-                className="inline-flex items-center gap-1 text-primary underline-offset-4 hover:underline"
-              >
+              <a href={reference.sourceUrl} target="_blank" rel={getExternalLinkRel(reference.sourceUrl)} className="inline-flex items-center gap-1 text-primary underline-offset-4 hover:underline">
                 {reference.providerName}: {reference.sourceLabel}
               </a>
               <p>Synced: {reference.sourceSyncedAt}</p>

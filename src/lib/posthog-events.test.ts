@@ -1,12 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from "vite-plus/test"
 
-import {
-  captureSiteEvent,
-  sanitize,
-  SITE_EVENT_STRING_MAX_LENGTH,
-  SITE_POSTHOG_EVENTS,
-  type SitePropertySpec,
-} from "./posthog-events"
+import { captureSiteEvent, sanitize, SITE_EVENT_STRING_MAX_LENGTH, SITE_POSTHOG_EVENTS, type SitePropertySpec } from "./posthog-events"
 
 type CaptureFn = (event: string, properties?: Record<string, unknown>) => unknown
 
@@ -69,11 +63,7 @@ describe("captureSiteEvent", () => {
 
   it("drops enumerated values that are not in the enumeration", () => {
     const posthog = fakePostHog()
-    captureSiteEvent(
-      "assessment_completed",
-      { currency: "EUR", income_preset: "45000", verdict_tone: "neutral" },
-      { posthog },
-    )
+    captureSiteEvent("assessment_completed", { currency: "EUR", income_preset: "45000", verdict_tone: "neutral" }, { posthog })
     expect(posthog.capture).toHaveBeenCalledWith("assessment_completed", {})
   })
 
@@ -155,12 +145,16 @@ describe("captureSiteEvent", () => {
   it("returns normally when the consent gate throws", () => {
     const posthog = fakePostHog()
     expect(() =>
-      captureSiteEvent("boost_cta_clicked", {}, {
-        posthog,
-        isAllowed: () => {
-          throw new Error("consent store unavailable")
+      captureSiteEvent(
+        "boost_cta_clicked",
+        {},
+        {
+          posthog,
+          isAllowed: () => {
+            throw new Error("consent store unavailable")
+          },
         },
-      }),
+      ),
     ).not.toThrow()
     expect(posthog.capture).not.toHaveBeenCalled()
   })

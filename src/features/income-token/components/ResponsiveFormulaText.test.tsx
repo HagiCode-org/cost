@@ -1,5 +1,5 @@
 import { fireEvent, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import { CostImpactSection } from "./CostImpactSection"
 import { TokenCeilingListSection } from "./TokenCeilingListSection"

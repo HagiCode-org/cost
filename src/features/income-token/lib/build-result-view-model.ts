@@ -3,24 +3,10 @@ import type { SupportedLanguage } from "@/i18n/config"
 import type { SiteRegion } from "@/lib/region"
 
 import { benchmarkData, getCityTierLabel } from "../content/benchmark-data"
-import {
-  getLocalizedModelCopy,
-  getLocalizedPricingSource,
-  getLocalizedProviderCopy,
-  getModelById,
-  getProviderById,
-  pricingData,
-} from "../content/pricing-data"
+import { getLocalizedModelCopy, getLocalizedPricingSource, getLocalizedProviderCopy, getModelById, getProviderById, pricingData } from "../content/pricing-data"
 import { buildShareCopy } from "../content/share-copy"
 import { WORKING_DAYS_PER_YEAR, type CalculationResult, type TokenCeiling } from "./calculate-ai-risk"
-import {
-  convertCnyAmountToCurrency,
-  formatCurrencyAmount,
-  formatCurrencyAmountFromCny,
-  getCurrencyLabel,
-  getExchangeRateText,
-  type SalaryCurrency,
-} from "./currency"
+import { convertCnyAmountToCurrency, formatCurrencyAmount, formatCurrencyAmountFromCny, getCurrencyLabel, getExchangeRateText, type SalaryCurrency } from "./currency"
 
 export interface AgentSummaryViewModel {
   annualIncomeFormatted: string
@@ -144,7 +130,7 @@ export interface ResultViewModel {
   dataDisclaimer: {
     pricingUpdatedAt: string
     pricingSource: string
-  pricingReferences: Array<{
+    pricingReferences: Array<{
       referenceId: string
       providerId: string
       providerName: string
@@ -194,9 +180,7 @@ function formatCurrencyPrice(currency: "USD" | "CNY", value: number): string {
 }
 
 function formatBudgetByCurrency(currency: "USD" | "CNY", annualCostCny: number): string {
-  const budget = currency === "USD"
-    ? annualCostCny / pricingData.exchangeRateUsdToCny
-    : annualCostCny
+  const budget = currency === "USD" ? annualCostCny / pricingData.exchangeRateUsdToCny : annualCostCny
   return formatCurrencyPrice(currency, budget)
 }
 
@@ -234,28 +218,19 @@ function buildCoworkerLead(result: CalculationResult, language: SupportedLanguag
   return `If a coworker earns about what you earn, uses ${result.selectedModel.modelName}, and reaches the same efficiency multiplier and token intensity, they could scale themselves into roughly ${result.effectivePeopleEquivalent.toFixed(2)} old workers. The panel below shows how dangerous that becomes for you.`
 }
 
-function buildVerdict(
-  result: CalculationResult,
-  language: SupportedLanguage,
-): AgentSummaryViewModel["verdictHeadline"] {
+function buildVerdict(result: CalculationResult, language: SupportedLanguage): AgentSummaryViewModel["verdictHeadline"] {
   if (result.isCostInefficient) {
     return language === "zh-CN"
       ? "如果同事也照这个打法来做，他暂时未必会碾压你，但这套打法本身偏浪费。"
       : "If a coworker follows the same setup, they may not crush you yet, but the workflow itself looks wasteful."
   }
   if (result.effectivePeopleEquivalent >= 2) {
-    return language === "zh-CN"
-      ? "如果你的同事也具备这组条件，他对你的威胁已经很高。"
-      : "If your coworker has the same setup, the threat to you is already high."
+    return language === "zh-CN" ? "如果你的同事也具备这组条件，他对你的威胁已经很高。" : "If your coworker has the same setup, the threat to you is already high."
   }
   if (result.effectivePeopleEquivalent >= 1.5) {
-    return language === "zh-CN"
-      ? "如果你的同事也具备这组条件，他已经开始对你形成明显压力。"
-      : "If your coworker has the same setup, they are already creating real pressure on you."
+    return language === "zh-CN" ? "如果你的同事也具备这组条件，他已经开始对你形成明显压力。" : "If your coworker has the same setup, they are already creating real pressure on you."
   }
-  return language === "zh-CN"
-    ? "如果你的同事也具备这组条件，他暂时还不能立刻拉开你们的差距。"
-    : "If your coworker has the same setup, they may not pull away from you immediately yet."
+  return language === "zh-CN" ? "如果你的同事也具备这组条件，他暂时还不能立刻拉开你们的差距。" : "If your coworker has the same setup, they may not pull away from you immediately yet."
 }
 
 function buildVerdictBody(result: CalculationResult, language: SupportedLanguage): string {
@@ -349,13 +324,9 @@ function getDangerScaleSummary(result: CalculationResult, language: SupportedLan
       : `Once a coworker consistently scales to ${result.effectivePeopleEquivalent.toFixed(2)} workers of output, your position becomes high risk.`
   }
   if (result.effectivePeopleEquivalent >= 1.5) {
-    return language === "zh-CN"
-      ? "同事已经开始形成明显效率优势，只是还没到彻底碾压。"
-      : "Your coworker is already building a visible efficiency advantage, just not a total blowout yet."
+    return language === "zh-CN" ? "同事已经开始形成明显效率优势，只是还没到彻底碾压。" : "Your coworker is already building a visible efficiency advantage, just not a total blowout yet."
   }
-  return language === "zh-CN"
-    ? "同事暂时还没有把差距完全拉开，但已经开始积累结构性优势。"
-    : "Your coworker has not fully pulled away yet, but is starting to accumulate structural advantage."
+  return language === "zh-CN" ? "同事暂时还没有把差距完全拉开，但已经开始积累结构性优势。" : "Your coworker has not fully pulled away yet, but is starting to accumulate structural advantage."
 }
 
 function getCostEffectivenessScaleLabel(result: CalculationResult, language: SupportedLanguage): string {
@@ -370,18 +341,12 @@ function getCostEffectivenessScaleLabel(result: CalculationResult, language: Sup
 
 function getCostEffectivenessScaleSummary(result: CalculationResult, language: SupportedLanguage): string {
   if (result.costEffectivenessRatio < 1) {
-    return language === "zh-CN"
-      ? "这套 Agent 用法消耗掉的预算，占比已经高于换回来的效率增幅。"
-      : "This Agent workflow consumes a larger share of budget than the productivity gain it returns."
+    return language === "zh-CN" ? "这套 Agent 用法消耗掉的预算，占比已经高于换回来的效率增幅。" : "This Agent workflow consumes a larger share of budget than the productivity gain it returns."
   }
   if (result.costEffectivenessRatio < 2) {
-    return language === "zh-CN"
-      ? "这套 Agent 用法已经开始值回票价，但还没有形成特别夸张的收益。"
-      : "This Agent workflow is paying for itself, but the upside is not dramatic yet."
+    return language === "zh-CN" ? "这套 Agent 用法已经开始值回票价，但还没有形成特别夸张的收益。" : "This Agent workflow is paying for itself, but the upside is not dramatic yet."
   }
-  return language === "zh-CN"
-    ? "这套 Agent 用法的收益明显跑赢成本，组织更容易接受这样的投入。"
-    : "This Agent workflow is clearly outperforming its cost, making the spend easier to justify."
+  return language === "zh-CN" ? "这套 Agent 用法的收益明显跑赢成本，组织更容易接受这样的投入。" : "This Agent workflow is clearly outperforming its cost, making the spend easier to justify."
 }
 
 function buildAffordableWorkflowExplanation(language: SupportedLanguage): string {
@@ -397,15 +362,11 @@ function buildPeopleEquivalentExplanation(language: SupportedLanguage): string {
 }
 
 function formatWorkflowCount(value: number, language: SupportedLanguage) {
-  return language === "zh-CN"
-    ? `${value.toFixed(2)} 份`
-    : `${value.toFixed(2)} workflows`
+  return language === "zh-CN" ? `${value.toFixed(2)} 份` : `${value.toFixed(2)} workflows`
 }
 
 function formatPeopleEquivalent(value: number, language: SupportedLanguage) {
-  return language === "zh-CN"
-    ? `${value.toFixed(2)} 人`
-    : `${value.toFixed(2)} workers`
+  return language === "zh-CN" ? `${value.toFixed(2)} 人` : `${value.toFixed(2)} workers`
 }
 
 function buildExchangeRateDisclosure(language: SupportedLanguage, selectedCurrency: SalaryCurrency) {
@@ -416,19 +377,10 @@ function buildExchangeRateDisclosure(language: SupportedLanguage, selectedCurren
     : `Budget amounts are shown in USD while the calculator normalizes with ${getExchangeRateText(language)}. Model pricing stays in each provider's native currency.`
 }
 
-export function buildResultViewModel(
-  result: CalculationResult,
-  language: SupportedLanguage,
-  selectedCurrency: SalaryCurrency,
-  region: SiteRegion,
-): ResultViewModel {
-  const cityCoefficient =
-    benchmarkData.cityCoefficients.find((item) => item.tier === result.cityTier)?.coefficient ??
-    benchmarkData.cityCoefficients[3].coefficient
+export function buildResultViewModel(result: CalculationResult, language: SupportedLanguage, selectedCurrency: SalaryCurrency, region: SiteRegion): ResultViewModel {
+  const cityCoefficient = benchmarkData.cityCoefficients.find((item) => item.tier === result.cityTier)?.coefficient ?? benchmarkData.cityCoefficients[3].coefficient
   const dangerScalePosition = clamp(((result.effectivePeopleEquivalent - 1) / 2) * 100, 0, 100)
-  const costEffectivenessScalePosition = Number.isFinite(result.costEffectivenessRatio)
-    ? clamp((result.costEffectivenessRatio / 3) * 100, 0, 100)
-    : 100
+  const costEffectivenessScalePosition = Number.isFinite(result.costEffectivenessRatio) ? clamp((result.costEffectivenessRatio / 3) * 100, 0, 100) : 100
   const annualIncomeDisplay = convertCnyAmountToCurrency(result.annualIncomeCny, selectedCurrency)
   const annualTotalCostDisplay = convertCnyAmountToCurrency(result.annualTotalCostCny, selectedCurrency)
   const dailyAiCostDisplay = convertCnyAmountToCurrency(result.dailyAiCostCny, selectedCurrency)
@@ -439,14 +391,12 @@ export function buildResultViewModel(
   const selectedModelMeta = getLocalizedModelMeta(selectedModel.modelId, language)
   const selectedProviderMeta = getLocalizedProviderMeta(selectedModel.providerId, language)
   const ratio = pricingData.inputOutputRatio
-  const mixedPriceInModelCurrency =
-    (ratio * selectedModel.inputCostPer1mToken + selectedModel.outputCostPer1mToken) / (ratio + 1)
+  const mixedPriceInModelCurrency = (ratio * selectedModel.inputCostPer1mToken + selectedModel.outputCostPer1mToken) / (ratio + 1)
 
   const summarySection: AgentSummaryViewModel = {
     annualIncomeFormatted: formatCurrencyAmount(annualIncomeDisplay, selectedCurrency),
     annualTotalCostFormatted: formatCurrencyAmount(annualTotalCostDisplay, selectedCurrency),
-    annualTotalCostFormula:
-      `${formatCurrencyAmount(annualIncomeDisplay, selectedCurrency)} × (1 + ${cityCoefficient.toFixed(1)}) + ${formatCurrencyAmount(annualIncomeDisplay / 12, selectedCurrency)} = ${formatCurrencyAmount(annualTotalCostDisplay, selectedCurrency)}`,
+    annualTotalCostFormula: `${formatCurrencyAmount(annualIncomeDisplay, selectedCurrency)} × (1 + ${cityCoefficient.toFixed(1)}) + ${formatCurrencyAmount(annualIncomeDisplay / 12, selectedCurrency)} = ${formatCurrencyAmount(annualTotalCostDisplay, selectedCurrency)}`,
     annualTotalCostExplanation: buildAnnualTotalCostExplanation(language),
     cityLabel: getCityTierLabel(result.cityTier, region, language),
     selectedModelName: result.selectedModel.modelName,
@@ -456,31 +406,25 @@ export function buildResultViewModel(
     dailyTokenUsageFormatted: `${result.dailyTokenUsageM.toFixed(2)} M`,
     dailyTokenUsageExplanation: buildDailyTokenUsageExplanation(language),
     annualAiCostFormatted: formatCurrencyAmount(annualAiCostDisplay, selectedCurrency),
-    annualAiCostFormula:
-      `${formatCurrencyAmount(dailyAiCostDisplay, selectedCurrency, { maximumFractionDigits: 2 })} × ${WORKING_DAYS_PER_YEAR} = ${formatCurrencyAmount(annualAiCostDisplay, selectedCurrency)}`,
+    annualAiCostFormula: `${formatCurrencyAmount(dailyAiCostDisplay, selectedCurrency, { maximumFractionDigits: 2 })} × ${WORKING_DAYS_PER_YEAR} = ${formatCurrencyAmount(annualAiCostDisplay, selectedCurrency)}`,
     annualAiCostExplanation: buildAnnualAiCostExplanation(language),
     dailyAiCostFormatted: formatCurrencyAmount(dailyAiCostDisplay, selectedCurrency, { maximumFractionDigits: 2 }),
-    dailyAiCostFormula:
-      `${result.dailyTokenUsageM.toFixed(2)} × ${formatCurrencyAmount(displayMixedCostPer1m, selectedCurrency, { maximumFractionDigits: 3 })} = ${formatCurrencyAmount(dailyAiCostDisplay, selectedCurrency, { maximumFractionDigits: 2 })}`,
+    dailyAiCostFormula: `${result.dailyTokenUsageM.toFixed(2)} × ${formatCurrencyAmount(displayMixedCostPer1m, selectedCurrency, { maximumFractionDigits: 3 })} = ${formatCurrencyAmount(dailyAiCostDisplay, selectedCurrency, { maximumFractionDigits: 2 })}`,
     dailyAiCostExplanation: buildDailyAiCostExplanation(language),
     aiCostShareFormatted: formatPercent(result.aiCostShareOfSalary),
-    aiCostShareFormula:
-      `${formatCurrencyAmount(annualAiCostDisplay, selectedCurrency)} ÷ ${formatCurrencyAmount(annualTotalCostDisplay, selectedCurrency)} = ${formatPercent(result.aiCostShareOfSalary)}`,
+    aiCostShareFormula: `${formatCurrencyAmount(annualAiCostDisplay, selectedCurrency)} ÷ ${formatCurrencyAmount(annualTotalCostDisplay, selectedCurrency)} = ${formatPercent(result.aiCostShareOfSalary)}`,
     aiCostShareExplanation: buildAiCostShareExplanation(language),
     costEffectivenessFormatted: formatRatio(result.costEffectivenessRatio),
-    costEffectivenessFormula:
-      `${formatPercent(result.efficiencyGainRatio)} ÷ ${formatPercent(result.aiCostShareOfSalary)} = ${formatRatio(result.costEffectivenessRatio)}`,
+    costEffectivenessFormula: `${formatPercent(result.efficiencyGainRatio)} ÷ ${formatPercent(result.aiCostShareOfSalary)} = ${formatRatio(result.costEffectivenessRatio)}`,
     costEffectivenessExplanation: buildCostEffectivenessExplanation(language),
     costEffectivenessScalePosition,
     costEffectivenessScaleLabel: getCostEffectivenessScaleLabel(result, language),
     costEffectivenessScaleSummary: getCostEffectivenessScaleSummary(result, language),
     affordableWorkflowCountFormatted: formatWorkflowCount(result.affordableWorkflowCount, language),
-    affordableWorkflowFormula:
-      `${formatCurrencyAmount(annualTotalCostDisplay, selectedCurrency)} ÷ ${formatCurrencyAmount(annualAiCostDisplay, selectedCurrency)} = ${formatWorkflowCount(result.affordableWorkflowCount, language)}`,
+    affordableWorkflowFormula: `${formatCurrencyAmount(annualTotalCostDisplay, selectedCurrency)} ÷ ${formatCurrencyAmount(annualAiCostDisplay, selectedCurrency)} = ${formatWorkflowCount(result.affordableWorkflowCount, language)}`,
     affordableWorkflowExplanation: buildAffordableWorkflowExplanation(language),
     effectivePeopleEquivalentFormatted: formatPeopleEquivalent(result.effectivePeopleEquivalent, language),
-    effectivePeopleEquivalentFormula:
-      `1 + (${result.performanceMultiplier.toFixed(2)} - 1) × min(${result.affordableWorkflowCount.toFixed(2)}, 1) = ${formatPeopleEquivalent(result.effectivePeopleEquivalent, language)}`,
+    effectivePeopleEquivalentFormula: `1 + (${result.performanceMultiplier.toFixed(2)} - 1) × min(${result.affordableWorkflowCount.toFixed(2)}, 1) = ${formatPeopleEquivalent(result.effectivePeopleEquivalent, language)}`,
     effectivePeopleEquivalentExplanation: buildPeopleEquivalentExplanation(language),
     dangerScalePosition,
     dangerScaleLabel: getDangerScaleLabel(result, language),
@@ -495,11 +439,8 @@ export function buildResultViewModel(
       effectivePeopleEquivalent: formatPeopleEquivalent(result.effectivePeopleEquivalent, language),
       modelName: result.selectedModel.modelName,
       verdictHeadline: buildVerdict(result, language),
-      exchangeRateText: selectedCurrency === "USD"
-        ? language === "zh-CN"
-          ? `按 ${getExchangeRateText(language)} 静态汇率估算。`
-          : `Estimated with the static rate ${getExchangeRateText(language)}.`
-        : undefined,
+      exchangeRateText:
+        selectedCurrency === "USD" ? (language === "zh-CN" ? `按 ${getExchangeRateText(language)} 静态汇率估算。` : `Estimated with the static rate ${getExchangeRateText(language)}.`) : undefined,
     }),
   }
 
@@ -517,36 +458,25 @@ export function buildResultViewModel(
     availabilityStatus: getModelAvailabilityLabel(selectedModel.availabilityStatus, language),
     inputPriceFormatted: formatCurrencyPrice(selectedModel.currency, selectedModel.inputCostPer1mToken),
     outputPriceFormatted: formatCurrencyPrice(selectedModel.currency, selectedModel.outputCostPer1mToken),
-    cacheReadPriceFormatted:
-      selectedModel.cacheReadCostPer1mToken !== undefined
-        ? formatCurrencyPrice(selectedModel.currency, selectedModel.cacheReadCostPer1mToken)
-        : undefined,
-    cacheWritePriceFormatted:
-      selectedModel.cacheWriteCostPer1mToken !== undefined
-        ? formatCurrencyPrice(selectedModel.currency, selectedModel.cacheWriteCostPer1mToken)
-        : undefined,
+    cacheReadPriceFormatted: selectedModel.cacheReadCostPer1mToken !== undefined ? formatCurrencyPrice(selectedModel.currency, selectedModel.cacheReadCostPer1mToken) : undefined,
+    cacheWritePriceFormatted: selectedModel.cacheWriteCostPer1mToken !== undefined ? formatCurrencyPrice(selectedModel.currency, selectedModel.cacheWriteCostPer1mToken) : undefined,
     mixedPriceFormatted: `${formatCurrencyPrice(selectedModel.currency, mixedPriceInModelCurrency)} / 1M`,
-    mixedPriceFormula:
-      `(${ratio} × ${formatCurrencyPrice(selectedModel.currency, selectedModel.inputCostPer1mToken)} + ${formatCurrencyPrice(selectedModel.currency, selectedModel.outputCostPer1mToken)}) ÷ ${ratio + 1} = ${formatCurrencyPrice(selectedModel.currency, mixedPriceInModelCurrency)} / 1M`,
+    mixedPriceFormula: `(${ratio} × ${formatCurrencyPrice(selectedModel.currency, selectedModel.inputCostPer1mToken)} + ${formatCurrencyPrice(selectedModel.currency, selectedModel.outputCostPer1mToken)}) ÷ ${ratio + 1} = ${formatCurrencyPrice(selectedModel.currency, mixedPriceInModelCurrency)} / 1M`,
     mixedPriceExplanation:
       language === "zh-CN"
         ? `综合单价按输入:输出 = ${ratio}:1 来折算，先保留模型官方原生币种；内部做预算换算时，再按需要统一折成人民币并回显为 ${getCurrencyLabel(selectedCurrency, language)}。`
-        : `The blended price uses an input:output mix of ${ratio}:1 and keeps the model's native pricing currency. Internal budget calculations normalize in CNY when needed, then render back in ${getCurrencyLabel(selectedCurrency, language)}.`
-    ,
+        : `The blended price uses an input:output mix of ${ratio}:1 and keeps the model's native pricing currency. Internal budget calculations normalize in CNY when needed, then render back in ${getCurrencyLabel(selectedCurrency, language)}.`,
     dailyTokenUsageFormatted: `${result.dailyTokenUsageM.toFixed(2)} M / day`,
     annualTokenUsageFormatted: formatTokens(result.annualTokenUsage),
     dailyAiCostFormatted: formatCurrencyAmount(dailyAiCostDisplay, selectedCurrency, { maximumFractionDigits: 2 }),
     annualAiCostFormatted: formatCurrencyAmount(annualAiCostDisplay, selectedCurrency),
-    dailyAiCostFormula:
-      `${result.dailyTokenUsageM.toFixed(2)} × ${formatCurrencyAmount(displayMixedCostPer1m, selectedCurrency, { maximumFractionDigits: 3 })} = ${formatCurrencyAmount(dailyAiCostDisplay, selectedCurrency, { maximumFractionDigits: 2 })}`,
+    dailyAiCostFormula: `${result.dailyTokenUsageM.toFixed(2)} × ${formatCurrencyAmount(displayMixedCostPer1m, selectedCurrency, { maximumFractionDigits: 3 })} = ${formatCurrencyAmount(dailyAiCostDisplay, selectedCurrency, { maximumFractionDigits: 2 })}`,
     dailyAiCostExplanation: buildDailyAiCostExplanation(language),
-    annualAiCostFormula:
-      `${formatCurrencyAmount(dailyAiCostDisplay, selectedCurrency, { maximumFractionDigits: 2 })} × ${WORKING_DAYS_PER_YEAR} = ${formatCurrencyAmount(annualAiCostDisplay, selectedCurrency)}`,
+    annualAiCostFormula: `${formatCurrencyAmount(dailyAiCostDisplay, selectedCurrency, { maximumFractionDigits: 2 })} × ${WORKING_DAYS_PER_YEAR} = ${formatCurrencyAmount(annualAiCostDisplay, selectedCurrency)}`,
     annualAiCostExplanation: buildAnnualAiCostExplanation(language),
     fullBudgetTotalTokensFormatted: formatTokens(result.fullBudgetTotalTokens),
     fullBudgetWorkdayTokensFormatted: formatTokens(result.fullBudgetWorkdayTokens),
-    workdayAverageFormula:
-      `${formatCurrencyAmount(annualTotalCostDisplay, selectedCurrency)} ÷ ${formatCurrencyAmount(displayMixedCostPer1m, selectedCurrency, { maximumFractionDigits: 3 })} ÷ ${WORKING_DAYS_PER_YEAR} = ${formatTokens(result.fullBudgetWorkdayTokens)}`,
+    workdayAverageFormula: `${formatCurrencyAmount(annualTotalCostDisplay, selectedCurrency)} ÷ ${formatCurrencyAmount(displayMixedCostPer1m, selectedCurrency, { maximumFractionDigits: 3 })} ÷ ${WORKING_DAYS_PER_YEAR} = ${formatTokens(result.fullBudgetWorkdayTokens)}`,
     exchangeRateDisclosure,
   }
 
@@ -561,20 +491,12 @@ export function buildResultViewModel(
       modelName: tc.modelName,
       modelDescription: modelMeta.description,
       averageWorkdayTokensFormatted: formatTokens(tc.totalTokens / WORKING_DAYS_PER_YEAR),
-      mixInputFormula:
-        `${formatBudgetByCurrency(tc.pricingCurrency, result.annualTotalCostCny)} ÷ (${pricingData.inputOutputRatio} × ${formatCurrencyPrice(tc.pricingCurrency, tc.inputCostPer1mToken)} + ${formatCurrencyPrice(tc.pricingCurrency, tc.outputCostPer1mToken)}) × ${pricingData.inputOutputRatio} = ${formatTokens(tc.inputTokensInMix)}`,
-      mixOutputFormula:
-        `${formatBudgetByCurrency(tc.pricingCurrency, result.annualTotalCostCny)} ÷ (${pricingData.inputOutputRatio} × ${formatCurrencyPrice(tc.pricingCurrency, tc.inputCostPer1mToken)} + ${formatCurrencyPrice(tc.pricingCurrency, tc.outputCostPer1mToken)}) = ${formatTokens(tc.outputTokensInMix)}`,
+      mixInputFormula: `${formatBudgetByCurrency(tc.pricingCurrency, result.annualTotalCostCny)} ÷ (${pricingData.inputOutputRatio} × ${formatCurrencyPrice(tc.pricingCurrency, tc.inputCostPer1mToken)} + ${formatCurrencyPrice(tc.pricingCurrency, tc.outputCostPer1mToken)}) × ${pricingData.inputOutputRatio} = ${formatTokens(tc.inputTokensInMix)}`,
+      mixOutputFormula: `${formatBudgetByCurrency(tc.pricingCurrency, result.annualTotalCostCny)} ÷ (${pricingData.inputOutputRatio} × ${formatCurrencyPrice(tc.pricingCurrency, tc.inputCostPer1mToken)} + ${formatCurrencyPrice(tc.pricingCurrency, tc.outputCostPer1mToken)}) = ${formatTokens(tc.outputTokensInMix)}`,
       inputPriceFormatted: formatCurrencyPrice(tc.pricingCurrency, tc.inputCostPer1mToken),
       outputPriceFormatted: formatCurrencyPrice(tc.pricingCurrency, tc.outputCostPer1mToken),
-      cacheReadPriceFormatted:
-        tc.cacheReadCostPer1mToken !== undefined
-          ? formatCurrencyPrice(tc.pricingCurrency, tc.cacheReadCostPer1mToken)
-          : undefined,
-      cacheWritePriceFormatted:
-        tc.cacheWriteCostPer1mToken !== undefined
-          ? formatCurrencyPrice(tc.pricingCurrency, tc.cacheWriteCostPer1mToken)
-          : undefined,
+      cacheReadPriceFormatted: tc.cacheReadCostPer1mToken !== undefined ? formatCurrencyPrice(tc.pricingCurrency, tc.cacheReadCostPer1mToken) : undefined,
+      cacheWritePriceFormatted: tc.cacheWriteCostPer1mToken !== undefined ? formatCurrencyPrice(tc.pricingCurrency, tc.cacheWriteCostPer1mToken) : undefined,
       pricingContext: modelMeta.pricingContext,
       pricingNote: modelMeta.pricingNote,
       sourceLabel: modelMeta.sourceLabel,
@@ -604,32 +526,29 @@ export function buildResultViewModel(
     })
     .filter((provider) => provider.models.length > 0)
 
-  const pricingReferences = pricingData.models.reduce<ResultViewModel["dataDisclaimer"]["pricingReferences"]>(
-    (references, model) => {
-      const providerMeta = getLocalizedProviderMeta(model.providerId, language)
-      const modelMeta = getLocalizedModelMeta(model.id, language)
-      const referenceId = `${model.providerId}:${model.sourceUrl}:${model.sourceSyncedAt}:${model.sourceLabel}`
-      const existingReference = references.find((reference) => reference.referenceId === referenceId)
+  const pricingReferences = pricingData.models.reduce<ResultViewModel["dataDisclaimer"]["pricingReferences"]>((references, model) => {
+    const providerMeta = getLocalizedProviderMeta(model.providerId, language)
+    const modelMeta = getLocalizedModelMeta(model.id, language)
+    const referenceId = `${model.providerId}:${model.sourceUrl}:${model.sourceSyncedAt}:${model.sourceLabel}`
+    const existingReference = references.find((reference) => reference.referenceId === referenceId)
 
-      if (existingReference) {
-        existingReference.sourceNote = `${existingReference.sourceNote}; ${model.name}: ${modelMeta.pricingContext ?? modelMeta.sourceNote}`
-        return references
-      }
-
-      references.push({
-        referenceId,
-        providerId: model.providerId,
-        providerName: providerMeta.providerName,
-        sourceLabel: modelMeta.sourceLabel,
-        sourceUrl: model.sourceUrl,
-        sourceSyncedAt: model.sourceSyncedAt,
-        sourceNote: `${model.name}: ${modelMeta.pricingContext ?? modelMeta.sourceNote}`,
-      })
-
+    if (existingReference) {
+      existingReference.sourceNote = `${existingReference.sourceNote}; ${model.name}: ${modelMeta.pricingContext ?? modelMeta.sourceNote}`
       return references
-    },
-    [],
-  )
+    }
+
+    references.push({
+      referenceId,
+      providerId: model.providerId,
+      providerName: providerMeta.providerName,
+      sourceLabel: modelMeta.sourceLabel,
+      sourceUrl: model.sourceUrl,
+      sourceSyncedAt: model.sourceSyncedAt,
+      sourceNote: `${model.name}: ${modelMeta.pricingContext ?? modelMeta.sourceNote}`,
+    })
+
+    return references
+  }, [])
 
   return {
     summarySection,

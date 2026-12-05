@@ -16,9 +16,7 @@ export function StorySection({ cards }: StorySectionProps) {
           <h2 id="story-title" className="display-type text-4xl font-semibold sm:text-5xl">
             {t("story.sectionTitle")}
           </h2>
-          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
-            {t("story.sectionDescription")}
-          </p>
+          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">{t("story.sectionDescription")}</p>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {cards.map((card) => (

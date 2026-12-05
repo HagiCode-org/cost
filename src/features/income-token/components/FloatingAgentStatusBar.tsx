@@ -21,18 +21,10 @@ export function FloatingAgentStatusBar({ data, topOffset }: FloatingAgentStatusB
   const { t } = useTranslation()
   const { shareState, shareCurrentSite } = useShareCurrentSite({ hasResult: true })
 
-  const shareLabel =
-    shareState === "copied"
-      ? t("share.copied")
-      : shareState === "error"
-        ? t("share.failed")
-        : t("share.currentSite")
+  const shareLabel = shareState === "copied" ? t("share.copied") : shareState === "error" ? t("share.failed") : t("share.currentSite")
 
   return (
-    <div
-      className="fixed inset-x-0 z-40 px-4 transition-all duration-300"
-      style={{ top: topOffset + 8 }}
-    >
+    <div className="fixed inset-x-0 z-40 px-4 transition-all duration-300" style={{ top: topOffset + 8 }}>
       <div className="mx-auto max-w-5xl">
         <div className={cn("flex items-center gap-3 rounded-2xl border px-4 py-3 shadow-lg backdrop-blur-md", verdictToneStyles[data.verdictTone])}>
           <AlertTriangle className="size-4 shrink-0" aria-hidden="true" />

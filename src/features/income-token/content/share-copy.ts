@@ -19,13 +19,11 @@ const shareTemplateKeys = {
   challenge: "shareTemplates.challenge",
 } as const
 
-export function buildShareCopy(
-  language: SupportedLanguage,
-  values: ShareCopyValues,
-  templateId = DEFAULT_SHARE_COPY_TEMPLATE_ID,
-) {
+export function buildShareCopy(language: SupportedLanguage, values: ShareCopyValues, templateId = DEFAULT_SHARE_COPY_TEMPLATE_ID) {
   const templateKey = shareTemplateKeys[templateId as keyof typeof shareTemplateKeys] ?? shareTemplateKeys["cost-impact"]
   const t = i18n.getFixedT(language)
 
-  return t(templateKey as string, { ...values }).replace(/\s+/g, " ").trim()
+  return t(templateKey as string, { ...values })
+    .replace(/\s+/g, " ")
+    .trim()
 }

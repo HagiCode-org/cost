@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import { buildResultViewModel } from "./build-result-view-model"
 import { evaluate } from "./calculate-ai-risk"
@@ -36,16 +36,12 @@ describe("buildResultViewModel", () => {
     expect(viewModel.dataDisclaimer.pricingReferences.some((reference) => reference.sourceLabel === "BigModel API Pricing (China)")).toBe(true)
     expect(viewModel.summarySection.shareCopy).toContain("$")
 
-    const deepSeekModels = viewModel.tokenListSection.pricingProviders
-      .find((provider) => provider.providerId === "deepseek")
-      ?.models
+    const deepSeekModels = viewModel.tokenListSection.pricingProviders.find((provider) => provider.providerId === "deepseek")?.models
     const deepSeekOffPeak = deepSeekModels?.find((model) => model.modelId === "deepseek-flash")
     expect(deepSeekOffPeak?.cacheReadPriceFormatted).toBe("$0.003")
     expect(deepSeekOffPeak?.cacheWritePriceFormatted).toBeUndefined()
 
-    const disclosedModelIds = viewModel.tokenListSection.pricingProviders.flatMap((provider) =>
-      provider.models.map((model) => model.modelId),
-    )
+    const disclosedModelIds = viewModel.tokenListSection.pricingProviders.flatMap((provider) => provider.models.map((model) => model.modelId))
     expect(disclosedModelIds).toHaveLength(pricingData.models.length)
     expect(new Set(disclosedModelIds)).toEqual(new Set(pricingData.models.map((model) => model.id)))
   })

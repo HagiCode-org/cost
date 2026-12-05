@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import { evaluate } from "./calculate-ai-risk"
 import { evaluateSpecialTitles } from "./evaluate-special-titles"
@@ -157,17 +157,26 @@ describe("evaluateSpecialTitles", () => {
   it("matches cost-tamer only when both ROI thresholds are satisfied", () => {
     const matched = evaluateSpecialTitles({
       rawInput: buildRawInput(),
-      calculationResult: buildCalculationResult({ costEffectivenessRatio: 2.5, aiCostShareOfSalary: 0.15 }),
+      calculationResult: buildCalculationResult({
+        costEffectivenessRatio: 2.5,
+        aiCostShareOfSalary: 0.15,
+      }),
       earnedTitleIds: [],
     })
     const lowRoi = evaluateSpecialTitles({
       rawInput: buildRawInput(),
-      calculationResult: buildCalculationResult({ costEffectivenessRatio: 2.49, aiCostShareOfSalary: 0.15 }),
+      calculationResult: buildCalculationResult({
+        costEffectivenessRatio: 2.49,
+        aiCostShareOfSalary: 0.15,
+      }),
       earnedTitleIds: [],
     })
     const highCostShare = evaluateSpecialTitles({
       rawInput: buildRawInput(),
-      calculationResult: buildCalculationResult({ costEffectivenessRatio: 2.5, aiCostShareOfSalary: 0.151 }),
+      calculationResult: buildCalculationResult({
+        costEffectivenessRatio: 2.5,
+        aiCostShareOfSalary: 0.151,
+      }),
       earnedTitleIds: [],
     })
 

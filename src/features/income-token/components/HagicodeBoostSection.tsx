@@ -54,14 +54,10 @@ function formatSignedCurrency(value: number, currency: SalaryCurrency) {
 
 function getDeltaTone(value: number, mode: "positive" | "negative" = "positive") {
   if (value > 0) {
-    return mode === "positive"
-      ? "border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"
-      : "border-destructive/30 bg-destructive/10 text-destructive"
+    return mode === "positive" ? "border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "border-destructive/30 bg-destructive/10 text-destructive"
   }
   if (value < 0) {
-    return mode === "positive"
-      ? "border-destructive/30 bg-destructive/10 text-destructive"
-      : "border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"
+    return mode === "positive" ? "border-destructive/30 bg-destructive/10 text-destructive" : "border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"
   }
   return "border-border bg-muted/25 text-muted-foreground"
 }
@@ -78,34 +74,24 @@ interface ComparisonMetricCardProps {
   boostedLabel: string
 }
 
-function ComparisonMetricCard({
-  label,
-  before,
-  after,
-  delta,
-  deltaValue,
-  deltaMode = "positive",
-  formula,
-  currentLabel,
-  boostedLabel,
-}: ComparisonMetricCardProps) {
+function ComparisonMetricCard({ label, before, after, delta, deltaValue, deltaMode = "positive", formula, currentLabel, boostedLabel }: ComparisonMetricCardProps) {
   return (
     <div className="min-w-0 rounded-[1.5rem] border border-border/80 bg-background p-4">
       <div className="flex items-start justify-between gap-3">
         <p className="min-w-0 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
-        <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${getDeltaTone(deltaValue, deltaMode)}`}>
-          {delta}
-        </span>
+        <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${getDeltaTone(deltaValue, deltaMode)}`}>{delta}</span>
       </div>
 
-        <div className="mt-3 flex items-center gap-3">
+      <div className="mt-3 flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{currentLabel}</p>
           <p className="mt-1 truncate display-type text-xl font-bold">{before}</p>
         </div>
         <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div className="min-w-0 flex-1 text-right">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground"><LinkHagicode>{boostedLabel}</LinkHagicode></p>
+          <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+            <LinkHagicode>{boostedLabel}</LinkHagicode>
+          </p>
           <p className="mt-1 truncate display-type text-xl font-bold text-primary">{after}</p>
         </div>
       </div>
@@ -149,10 +135,7 @@ export function HagicodeBoostSection({ baseInput, selectedCurrency, region }: Ha
   const tokenEfficiencyFactor = tokenEfficiencyBoost[0] ?? DEFAULT_TOKEN_EFFICIENCY
 
   const baseResult = useMemo(() => evaluate(baseInput), [baseInput])
-  const baseViewModel = useMemo(
-    () => buildResultViewModel(baseResult, language, selectedCurrency, region),
-    [baseResult, language, region, selectedCurrency],
-  )
+  const baseViewModel = useMemo(() => buildResultViewModel(baseResult, language, selectedCurrency, region), [baseResult, language, region, selectedCurrency])
 
   const boostedInput = useMemo(
     () => ({
@@ -160,7 +143,7 @@ export function HagicodeBoostSection({ baseInput, selectedCurrency, region }: Ha
       performanceMultiplier: baseInput.performanceMultiplier * boostFactor,
       dailyTokenUsageM: (baseInput.dailyTokenUsageM * boostFactor) / tokenEfficiencyFactor,
     }),
-    [baseInput, boostFactor, tokenEfficiencyFactor]
+    [baseInput, boostFactor, tokenEfficiencyFactor],
   )
 
   const boostedViewModel = useMemo(() => {
@@ -186,12 +169,7 @@ export function HagicodeBoostSection({ baseInput, selectedCurrency, region }: Ha
         ? "border-amber-500/25 bg-amber-500/8 text-amber-700 dark:text-amber-300"
         : "border-primary/25 bg-primary/8 text-emerald-700 dark:text-emerald-300"
 
-  const shareLabel =
-    shareState === "copied"
-      ? t("share.copied")
-      : shareState === "error"
-        ? t("share.failed")
-        : t("share.currentSite")
+  const shareLabel = shareState === "copied" ? t("share.copied") : shareState === "error" ? t("share.failed") : t("share.currentSite")
 
   return (
     <section className="glass-panel surface-outline mx-auto min-w-0 w-full max-w-7xl rounded-[1.5rem] p-5 sm:rounded-[2rem] sm:p-8" aria-labelledby="hagicode-boost-heading">
@@ -213,11 +191,11 @@ export function HagicodeBoostSection({ baseInput, selectedCurrency, region }: Ha
 
         <div className="min-w-0 space-y-3 rounded-[1.5rem] border border-border/80 bg-background px-4 py-4 text-left sm:min-w-[12rem] sm:text-right">
           <div>
-            <p className="mono-label text-muted-foreground"><LinkHagicode>{t("results.hagicode.multiplierLabel")}</LinkHagicode></p>
-            <p className="mt-2 display-type text-3xl font-bold text-primary">{boostFactor}</p>
-            <p className="mt-2 text-xs text-muted-foreground">
-              {t("results.hagicode.utilizationCompact", { value: formatMultiplier(tokenEfficiencyFactor) })}
+            <p className="mono-label text-muted-foreground">
+              <LinkHagicode>{t("results.hagicode.multiplierLabel")}</LinkHagicode>
             </p>
+            <p className="mt-2 display-type text-3xl font-bold text-primary">{boostFactor}</p>
+            <p className="mt-2 text-xs text-muted-foreground">{t("results.hagicode.utilizationCompact", { value: formatMultiplier(tokenEfficiencyFactor) })}</p>
           </div>
           <div className="flex justify-start sm:justify-end">
             <Button
@@ -241,22 +219,16 @@ export function HagicodeBoostSection({ baseInput, selectedCurrency, region }: Ha
       <div className="mt-6 min-w-0 overflow-hidden rounded-[1.75rem] border border-border/80 bg-background p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold text-foreground"><LinkHagicode>{t("results.hagicode.sliderLabel")}</LinkHagicode></p>
+            <p className="text-sm font-semibold text-foreground">
+              <LinkHagicode>{t("results.hagicode.sliderLabel")}</LinkHagicode>
+            </p>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t("results.hagicode.sliderHint")}</p>
           </div>
           <p className="font-mono text-sm font-semibold text-primary">{boostFactor}</p>
         </div>
 
         <div className="mt-5 px-1">
-          <Slider
-            value={hagicodeBoost}
-            min={MIN_BOOST}
-            max={MAX_BOOST}
-            step={BOOST_STEP}
-            onValueChange={setHagicodeBoost}
-            aria-label={t("results.hagicode.sliderLabel")}
-            className="cursor-pointer"
-          />
+          <Slider value={hagicodeBoost} min={MIN_BOOST} max={MAX_BOOST} step={BOOST_STEP} onValueChange={setHagicodeBoost} aria-label={t("results.hagicode.sliderLabel")} className="cursor-pointer" />
         </div>
 
         <div className="mt-3 flex items-center justify-between text-[11px] font-medium text-muted-foreground">
@@ -270,9 +242,7 @@ export function HagicodeBoostSection({ baseInput, selectedCurrency, region }: Ha
         <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-semibold text-foreground">{t("results.hagicode.utilizationLabel")}</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              {t("results.hagicode.utilizationHint")}
-            </p>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t("results.hagicode.utilizationHint")}</p>
           </div>
           <p className="font-mono text-sm font-semibold text-primary">{formatMultiplier(tokenEfficiencyFactor)}</p>
         </div>
@@ -306,97 +276,98 @@ export function HagicodeBoostSection({ baseInput, selectedCurrency, region }: Ha
             <ChevronDown className={cn("size-4 shrink-0 transition-transform", detailOpen && "rotate-180")} aria-hidden="true" />
           </CollapsibleTrigger>
           <CollapsibleContent>
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
-          <ComparisonMetricCard
-            label={t("results.hagicode.scaledEfficiency")}
-            before={formatMultiplier(baseInput.performanceMultiplier)}
-            after={formatMultiplier(boostedPerformance)}
-            delta={formatSignedDelta(boostedPerformance - baseInput.performanceMultiplier, "x")}
-            deltaValue={boostedPerformance - baseInput.performanceMultiplier}
-            formula={`${formatMultiplier(baseInput.performanceMultiplier)} x ${boostFactor} = ${formatMultiplier(boostedPerformance)}`}
-            currentLabel={t("results.hagicode.currentLabel")}
-            boostedLabel={t("results.hagicode.boostedLabel")}
-          />
-          <ComparisonMetricCard
-            label={t("results.hagicode.scaledTokenUsage")}
-            before={formatTokenUsage(baseInput.dailyTokenUsageM)}
-            after={formatTokenUsage(boostedTokenUsage)}
-            delta={formatSignedDelta(boostedTokenUsage - baseInput.dailyTokenUsageM, " M")}
-            deltaValue={boostedTokenUsage - baseInput.dailyTokenUsageM}
-            deltaMode="negative"
-            formula={`${formatTokenUsage(baseInput.dailyTokenUsageM)} x ${boostFactor} ÷ ${formatMultiplier(tokenEfficiencyFactor)} = ${formatTokenUsage(boostedTokenUsage)} (${formatTokenUsage(rawScaledTokenUsage)} ÷ ${formatMultiplier(tokenEfficiencyFactor)})`}
-            currentLabel={t("results.hagicode.currentLabel")}
-            boostedLabel={t("results.hagicode.boostedLabel")}
-          />
-          <ComparisonMetricCard
-            label={t("results.hagicode.scaledAnnualAiCost")}
-            before={formatCurrencyAmountFromCny(baseResult.annualAiCostCny, selectedCurrency, {
-              maximumFractionDigits: selectedCurrency === "USD" ? 0 : 0,
-            })}
-            after={formatCurrencyAmountFromCny(boostedAnnualAiCost, selectedCurrency, {
-              maximumFractionDigits: selectedCurrency === "USD" ? 0 : 0,
-            })}
-            delta={formatSignedCurrency(annualAiCostDelta, selectedCurrency)}
-            deltaValue={annualAiCostDelta}
-            deltaMode="negative"
-            formula={t("results.hagicode.scaledAnnualAiCostFormula", {
-              tokenUsage: formatTokenUsage(boostedTokenUsage),
-              cost: formatCurrencyAmountFromCny(boostedAnnualAiCost, selectedCurrency, {
-                maximumFractionDigits: selectedCurrency === "USD" ? 0 : 0,
-              }),
-            })}
-            currentLabel={t("results.hagicode.currentLabel")}
-            boostedLabel={t("results.hagicode.boostedLabel")}
-          />
-          <ComparisonMetricCard
-            label={t("results.hagicode.syncResult")}
-            before={`${baseSummary.effectivePeopleEquivalentFormatted} / ${baseSummary.costEffectivenessFormatted}`}
-            after={`${boostedSummary.effectivePeopleEquivalentFormatted} / ${boostedSummary.costEffectivenessFormatted}`}
-            delta={`${formatSignedDelta(threatDelta, " 人")} · ${formatSignedDelta(costEffectivenessDelta, "x")}`}
-            deltaValue={threatDelta}
-            deltaMode="negative"
-            formula={t("results.hagicode.syncFormula", {
-              threatBefore: baseSummary.effectivePeopleEquivalentFormatted,
-              threatAfter: boostedSummary.effectivePeopleEquivalentFormatted,
-              valueBefore: baseSummary.costEffectivenessFormatted,
-              valueAfter: boostedSummary.costEffectivenessFormatted,
-            })}
-            currentLabel={t("results.hagicode.currentLabel")}
-            boostedLabel={t("results.hagicode.boostedLabel")}
-          />
-        </div>
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              <ComparisonMetricCard
+                label={t("results.hagicode.scaledEfficiency")}
+                before={formatMultiplier(baseInput.performanceMultiplier)}
+                after={formatMultiplier(boostedPerformance)}
+                delta={formatSignedDelta(boostedPerformance - baseInput.performanceMultiplier, "x")}
+                deltaValue={boostedPerformance - baseInput.performanceMultiplier}
+                formula={`${formatMultiplier(baseInput.performanceMultiplier)} x ${boostFactor} = ${formatMultiplier(boostedPerformance)}`}
+                currentLabel={t("results.hagicode.currentLabel")}
+                boostedLabel={t("results.hagicode.boostedLabel")}
+              />
+              <ComparisonMetricCard
+                label={t("results.hagicode.scaledTokenUsage")}
+                before={formatTokenUsage(baseInput.dailyTokenUsageM)}
+                after={formatTokenUsage(boostedTokenUsage)}
+                delta={formatSignedDelta(boostedTokenUsage - baseInput.dailyTokenUsageM, " M")}
+                deltaValue={boostedTokenUsage - baseInput.dailyTokenUsageM}
+                deltaMode="negative"
+                formula={`${formatTokenUsage(baseInput.dailyTokenUsageM)} x ${boostFactor} ÷ ${formatMultiplier(tokenEfficiencyFactor)} = ${formatTokenUsage(boostedTokenUsage)} (${formatTokenUsage(rawScaledTokenUsage)} ÷ ${formatMultiplier(tokenEfficiencyFactor)})`}
+                currentLabel={t("results.hagicode.currentLabel")}
+                boostedLabel={t("results.hagicode.boostedLabel")}
+              />
+              <ComparisonMetricCard
+                label={t("results.hagicode.scaledAnnualAiCost")}
+                before={formatCurrencyAmountFromCny(baseResult.annualAiCostCny, selectedCurrency, {
+                  maximumFractionDigits: selectedCurrency === "USD" ? 0 : 0,
+                })}
+                after={formatCurrencyAmountFromCny(boostedAnnualAiCost, selectedCurrency, {
+                  maximumFractionDigits: selectedCurrency === "USD" ? 0 : 0,
+                })}
+                delta={formatSignedCurrency(annualAiCostDelta, selectedCurrency)}
+                deltaValue={annualAiCostDelta}
+                deltaMode="negative"
+                formula={t("results.hagicode.scaledAnnualAiCostFormula", {
+                  tokenUsage: formatTokenUsage(boostedTokenUsage),
+                  cost: formatCurrencyAmountFromCny(boostedAnnualAiCost, selectedCurrency, {
+                    maximumFractionDigits: selectedCurrency === "USD" ? 0 : 0,
+                  }),
+                })}
+                currentLabel={t("results.hagicode.currentLabel")}
+                boostedLabel={t("results.hagicode.boostedLabel")}
+              />
+              <ComparisonMetricCard
+                label={t("results.hagicode.syncResult")}
+                before={`${baseSummary.effectivePeopleEquivalentFormatted} / ${baseSummary.costEffectivenessFormatted}`}
+                after={`${boostedSummary.effectivePeopleEquivalentFormatted} / ${boostedSummary.costEffectivenessFormatted}`}
+                delta={`${formatSignedDelta(threatDelta, " 人")} · ${formatSignedDelta(costEffectivenessDelta, "x")}`}
+                deltaValue={threatDelta}
+                deltaMode="negative"
+                formula={t("results.hagicode.syncFormula", {
+                  threatBefore: baseSummary.effectivePeopleEquivalentFormatted,
+                  threatAfter: boostedSummary.effectivePeopleEquivalentFormatted,
+                  valueBefore: baseSummary.costEffectivenessFormatted,
+                  valueAfter: boostedSummary.costEffectivenessFormatted,
+                })}
+                currentLabel={t("results.hagicode.currentLabel")}
+                boostedLabel={t("results.hagicode.boostedLabel")}
+              />
+            </div>
 
-        <div className="mt-5 rounded-[1.5rem] border border-primary/15 bg-primary/6 p-4">
-          <p className="text-sm font-semibold text-foreground">{t("results.hagicode.modelLabel")}</p>
-          <p className="mt-2 text-xs leading-7 text-muted-foreground">
-            <LinkHagicode>{t("results.hagicode.modelFormula", {
-              base: formatTokenUsage(baseInput.dailyTokenUsageM),
-              boost: String(boostFactor),
-              utilization: formatMultiplier(tokenEfficiencyFactor),
-              raw: formatTokenUsage(rawScaledTokenUsage),
-              final: formatTokenUsage(boostedTokenUsage),
-            })}</LinkHagicode>
-          </p>
-        </div>
+            <div className="mt-5 rounded-[1.5rem] border border-primary/15 bg-primary/6 p-4">
+              <p className="text-sm font-semibold text-foreground">{t("results.hagicode.modelLabel")}</p>
+              <p className="mt-2 text-xs leading-7 text-muted-foreground">
+                <LinkHagicode>
+                  {t("results.hagicode.modelFormula", {
+                    base: formatTokenUsage(baseInput.dailyTokenUsageM),
+                    boost: String(boostFactor),
+                    utilization: formatMultiplier(tokenEfficiencyFactor),
+                    raw: formatTokenUsage(rawScaledTokenUsage),
+                    final: formatTokenUsage(boostedTokenUsage),
+                  })}
+                </LinkHagicode>
+              </p>
+            </div>
           </CollapsibleContent>
         </Collapsible>
-
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
         <div className="rounded-[1.5rem] border bg-background/75 p-4">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs text-muted-foreground"><LinkHagicode>{t("results.hagicode.beforeAfterLabel")}</LinkHagicode></p>
+              <p className="text-xs text-muted-foreground">
+                <LinkHagicode>{t("results.hagicode.beforeAfterLabel")}</LinkHagicode>
+              </p>
               <p className="mt-1 text-sm font-semibold text-foreground">
                 {baseSummary.effectivePeopleEquivalentFormatted}
                 {" -> "}
                 {boostedSummary.effectivePeopleEquivalentFormatted}
               </p>
             </div>
-            <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${getDeltaTone(threatDelta)}`}>
-              {formatSignedDelta(threatDelta, " 人")}
-            </span>
+            <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${getDeltaTone(threatDelta)}`}>{formatSignedDelta(threatDelta, " 人")}</span>
           </div>
           <AgentScaleIndicator
             title={t("results.summary.dangerScale")}
@@ -413,18 +384,16 @@ export function HagicodeBoostSection({ baseInput, selectedCurrency, region }: Ha
         <div className="rounded-[1.5rem] border bg-background/75 p-4">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs text-muted-foreground"><LinkHagicode>{t("results.hagicode.beforeAfterLabel")}</LinkHagicode></p>
+              <p className="text-xs text-muted-foreground">
+                <LinkHagicode>{t("results.hagicode.beforeAfterLabel")}</LinkHagicode>
+              </p>
               <p className="mt-1 text-sm font-semibold text-foreground">
                 {baseSummary.costEffectivenessFormatted}
                 {" -> "}
                 {boostedSummary.costEffectivenessFormatted}
               </p>
             </div>
-            <span
-              className={`rounded-full border px-3 py-1 text-xs font-semibold ${getDeltaTone(costEffectivenessDelta)}`}
-            >
-              {formatSignedDelta(costEffectivenessDelta, "x")}
-            </span>
+            <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${getDeltaTone(costEffectivenessDelta)}`}>{formatSignedDelta(costEffectivenessDelta, "x")}</span>
           </div>
           <AgentScaleIndicator
             title={t("results.summary.costEffectivenessScale")}
@@ -441,12 +410,7 @@ export function HagicodeBoostSection({ baseInput, selectedCurrency, region }: Ha
       </div>
 
       <div className="mt-6">
-        <BoostVerdictCard
-          label={t("results.hagicode.afterBoostLabel")}
-          headline={boostedSummary.verdictHeadline}
-          body={boostedSummary.verdictBody}
-          toneClass={verdictToneClass}
-        />
+        <BoostVerdictCard label={t("results.hagicode.afterBoostLabel")} headline={boostedSummary.verdictHeadline} body={boostedSummary.verdictBody} toneClass={verdictToneClass} />
       </div>
     </section>
   )

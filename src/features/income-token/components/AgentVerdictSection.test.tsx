@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react"
-import { beforeAll, beforeEach, describe, expect, it } from "vitest"
+import { beforeAll, beforeEach, describe, expect, it } from "vite-plus/test"
 
 import type { ResultViewModel } from "@/features/income-token/lib/build-result-view-model"
 import i18n from "@/i18n/config"
@@ -50,7 +50,9 @@ const summaryData = {
 } as ResultViewModel["summarySection"]
 
 async function openSummaryDetails() {
-  const collapseTrigger = await screen.findByRole("button", { name: /展开查看年薪、效率倍数、Token 用量和成本等详细数据/ })
+  const collapseTrigger = await screen.findByRole("button", {
+    name: /展开查看年薪、效率倍数、Token 用量和成本等详细数据/,
+  })
   fireEvent.click(collapseTrigger)
 }
 
@@ -70,7 +72,9 @@ describe("AgentVerdictSection", () => {
     renderWithProviders(<AgentVerdictSection data={summaryData} />)
     await openSummaryDetails()
 
-    const detailButton = await screen.findByRole("button", { name: "查看企业年度全用工成本的计算详情" })
+    const detailButton = await screen.findByRole("button", {
+      name: "查看企业年度全用工成本的计算详情",
+    })
     fireEvent.click(detailButton)
 
     const dialog = await screen.findByRole("dialog", { name: "企业年度全用工成本" })
@@ -89,7 +93,9 @@ describe("AgentVerdictSection", () => {
     renderWithProviders(<AgentVerdictSection data={summaryData} />)
     await openSummaryDetails()
 
-    const detailButton = await screen.findByRole("button", { name: "查看企业年度全用工成本的计算详情" })
+    const detailButton = await screen.findByRole("button", {
+      name: "查看企业年度全用工成本的计算详情",
+    })
     fireEvent.click(detailButton)
     await screen.findByRole("dialog", { name: "企业年度全用工成本" })
 
@@ -120,7 +126,9 @@ describe("AgentVerdictSection", () => {
     renderWithProviders(<AgentVerdictSection data={summaryData} />)
     await openSummaryDetails()
 
-    const detailButton = await screen.findByRole("button", { name: "查看企业年度全用工成本的计算详情" })
+    const detailButton = await screen.findByRole("button", {
+      name: "查看企业年度全用工成本的计算详情",
+    })
     fireEvent.focus(detailButton)
 
     const desktopTooltipFormulas = await screen.findAllByText("annual-cost-formula")

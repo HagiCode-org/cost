@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react"
 import { Provider } from "react-redux"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 import { ThemeProvider } from "@/contexts/theme-context"
 import i18n from "@/i18n/config"
@@ -169,23 +169,20 @@ describe("AssessmentLanding assessment_completed", () => {
     expect(completedCalls(fake)).toHaveLength(1)
   })
 
-  it.each(["1", "45", "1234567", "250000000"])(
-    "reports a typed custom income of %s only as the literal custom",
-    (amount) => {
-      cleanup()
-      fake.capture.mockClear()
-      setUrl(`?region=cn-mainland&currency=CNY&incomePreset=custom&income=${amount}&city=tier1&model=gpt-5&multiplier=5&dailyTokens=0`)
-      renderWithProviders(<AssessmentLanding />)
+  it.each(["1", "45", "1234567", "250000000"])("reports a typed custom income of %s only as the literal custom", (amount) => {
+    cleanup()
+    fake.capture.mockClear()
+    setUrl(`?region=cn-mainland&currency=CNY&incomePreset=custom&income=${amount}&city=tier1&model=gpt-5&multiplier=5&dailyTokens=0`)
+    renderWithProviders(<AssessmentLanding />)
 
-      typeDailyTokens("100")
+    typeDailyTokens("100")
 
-      const calls = completedCalls(fake)
-      expect(calls).toHaveLength(1)
-      const [, properties] = calls[0] as [string, Record<string, unknown>]
-      expect(properties).toMatchObject({ currency: "CNY", income_preset: "custom" })
-      expect(JSON.stringify(fake.capture.mock.calls)).not.toContain(amount)
-    },
-  )
+    const calls = completedCalls(fake)
+    expect(calls).toHaveLength(1)
+    const [, properties] = calls[0] as [string, Record<string, unknown>]
+    expect(properties).toMatchObject({ currency: "CNY", income_preset: "custom" })
+    expect(JSON.stringify(fake.capture.mock.calls)).not.toContain(amount)
+  })
 
   it("never includes a numeric income in any captured payload, including after later edits", () => {
     setUrl(INVALID_START)

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it } from "vite-plus/test"
 
 import { resolveSEOConfig } from "@/config/seo"
 import { injectAllSchemas } from "./schema-generator"

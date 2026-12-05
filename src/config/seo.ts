@@ -1,10 +1,4 @@
-import {
-  default as i18n,
-  defaultLanguage,
-  getSupportedLanguageMetadata,
-  supportedLanguages,
-  type SupportedLanguage,
-} from "@/i18n/config"
+import { default as i18n, defaultLanguage, getSupportedLanguageMetadata, supportedLanguages, type SupportedLanguage } from "@/i18n/config"
 
 interface AlternateLink {
   locale: SupportedLanguage
@@ -35,8 +29,7 @@ export const siteConfig = {
   basePath: import.meta.env.BASE_URL || "/",
   author: "HagiCode",
   defaultLanguage: defaultLanguage as SupportedLanguage,
-  description:
-    "Estimate how much leverage AI gives your work through salary, model efficiency, and daily token usage benchmarks.",
+  description: "Estimate how much leverage AI gives your work through salary, model efficiency, and daily token usage benchmarks.",
 }
 
 function normalizeOrigin(origin: string) {
@@ -69,10 +62,7 @@ function resolveAlternateLinks(): AlternateLink[] {
     url: joinSiteUrl(""),
   }
 
-  return [
-    ...localizedAlternates,
-    xDefaultAlternate,
-  ]
+  return [...localizedAlternates, xDefaultAlternate]
 }
 
 export function resolveAbsoluteAssetUrl(assetPath: string) {
@@ -94,9 +84,7 @@ export function resolveSEOConfig(language: SupportedLanguage): SEOConfig {
   return {
     ...config,
     alternates: resolveAlternateLinks(),
-    ogLocaleAlternates: supportedLanguages
-      .filter((candidate) => candidate !== language)
-      .map((candidate) => getSupportedLanguageMetadata(candidate).ogLocale),
+    ogLocaleAlternates: supportedLanguages.filter((candidate) => candidate !== language).map((candidate) => getSupportedLanguageMetadata(candidate).ogLocale),
     image: resolveAbsoluteAssetUrl(config.imagePath),
     url: joinSiteUrl(config.path),
   }

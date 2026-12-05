@@ -88,12 +88,8 @@ export function syncRegionPreferenceFromUrl(search = getWindowSearch()) {
   return explicitRegion
 }
 
-export function detectRegionFromBrowser(options?: {
-  languages?: readonly string[]
-  timeZone?: string | null
-}): SiteRegion {
-  const languages = (options?.languages ?? getNavigatorLanguages())
-    .map((language) => language.toLowerCase())
+export function detectRegionFromBrowser(options?: { languages?: readonly string[]; timeZone?: string | null }): SiteRegion {
+  const languages = (options?.languages ?? getNavigatorLanguages()).map((language) => language.toLowerCase())
   const timeZone = options?.timeZone ?? getResolvedTimeZone()
 
   if (timeZone && cnTimeZones.has(timeZone)) {
@@ -107,21 +103,14 @@ export function detectRegionFromBrowser(options?: {
   return "international"
 }
 
-export function detectRegion(options?: {
-  search?: string
-  storedRegion?: string | null
-  languages?: readonly string[]
-  timeZone?: string | null
-}): SiteRegion {
+export function detectRegion(options?: { search?: string; storedRegion?: string | null; languages?: readonly string[]; timeZone?: string | null }): SiteRegion {
   const explicitRegion = getRegionFromSearch(options?.search)
 
   if (explicitRegion) {
     return explicitRegion
   }
 
-  const storedRegion = isSupportedRegion(options?.storedRegion)
-    ? options?.storedRegion
-    : readStoredRegion()
+  const storedRegion = isSupportedRegion(options?.storedRegion) ? options?.storedRegion : readStoredRegion()
 
   if (storedRegion) {
     return storedRegion

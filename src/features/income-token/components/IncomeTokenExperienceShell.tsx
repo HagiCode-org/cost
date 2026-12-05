@@ -48,27 +48,20 @@ export function IncomeTokenExperienceShell() {
           tone === "warning" &&
             "bg-[radial-gradient(circle_at_50%_0%,rgba(24,226,153,0.10),transparent_28%),radial-gradient(circle_at_bottom_center,rgba(195,125,13,0.12),transparent_34%)] dark:bg-[radial-gradient(circle_at_50%_0%,rgba(24,226,153,0.12),transparent_24%),radial-gradient(circle_at_bottom_center,rgba(195,125,13,0.14),transparent_32%)]",
           tone === "safe" &&
-            "bg-[radial-gradient(circle_at_50%_0%,rgba(24,226,153,0.14),transparent_30%),radial-gradient(circle_at_bottom_center,rgba(24,226,153,0.08),transparent_36%)] dark:bg-[radial-gradient(circle_at_50%_0%,rgba(24,226,153,0.16),transparent_28%),radial-gradient(circle_at_bottom_center,rgba(24,226,153,0.10),transparent_34%)]"
+            "bg-[radial-gradient(circle_at_50%_0%,rgba(24,226,153,0.14),transparent_30%),radial-gradient(circle_at_bottom_center,rgba(24,226,153,0.08),transparent_36%)] dark:bg-[radial-gradient(circle_at_50%_0%,rgba(24,226,153,0.16),transparent_28%),radial-gradient(circle_at_bottom_center,rgba(24,226,153,0.10),transparent_34%)]",
         )}
       />
       <div className="relative z-10">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-background focus:px-4 focus:py-2 focus:shadow-xl"
-      >
-        {t("accessibility.skipToContent")}
-      </a>
-      <HomeHeader hasResult={result !== null} />
-      <main id="main-content">
-        <AssessmentLanding onResultChange={setResult} />
-      </main>
-      <CostFeatureShowcase />
-      {result ? <ComplianceFooterSection data={result.dataDisclaimer} /> : null}
-      <CostSiteNotice
-        disclaimerTitle={pageContent.footer.disclaimerTitle}
-        disclaimer={pageContent.footer.disclaimer}
-        extensionNote={pageContent.footer.extensionNote}
-      />
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-background focus:px-4 focus:py-2 focus:shadow-xl">
+          {t("accessibility.skipToContent")}
+        </a>
+        <HomeHeader hasResult={result !== null} />
+        <main id="main-content">
+          <AssessmentLanding onResultChange={setResult} />
+        </main>
+        <CostFeatureShowcase />
+        {result ? <ComplianceFooterSection data={result.dataDisclaimer} /> : null}
+        <CostSiteNotice disclaimerTitle={pageContent.footer.disclaimerTitle} disclaimer={pageContent.footer.disclaimer} extensionNote={pageContent.footer.extensionNote} />
       </div>
       <button
         type="button"

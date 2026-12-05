@@ -10,7 +10,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-foreground text-background shadow-[var(--shadow-button)] hover:opacity-90",
-        outline: "border-border bg-background text-foreground shadow-[var(--shadow-button)] hover:border-foreground/15 hover:text-primary aria-expanded:border-foreground/15 aria-expanded:text-primary",
+        outline:
+          "border-border bg-background text-foreground shadow-[var(--shadow-button)] hover:border-foreground/15 hover:text-primary aria-expanded:border-foreground/15 aria-expanded:text-primary",
         secondary: "bg-primary/10 text-foreground hover:bg-primary/14 aria-expanded:bg-primary/14",
         ghost: "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         destructive: "bg-destructive text-destructive-foreground shadow-[var(--shadow-button)] hover:opacity-90 focus-visible:border-destructive/40 focus-visible:ring-destructive/20",
@@ -31,7 +32,7 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 )
 
 function Button({
@@ -46,15 +47,7 @@ function Button({
   }) {
   const Comp = asChild ? Slot.Root : "button"
 
-  return (
-    <Comp
-      data-slot="button"
-      data-variant={variant}
-      data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    />
-  )
+  return <Comp data-slot="button" data-variant={variant} data-size={size} className={cn(buttonVariants({ variant, size, className }))} {...props} />
 }
 
 export { Button, buttonVariants }

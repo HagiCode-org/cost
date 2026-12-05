@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react"
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 import { HomeHeader } from "./HomeHeader"
 import i18n from "@/i18n/config"
@@ -55,7 +55,9 @@ describe("HomeHeader", () => {
   it("keeps language and theme toggles in the mobile header instead of the sheet", async () => {
     renderWithProviders(<HomeHeader />)
 
-    fireEvent.change(screen.getByRole("combobox", { name: "选择语言" }), { target: { value: "en-US" } })
+    fireEvent.change(screen.getByRole("combobox", { name: "选择语言" }), {
+      target: { value: "en-US" },
+    })
     expect(await screen.findByText("Will AI Replace Me?")).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "Toggle theme" }))
@@ -80,9 +82,7 @@ describe("HomeHeader", () => {
     const languageSelect = screen.getByRole("combobox", { name: "选择语言" })
     const options = within(languageSelect).getAllByRole("option")
     expect(options).toHaveLength(supportedLanguageMetadata.length)
-    expect(options.map((option) => option.getAttribute("value"))).toEqual(
-      supportedLanguageMetadata.map((language) => language.value),
-    )
+    expect(options.map((option) => option.getAttribute("value"))).toEqual(supportedLanguageMetadata.map((language) => language.value))
 
     fireEvent.change(languageSelect, { target: { value: "fr-FR" } })
 

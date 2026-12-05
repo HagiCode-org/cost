@@ -2,7 +2,7 @@ import { act } from "react"
 import { waitFor } from "@testing-library/react"
 import { renderToString } from "react-dom/server"
 import { hydrateRoot, type Root } from "react-dom/client"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 import IncomeTokenExperienceIsland from "@/components/IncomeTokenExperienceIsland"
 import i18n, { defaultLanguage } from "@/i18n/config"

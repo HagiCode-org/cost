@@ -24,9 +24,7 @@ export function TokenCeilingListSection({ data }: TokenCeilingListSectionProps) 
           <h2 id="token-list-heading" className="mt-2 display-type text-3xl sm:text-4xl">
             {t("results.tokenList.title")}
           </h2>
-          <p className="text-sm text-muted-foreground">
-            {t("results.tokenList.subtitle", { annualTotalCost: data.annualTotalCostFormatted })}
-          </p>
+          <p className="text-sm text-muted-foreground">{t("results.tokenList.subtitle", { annualTotalCost: data.annualTotalCostFormatted })}</p>
         </div>
       </div>
 
@@ -40,14 +38,9 @@ export function TokenCeilingListSection({ data }: TokenCeilingListSectionProps) 
           >
             <span className="min-w-0">
               <span className="block text-sm font-semibold text-foreground">{t("results.tokenList.title")}</span>
-              <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                {t("results.tokenList.subtitle", { annualTotalCost: data.annualTotalCostFormatted })}
-              </span>
+              <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{t("results.tokenList.subtitle", { annualTotalCost: data.annualTotalCostFormatted })}</span>
             </span>
-            <ChevronDown
-              className="ml-3 size-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180"
-              aria-hidden="true"
-            />
+            <ChevronDown className="ml-3 size-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180" aria-hidden="true" />
           </Button>
         </CollapsibleTrigger>
 
@@ -58,14 +51,11 @@ export function TokenCeilingListSection({ data }: TokenCeilingListSectionProps) 
                 <div className="space-y-1">
                   <p className="text-sm font-semibold text-foreground">{provider.providerName}</p>
                   <p className="text-xs text-muted-foreground">{provider.sourceNote}</p>
-                  <p className="text-xs text-muted-foreground">{t("results.cost.officialSource")}: {provider.sourceLabel}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {t("results.cost.officialSource")}: {provider.sourceLabel}
+                  </p>
                 </div>
-                <a
-                  href={provider.sourceUrl}
-                  target="_blank"
-                  rel={getExternalLinkRel(provider.sourceUrl)}
-                  className="text-xs font-medium text-primary underline-offset-4 hover:underline"
-                >
+                <a href={provider.sourceUrl} target="_blank" rel={getExternalLinkRel(provider.sourceUrl)} className="text-xs font-medium text-primary underline-offset-4 hover:underline">
                   {t("results.cost.officialSource")}: {provider.sourceLabel}
                 </a>
               </div>
@@ -139,24 +129,20 @@ export function TokenCeilingListSection({ data }: TokenCeilingListSectionProps) 
                         <span>{t("results.cost.mixDetail", { ratio: data.inputOutputRatio })}</span>
                         <span className="font-mono">{model.totalTokensFormatted}</span>
                       </div>
-                        <div className="flex justify-between gap-3">
-                          <div className="pl-4">
-                            <p>{t("results.cost.mixInput")}</p>
-                            <p className="mt-0.5 break-all font-mono text-xs md:text-[10px] text-muted-foreground/90">
-                              {model.mixInputFormula}
-                            </p>
-                          </div>
-                          <span className="font-mono">{model.inputTokensInMixFormatted}</span>
+                      <div className="flex justify-between gap-3">
+                        <div className="pl-4">
+                          <p>{t("results.cost.mixInput")}</p>
+                          <p className="mt-0.5 break-all font-mono text-xs md:text-[10px] text-muted-foreground/90">{model.mixInputFormula}</p>
                         </div>
-                        <div className="flex items-start justify-between gap-3 text-xs md:text-[11px]">
-                          <div className="pl-4">
-                            <p>{t("results.cost.mixOutput")}</p>
-                            <p className="mt-0.5 break-all font-mono text-xs md:text-[10px] text-muted-foreground/90">
-                              {model.mixOutputFormula}
-                            </p>
-                          </div>
-                          <span className="font-mono">{model.outputTokensInMixFormatted}</span>
+                        <span className="font-mono">{model.inputTokensInMixFormatted}</span>
+                      </div>
+                      <div className="flex items-start justify-between gap-3 text-xs md:text-[11px]">
+                        <div className="pl-4">
+                          <p>{t("results.cost.mixOutput")}</p>
+                          <p className="mt-0.5 break-all font-mono text-xs md:text-[10px] text-muted-foreground/90">{model.mixOutputFormula}</p>
                         </div>
+                        <span className="font-mono">{model.outputTokensInMixFormatted}</span>
+                      </div>
                     </div>
                   </div>
                 ))}

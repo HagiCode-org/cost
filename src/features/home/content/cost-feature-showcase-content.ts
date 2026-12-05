@@ -5,25 +5,10 @@ export const costFeatureShowcasePanelOrder = ["smart", "efficient", "interesting
 export type CostFeaturePanelId = (typeof costFeatureShowcasePanelOrder)[number]
 export type CostFeatureGalleryGroup = "dungeons" | "heroes"
 
-type WorkflowStageId =
-  | "idea"
-  | "proposal"
-  | "review"
-  | "tasks"
-  | "code"
-  | "test"
-  | "refactor"
-  | "docs"
-  | "archive"
+type WorkflowStageId = "idea" | "proposal" | "review" | "tasks" | "code" | "test" | "refactor" | "docs" | "archive"
 
 type AgentLaneId = "claude" | "codex" | "router"
-type SupportCliId =
-  | "ClaudeCodeCli"
-  | "CodexCli"
-  | "GitHubCopilot"
-  | "CodebuddyCli"
-  | "OpenCodeCli"
-  | "IFlowCli"
+type SupportCliId = "ClaudeCodeCli" | "CodexCli" | "GitHubCopilot" | "CodebuddyCli" | "OpenCodeCli" | "IFlowCli"
 type DungeonCardId = "proposal" | "autotask" | "prompt"
 type RosterHeroId = "strategist" | "runner" | "artist"
 type BattleMetricId = "dungeons" | "level" | "xp"
@@ -33,27 +18,10 @@ type GalleryManifestEntry = {
   altKey: string
 }
 
-const workflowStageIds: WorkflowStageId[] = [
-  "idea",
-  "proposal",
-  "review",
-  "tasks",
-  "code",
-  "test",
-  "refactor",
-  "docs",
-  "archive",
-]
+const workflowStageIds: WorkflowStageId[] = ["idea", "proposal", "review", "tasks", "code", "test", "refactor", "docs", "archive"]
 
 const agentLaneIds: AgentLaneId[] = ["claude", "codex", "router"]
-const supportedCliIds: SupportCliId[] = [
-  "ClaudeCodeCli",
-  "CodexCli",
-  "GitHubCopilot",
-  "CodebuddyCli",
-  "OpenCodeCli",
-  "IFlowCli",
-]
+const supportedCliIds: SupportCliId[] = ["ClaudeCodeCli", "CodexCli", "GitHubCopilot", "CodebuddyCli", "OpenCodeCli", "IFlowCli"]
 const dungeonCardIds: DungeonCardId[] = ["proposal", "autotask", "prompt"]
 const rosterHeroIds: RosterHeroId[] = ["strategist", "runner", "artist"]
 const battleMetricIds: BattleMetricId[] = ["dungeons", "level", "xp"]
@@ -91,10 +59,7 @@ export const costFeatureShowcaseGalleryManifest: Record<CostFeatureGalleryGroup,
   ],
 }
 
-function buildLoopedGallery(
-  group: CostFeatureGalleryGroup,
-  t: TFunction,
-) {
+function buildLoopedGallery(group: CostFeatureGalleryGroup, t: TFunction) {
   const assets = costFeatureShowcaseGalleryManifest[group].map((entry) => ({
     src: resolvePublicAssetUrl(`/img/home/interesting/${group}/${entry.fileName}`),
     alt: t(entry.altKey),
@@ -154,9 +119,7 @@ export function getCostFeatureShowcaseContent(t: TFunction) {
           id: laneId,
           name: t(`featureShowcase.efficient.matrix.agents.${laneId}.name`),
           role: t(`featureShowcase.efficient.matrix.agents.${laneId}.role`),
-          instances: [0, 1, 2].map((instanceIndex) =>
-            t(`featureShowcase.efficient.matrix.agents.${laneId}.instances.${instanceIndex}`),
-          ),
+          instances: [0, 1, 2].map((instanceIndex) => t(`featureShowcase.efficient.matrix.agents.${laneId}.instances.${instanceIndex}`)),
         })),
       },
       interesting: {

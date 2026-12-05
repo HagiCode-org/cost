@@ -1,12 +1,6 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
-import {
-  normalizeSupportedLanguage,
-  resources,
-  supportedLanguageMetadata,
-  supportedLanguages,
-  supportedNamespaces,
-} from "./config"
+import { normalizeSupportedLanguage, resources, supportedLanguageMetadata, supportedLanguages, supportedNamespaces } from "./config"
 
 describe("i18n config", () => {
   it("normalizes supported language aliases into canonical locales", () => {

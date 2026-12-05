@@ -1,12 +1,6 @@
-import { beforeEach, describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it } from "vite-plus/test"
 
-import {
-  SPECIAL_TITLE_STORAGE_KEY,
-  SPECIAL_TITLE_STORAGE_VERSION,
-  mergeEarnedTitleIds,
-  readEarnedTitleIds,
-  writeEarnedTitleIds,
-} from "./title-storage"
+import { SPECIAL_TITLE_STORAGE_KEY, SPECIAL_TITLE_STORAGE_VERSION, mergeEarnedTitleIds, readEarnedTitleIds, writeEarnedTitleIds } from "./title-storage"
 
 beforeEach(() => {
   localStorage.clear()
@@ -14,11 +8,7 @@ beforeEach(() => {
 
 describe("title-storage", () => {
   it("persists and restores normalized stable title ids", () => {
-    const storedTitleIds = writeEarnedTitleIds([
-      "prompt-alchemist",
-      "prompt-alchemist",
-      "budget-coordinator",
-    ])
+    const storedTitleIds = writeEarnedTitleIds(["prompt-alchemist", "prompt-alchemist", "budget-coordinator"])
 
     expect(storedTitleIds).toEqual(["prompt-alchemist", "budget-coordinator"])
     expect(readEarnedTitleIds()).toEqual(["prompt-alchemist", "budget-coordinator"])
@@ -31,7 +21,10 @@ describe("title-storage", () => {
   it("falls back to an empty set when the payload version is incompatible", () => {
     localStorage.setItem(
       SPECIAL_TITLE_STORAGE_KEY,
-      JSON.stringify({ version: SPECIAL_TITLE_STORAGE_VERSION + 1, earnedTitleIds: ["prompt-alchemist"] })
+      JSON.stringify({
+        version: SPECIAL_TITLE_STORAGE_VERSION + 1,
+        earnedTitleIds: ["prompt-alchemist"],
+      }),
     )
 
     expect(readEarnedTitleIds()).toEqual([])
@@ -44,7 +37,6 @@ describe("title-storage", () => {
   })
 
   it("deduplicates merged earned-title ids before persistence", () => {
-    expect(mergeEarnedTitleIds(["prompt-alchemist"], ["prompt-alchemist", "cost-tamer"]))
-      .toEqual(["prompt-alchemist", "cost-tamer"])
+    expect(mergeEarnedTitleIds(["prompt-alchemist"], ["prompt-alchemist", "cost-tamer"])).toEqual(["prompt-alchemist", "cost-tamer"])
   })
 })

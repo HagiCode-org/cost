@@ -1,11 +1,5 @@
 import { specialTitleCatalog } from "./title-definitions"
-import type {
-  EvaluatedSpecialTitles,
-  SpecialTitleId,
-  SpecialTitleRuleContext,
-  SpecialTitleState,
-  SpecialTitleViewModel,
-} from "./title-types"
+import type { EvaluatedSpecialTitles, SpecialTitleId, SpecialTitleRuleContext, SpecialTitleState, SpecialTitleViewModel } from "./title-types"
 
 interface EvaluateSpecialTitlesOptions extends SpecialTitleRuleContext {
   earnedTitleIds: readonly SpecialTitleId[]
@@ -17,15 +11,8 @@ function getTitleState(isMatched: boolean, isPreviouslyEarned: boolean): Special
   return isPreviouslyEarned ? "earned" : "newly-earned"
 }
 
-export function evaluateSpecialTitles({
-  rawInput,
-  calculationResult,
-  earnedTitleIds,
-  newlyEarnedTitleIds = [],
-}: EvaluateSpecialTitlesOptions): EvaluatedSpecialTitles {
-  const matchedTitleIds = specialTitleCatalog
-    .filter((title) => title.matches({ rawInput, calculationResult }))
-    .map((title) => title.id)
+export function evaluateSpecialTitles({ rawInput, calculationResult, earnedTitleIds, newlyEarnedTitleIds = [] }: EvaluateSpecialTitlesOptions): EvaluatedSpecialTitles {
+  const matchedTitleIds = specialTitleCatalog.filter((title) => title.matches({ rawInput, calculationResult })).map((title) => title.id)
 
   const matchedTitleIdSet = new Set(matchedTitleIds)
   const earnedTitleIdSet = new Set(earnedTitleIds)
@@ -34,9 +21,7 @@ export function evaluateSpecialTitles({
   const titles = specialTitleCatalog.map<SpecialTitleViewModel>((title) => {
     const isMatched = matchedTitleIdSet.has(title.id)
     const isPreviouslyEarned = earnedTitleIdSet.has(title.id)
-    const state = isMatched && newlyEarnedTitleIdSet.has(title.id)
-      ? "newly-earned"
-      : getTitleState(isMatched, isPreviouslyEarned)
+    const state = isMatched && newlyEarnedTitleIdSet.has(title.id) ? "newly-earned" : getTitleState(isMatched, isPreviouslyEarned)
 
     return {
       id: title.id,

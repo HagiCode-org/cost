@@ -44,6 +44,7 @@ pnpm run preview
 - `scripts/check-built-site.mjs`: post-build verification run by `pnpm run build`
 - `.github/workflows/cost-deploy-gh-pages.yml`: builds on Node 24, then publishes `dist/` and `.github/gh-pages/esa.jsonc` to `gh-pages` (the payload copy, not the root `esa.jsonc`)
 - `.github/workflows/release-draft-action.yml`: drafts the next release via `hagi-release-drafter` (never publishes)
+- `.gitea/workflows/sync-main.yml`: keeps GitHub's `main` following this repository's `main` on the NAS (fast-forward only); it does not deploy
 - `dist/`: static publication output
 
 ## Agent Guidelines

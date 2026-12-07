@@ -60,7 +60,8 @@ export default defineConfig({
           "no-shadow-restricted-names": "error",
           "no-sparse-arrays": "error",
           "no-this-before-super": "error",
-          "no-undef": "error",
+          // TypeScript reports undefined names itself (typescript-eslint turns this rule off for TS files); the build injects __APP_VERSION__.
+          "no-undef": "off",
           "no-unexpected-multiline": "error",
           "no-unreachable": "error",
           "no-unsafe-finally": "error",

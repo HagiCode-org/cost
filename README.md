@@ -28,6 +28,19 @@
 4. 点击「开始测算」，查看等效人力、年度 AI 成本与企业年度全用工成本的对比、Token 预算上限和特殊称号。
 5. 需要分享时，点击页头的分享按钮复制链接；打开链接的人会看到相同的语言与主题。
 
+## 开发
+
+需要 Node.js 24 或更高版本，并先运行一次 `corepack enable`（pnpm 版本由 `package.json` 的 `packageManager` 固定）。
+
+```bash
+pnpm install
+pnpm run dev         # 开发服务器，监听 36291 端口
+pnpm run typecheck   # Astro 与 TypeScript 类型检查
+pnpm test            # Vitest 单元测试
+pnpm run i18n:check  # 校验多语言资源
+pnpm run build       # 生产构建，输出到 dist/，构建后检查站点产物
+```
+
 ## 许可证
 
 本项目采用 [MIT](./LICENSE) 许可证。

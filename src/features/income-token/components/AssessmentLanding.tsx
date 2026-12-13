@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { AlertTriangle } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 
@@ -21,10 +20,10 @@ import { getResolvedExperienceContext, getResolvedLanguage } from "@/i18n/config
 import { getDefaultCityTierForRegion, type SiteRegion } from "@/lib/region"
 import { cn } from "@/lib/utils"
 import { useHydrated } from "@/hooks/use-hydrated"
+import { AssessmentReadout, ReadoutDock } from "./AssessmentReadout"
 import { ResultSections } from "./ResultSections"
 
-const defaultModelId = pricingData.models[0]?.id ?? "gpt-5"
-const questionOrder = ["01", "02", "03", "04", "05", "06"] as const
+const defaultModelId = pricingData.models[0]?.id ?? "gpt-5.4"
 const CUSTOM_INCOME_VALUE = "custom"
 const validCityValues = new Set(benchmarkData.cityCoefficients.map((option) => option.tier))
 const validModelValues = new Set(pricingData.models.map((option) => option.id))
@@ -356,51 +355,25 @@ function AssessmentLandingForm({
     setIncomeAmount(value)
   }
 
+  const chipClass = "h-11 justify-start rounded-full px-5 text-left text-base"
+  const fieldLabelClass = "block display-type text-lg font-semibold leading-snug sm:text-xl"
+  const fieldGroupClass = "border-t border-border py-6"
+
   return (
-    <div className="px-4 pb-6 pt-10 sm:px-6 sm:pb-8 sm:pt-14 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] lg:items-start">
-          <section className="glass-panel surface-outline relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:sticky lg:top-24">
-            <div aria-hidden="true" className="hero-orb top-4 right-[-4rem] h-40 w-40 bg-primary/20" />
-            <div aria-hidden="true" className="hero-orb bottom-0 left-[-3rem] h-32 w-32 bg-primary/12" />
-
-            <div className="relative space-y-6">
-              <span className="mint-chip">{t("site.name")}</span>
-
-              <div className="space-y-3">
-                <div className="flex items-start gap-3">
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-destructive/15 bg-destructive/8 text-destructive">
-                    <AlertTriangle className="size-5" aria-hidden="true" />
-                  </div>
-                  <h1 className="display-type text-4xl sm:text-5xl lg:text-6xl">{t("assessment.hero.title")}</h1>
-                </div>
-                <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">{t("assessment.hero.subtitle")}</p>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-                <div className="mint-card p-4">
-                  <p className="mono-label text-muted-foreground">{questionOrder[0]}</p>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{t("assessment.form.regionHint", { region: t(`assessment.regions.${region}`) })}</p>
-                </div>
-                <div className="mint-card p-4">
-                  <p className="mono-label text-muted-foreground">{questionOrder[1]}</p>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{t("assessment.form.currencyHint", { unit: t(incomeUnitKey) })}</p>
-                </div>
-                <div className="mint-card p-4">
-                  <p className="mono-label text-muted-foreground">{questionOrder[2]}</p>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{t("assessment.form.exchangeRateHint", { rate: pricingData.exchangeRateUsdToCny })}</p>
-                </div>
-              </div>
+    <div className="px-4 pb-12 pt-8 sm:px-6 sm:pt-10 lg:px-10">
+      <div className="mx-auto max-w-[88rem]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-16">
+          <div>
+            <div className="pb-8">
+              <h1 className="display-type text-[clamp(2.5rem,3.7vw,3.5rem)] font-extrabold">{t("assessment.hero.title")}</h1>
+              <p className="mt-4 max-w-[52ch] text-base leading-7 text-muted-foreground sm:text-lg">{t("assessment.hero.subtitle")}</p>
             </div>
-          </section>
 
-          <div className="space-y-4">
-            <div className="rounded-[1.5rem] border border-border/80 bg-background p-5 shadow-[var(--shadow-soft)] sm:p-6">
-              <p className="mono-label text-primary">{questionOrder[0]}</p>
-              <Label id="currency-label" className="mt-3 block display-type text-[1.7rem] sm:text-[2rem]">
+            <div className={fieldGroupClass}>
+              <Label id="currency-label" className={fieldLabelClass}>
                 {t("assessment.form.currency")}
               </Label>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-labelledby="currency-label">
+              <div className="mt-4 grid max-w-sm grid-cols-2 gap-2" role="radiogroup" aria-labelledby="currency-label">
                 {salaryCurrencyOptions.map((option) => {
                   const isActive = selectedCurrency === option.value
 
@@ -413,7 +386,7 @@ function AssessmentLandingForm({
                       onClick={() => handleCurrencySelect(option.value)}
                       role="radio"
                       aria-checked={isActive}
-                      className={cn("h-14 justify-start rounded-[1.25rem] px-5 text-left text-base", isActive && "border-foreground/80")}
+                      className={cn(chipClass, "justify-center")}
                     >
                       {language === "zh-CN" ? option.label : option.labelEn}
                     </Button>
@@ -422,12 +395,11 @@ function AssessmentLandingForm({
               </div>
             </div>
 
-            <div className="rounded-[1.5rem] border border-border/80 bg-background p-5 shadow-[var(--shadow-soft)] sm:p-6">
-              <p className="mono-label text-primary">{questionOrder[1]}</p>
-              <Label id="income-amount-label" className="mt-3 block display-type text-[1.7rem] sm:text-[2rem]">
+            <div className={fieldGroupClass}>
+              <Label id="income-amount-label" className={fieldLabelClass}>
                 {t("assessment.form.incomeAmount", { unit: t(incomeUnitKey) })}
               </Label>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3" role="radiogroup" aria-labelledby="income-amount-label">
+              <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-labelledby="income-amount-label">
                 {incomeOptions.map((option) => {
                   const isActive = incomePreset === option.value
 
@@ -440,7 +412,7 @@ function AssessmentLandingForm({
                       onClick={() => handleIncomePresetSelect(option.value)}
                       role="radio"
                       aria-checked={isActive}
-                      className={cn("h-14 justify-start rounded-[1.25rem] px-5 text-left text-base", isActive && "border-foreground/80")}
+                      className={chipClass}
                     >
                       {language === "zh-CN" ? option.label : option.labelEn}
                     </Button>
@@ -454,13 +426,13 @@ function AssessmentLandingForm({
                   onClick={() => handleIncomePresetSelect(CUSTOM_INCOME_VALUE)}
                   role="radio"
                   aria-checked={incomePreset === CUSTOM_INCOME_VALUE}
-                  className={cn("h-14 justify-start rounded-[1.25rem] px-5 text-left text-base", incomePreset === CUSTOM_INCOME_VALUE && "border-foreground/80")}
+                  className={chipClass}
                 >
                   {t("assessment.form.incomeCustom")}
                 </Button>
               </div>
 
-              <p className="mt-4 text-sm leading-6 text-muted-foreground">{t("assessment.form.presetHint", { unit: t(incomeUnitKey) })}</p>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">{t("assessment.form.presetHint", { unit: t(incomeUnitKey) })}</p>
 
               {incomePreset === CUSTOM_INCOME_VALUE ? (
                 <div className="mt-4 space-y-2">
@@ -475,66 +447,61 @@ function AssessmentLandingForm({
                       setHasInteracted(true)
                       setIncomeAmount(e.target.value)
                     }}
-                    className="h-14 rounded-full px-5 text-base"
+                    className="h-12 max-w-sm px-5 text-base"
                   />
                   <p className="text-sm leading-6 text-muted-foreground">{t("assessment.form.incomeCustomHint", { unit: t(incomeUnitKey) })}</p>
                 </div>
               ) : null}
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-[1.5rem] border border-border/80 bg-background p-5 shadow-[var(--shadow-soft)] sm:p-6">
-                <p className="mono-label text-primary">{questionOrder[2]}</p>
-                <Label htmlFor="city-tier" className="mt-3 block display-type text-[1.7rem] sm:text-[2rem]">
-                  {t("assessment.form.city")}
-                </Label>
-                <NativeSelect
-                  id="city-tier"
-                  size="lg"
-                  value={cityTier}
-                  onChange={(e) => {
-                    setHasInteracted(true)
-                    setCityTier(e.target.value as CityTier)
-                  }}
-                  className="mt-5 w-full"
-                >
-                  {cityOptions.map((option) => (
-                    <NativeSelectOption key={option.value} value={option.value}>
-                      {option.label}
-                    </NativeSelectOption>
-                  ))}
-                </NativeSelect>
-              </div>
-
-              <div className="rounded-[1.5rem] border border-border/80 bg-background p-5 shadow-[var(--shadow-soft)] sm:p-6">
-                <p className="mono-label text-primary">{questionOrder[3]}</p>
-                <Label htmlFor="model-id" className="mt-3 block display-type text-[1.7rem] sm:text-[2rem]">
-                  {t("assessment.form.model")}
-                </Label>
-                <NativeSelect
-                  id="model-id"
-                  size="lg"
-                  value={modelId}
-                  onChange={(e) => {
-                    setHasInteracted(true)
-                    setModelId(e.target.value)
-                  }}
-                  className="mt-5 w-full"
-                >
-                  {modelOptions.map((option) => (
-                    <NativeSelectOption key={option.value} value={option.value}>
-                      {option.providerName} · {option.label} · {option.description}
-                      {option.pricingContext ? ` · ${option.pricingContext}` : ""}
-                    </NativeSelectOption>
-                  ))}
-                </NativeSelect>
-              </div>
+            <div className={fieldGroupClass}>
+              <Label htmlFor="city-tier" className={fieldLabelClass}>
+                {t("assessment.form.city")}
+              </Label>
+              <NativeSelect
+                id="city-tier"
+                size="lg"
+                value={cityTier}
+                onChange={(e) => {
+                  setHasInteracted(true)
+                  setCityTier(e.target.value as CityTier)
+                }}
+                className="mt-4 w-full"
+              >
+                {cityOptions.map((option) => (
+                  <NativeSelectOption key={option.value} value={option.value}>
+                    {option.label}
+                  </NativeSelectOption>
+                ))}
+              </NativeSelect>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-[1.5rem] border border-border/80 bg-background p-5 shadow-[var(--shadow-soft)] sm:p-6">
-                <p className="mono-label text-primary">{questionOrder[4]}</p>
-                <Label htmlFor="performance-multiplier" className="mt-3 block display-type text-[1.7rem] sm:text-[2rem]">
+            <div className={fieldGroupClass}>
+              <Label htmlFor="model-id" className={fieldLabelClass}>
+                {t("assessment.form.model")}
+              </Label>
+              <NativeSelect
+                id="model-id"
+                size="lg"
+                value={modelId}
+                onChange={(e) => {
+                  setHasInteracted(true)
+                  setModelId(e.target.value)
+                }}
+                className="mt-4 w-full"
+              >
+                {modelOptions.map((option) => (
+                  <NativeSelectOption key={option.value} value={option.value}>
+                    {option.providerName} · {option.label} · {option.description}
+                    {option.pricingContext ? ` · ${option.pricingContext}` : ""}
+                  </NativeSelectOption>
+                ))}
+              </NativeSelect>
+            </div>
+
+            <div className={cn(fieldGroupClass, "grid gap-6 sm:grid-cols-2")}>
+              <div className="flex flex-col">
+                <Label htmlFor="performance-multiplier" className={cn(fieldLabelClass, "mb-4")}>
                   {t("assessment.form.performanceMultiplier")}
                 </Label>
                 <Input
@@ -548,13 +515,12 @@ function AssessmentLandingForm({
                     setHasInteracted(true)
                     setPerformanceMultiplier(e.target.value)
                   }}
-                  className="mt-5 h-14 rounded-full px-5 text-base"
+                  className="mt-auto h-14 px-5 text-base"
                 />
               </div>
 
-              <div className="rounded-[1.5rem] border border-border/80 bg-background p-5 shadow-[var(--shadow-soft)] sm:p-6">
-                <p className="mono-label text-primary">{questionOrder[5]}</p>
-                <Label htmlFor="daily-token-usage" className="mt-3 block display-type text-[1.7rem] sm:text-[2rem]">
+              <div className="flex flex-col">
+                <Label htmlFor="daily-token-usage" className={cn(fieldLabelClass, "mb-4")}>
                   {t("assessment.form.dailyTokenUsage")}
                 </Label>
                 <Input
@@ -568,15 +534,32 @@ function AssessmentLandingForm({
                     setHasInteracted(true)
                     setDailyTokenUsage(e.target.value)
                   }}
-                  className="mt-5 h-14 rounded-full px-5 text-base"
+                  className="mt-auto h-14 px-5 text-base"
                 />
               </div>
             </div>
+
+            <div className="space-y-1.5 border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
+              <p>{t("assessment.form.regionHint", { region: t(`assessment.regions.${region}`) })}</p>
+              <p>{t("assessment.form.currencyHint", { unit: t(incomeUnitKey) })}</p>
+              <p>{t("assessment.form.exchangeRateHint", { rate: pricingData.exchangeRateUsdToCny })}</p>
+            </div>
+          </div>
+
+          <div id="assessment-readout" className="lg:sticky lg:top-24">
+            {result && calculationResult ? (
+              <AssessmentReadout data={result.summarySection} peopleEquivalent={calculationResult.effectivePeopleEquivalent} />
+            ) : (
+              <p role="status" className="rounded-2xl border border-dashed border-foreground/40 p-8 text-lg font-medium text-muted-foreground">
+                {t("assessment.form.error.incomplete")}
+              </p>
+            )}
           </div>
         </div>
       </div>
 
       {result && evaluationInput ? <ResultSections result={result} baseInput={evaluationInput} selectedCurrency={selectedCurrency} region={region} /> : null}
+      {result ? <ReadoutDock data={result.summarySection} targetId="assessment-readout" /> : null}
     </div>
   )
 }

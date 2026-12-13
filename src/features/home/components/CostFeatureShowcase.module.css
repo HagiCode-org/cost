@@ -1,67 +1,67 @@
+/*
+ * The HagiCode pitch is the one dark band on the page: ink ground, paper type, mint as the only accent.
+ * Flat surfaces: a hairline and a tint, never a shadow.
+ */
 .featureShowcase {
+  --sc-bg: oklch(0.2 0.036 160);
+  --sc-fg: oklch(0.96 0.03 155);
+  --sc-muted: oklch(0.96 0.03 155 / 0.72);
+  --sc-rule: oklch(0.96 0.03 155 / 0.2);
+  --sc-tint: oklch(0.96 0.03 155 / 0.06);
+  --sc-accent: oklch(0.84 0.16 154);
   position: relative;
-  padding: 5rem 1rem 1.5rem;
+  margin-top: 4rem;
+  padding: 5rem 1rem 5.5rem;
+  background: var(--sc-bg);
+  color: var(--sc-fg);
+}
+
+:global(.dark) .featureShowcase {
+  --sc-bg: oklch(0.12 0.022 160);
 }
 
 .inner {
   position: relative;
-  z-index: 1;
   margin: 0 auto;
-  max-width: 80rem;
+  max-width: 88rem;
+}
+
+@media (min-width: 640px) {
+  .featureShowcase {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .featureShowcase {
+    padding-inline: 2.5rem;
+  }
 }
 
 .header {
-  margin-bottom: 2.5rem;
-  text-align: center;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid rgb(13 13 13 / 0.06);
-  border-radius: 999px;
-  padding: 0.45rem 0.95rem;
-  background: color-mix(in oklab, var(--accent) 42%, white 58%);
-  box-shadow: var(--shadow-soft);
-  color: color-mix(in oklab, var(--accent-foreground) 68%, var(--foreground) 32%);
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  font-family: var(--font-mono);
+  margin-bottom: 3.5rem;
+  max-width: 62rem;
 }
 
 .title {
-  margin-top: 1rem;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4vw, 4rem);
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-
-.subtitle {
-  margin: 1rem auto 0;
-  max-width: 44rem;
-  color: var(--muted-foreground);
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .panelStack {
   display: grid;
-  gap: 1.5rem;
 }
 
 .panel {
   display: grid;
-  gap: 1.5rem;
-  border: 1px solid rgb(13 13 13 / 0.05);
-  border-radius: 2rem;
-  padding: 1.5rem;
-  background: color-mix(in oklab, var(--background) 98%, var(--primary) 2%);
-  box-shadow: var(--shadow-soft), var(--shadow-card);
-  overflow: hidden;
+  gap: 2rem;
+  border-top: 1px solid var(--sc-rule);
+  padding-block: 3rem;
+  min-width: 0;
 }
 
 .panelCopy,
@@ -69,56 +69,42 @@
   min-width: 0;
 }
 
-.panelBadge {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  padding: 0.45rem 0.85rem;
-  background: color-mix(in oklab, var(--accent) 50%, white 50%);
-  color: color-mix(in oklab, var(--accent-foreground) 70%, var(--foreground) 30%);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-family: var(--font-mono);
-}
-
 .panelTitle {
-  margin-top: 1rem;
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 3vw, 3rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
 .panelSubtitle {
-  margin-top: 0.75rem;
-  color: color-mix(in oklab, var(--primary) 70%, var(--foreground) 30%);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.7;
+  margin-top: 1rem;
+  color: var(--sc-accent);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.6;
 }
 
 .panelDescription {
   margin-top: 0.9rem;
-  color: var(--muted-foreground);
-  line-height: 1.85;
+  max-width: 52ch;
+  color: var(--sc-muted);
+  line-height: 1.75;
 }
 
+/* Grouped content: a single hairline frame, never a nested card. */
 .smartMetricCard,
 .efficientSummary,
 .providerPanel,
 .battlePanel,
 .rosterPanel,
-.galleryPanel,
 .workflowCard,
 .dungeonCard,
 .featurePillCard,
 .agentLane {
-  border: 1px solid rgb(13 13 13 / 0.05);
-  border-radius: 1.5rem;
-  background: color-mix(in oklab, var(--background) 97%, var(--primary) 3%);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--sc-rule);
+  border-radius: 0.75rem;
+  background: var(--sc-tint);
 }
 
 .smartMetricCard,
@@ -126,8 +112,14 @@
 .providerPanel,
 .battlePanel,
 .rosterPanel {
-  margin-top: 1.25rem;
-  padding: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+}
+
+.battlePanel,
+.rosterPanel,
+.providerPanel {
+  margin-top: 0;
 }
 
 .metricLabel,
@@ -140,21 +132,19 @@
 .battleNote,
 .rosterRole,
 .workflowDescription {
-  color: var(--muted-foreground);
-}
-
-.metricLabel,
-.providerTitle,
-.visualHint {
-  font-size: 0.83rem;
-  line-height: 1.6;
+  color: var(--sc-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
 }
 
 .metricValue {
-  margin-top: 0.4rem;
-  font-size: clamp(2rem, 4vw, 3rem);
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 4.5rem);
   font-weight: 800;
-  letter-spacing: -0.05em;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--sc-accent);
 }
 
 .smartComparisonBars,
@@ -166,36 +156,35 @@
 
 .comparisonBarRow {
   display: grid;
-  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
-  gap: 0.75rem;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
   align-items: center;
-  font-size: 0.82rem;
-  color: var(--muted-foreground);
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--sc-muted);
 }
 
 .comparisonBarTrack,
 .battleMeter {
-  position: relative;
-  height: 0.7rem;
+  height: 0.5rem;
   overflow: hidden;
   border-radius: 999px;
-  background: color-mix(in oklab, var(--secondary) 78%, white 22%);
+  background: var(--sc-rule);
 }
 
 .comparisonBarFill,
 .comparisonBarFillAccent,
 .battleMeterFill {
   height: 100%;
-  border-radius: inherit;
+  border-radius: 999px;
 }
 
 .comparisonBarFill {
-  background: linear-gradient(90deg, rgb(148 163 184 / 0.9), rgb(100 116 139 / 0.8));
+  background: var(--sc-muted);
 }
 
 .comparisonBarFillAccent,
 .battleMeterFill {
-  background: linear-gradient(90deg, rgb(15 167 110 / 0.9), rgb(24 226 153 / 0.95));
+  background: var(--sc-accent);
 }
 
 .visualHeader {
@@ -204,6 +193,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
 }
 
 .visualTitle,
@@ -213,12 +203,19 @@
 .dungeonTitle,
 .rosterName,
 .battleMetricValue {
-  font-weight: 700;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.visualTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
 }
 
 .panelVisual {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
+  align-content: start;
 }
 
 .workflowGrid,
@@ -229,27 +226,21 @@
 .rosterList,
 .galleryTrack,
 .battleMetrics {
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .workflowGrid {
   display: grid;
-  gap: 0.85rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
 .workflowCard {
-  display: grid;
-  grid-template-columns: auto 1fr;
+  display: flex;
   gap: 0.75rem;
-  align-items: start;
-  padding: 0.95rem;
-}
-
-.workflowCard:nth-child(3n + 1) {
-  border-color: color-mix(in oklab, var(--primary) 34%, var(--border) 66%);
+  padding: 0.9rem;
 }
 
 .workflowIconWrap,
@@ -258,159 +249,138 @@
 .rosterAvatar,
 .providerMonogram {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: 0.9rem;
-  background: color-mix(in oklab, var(--accent) 48%, white 52%);
-  color: color-mix(in oklab, var(--primary) 82%, var(--foreground) 18%);
-  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--sc-accent);
+  color: var(--sc-bg);
 }
 
 .providerMonogram {
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
 }
 
 .icon {
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .workflowLabel {
-  font-size: 0.96rem;
-}
-
-.workflowDescription {
-  margin-top: 0.28rem;
-  font-size: 0.83rem;
-  line-height: 1.55;
+  font-size: 0.9375rem;
 }
 
 .efficiencyArrow {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
 }
 
 .arrowMark {
-  justify-self: center;
-  color: color-mix(in oklab, var(--primary) 72%, var(--foreground) 28%);
-  font-size: 1.1rem;
-  font-weight: 800;
+  color: var(--sc-muted);
 }
 
 .comparisonLabels {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  color: var(--muted-foreground);
-  font-size: 0.82rem;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--sc-muted);
 }
 
 .throughputBadge {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  margin-top: 0.95rem;
-  border-radius: 999px;
-  padding: 0.55rem 0.9rem;
-  background: color-mix(in oklab, var(--accent) 52%, white 48%);
-  color: color-mix(in oklab, var(--accent-foreground) 70%, var(--foreground) 30%);
-  font-size: 0.84rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--sc-rule);
+  padding-top: 1rem;
+  color: var(--sc-muted);
+  font-size: 0.875rem;
 }
 
 .throughputBadge strong {
-  font-size: 0.95rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--sc-accent);
 }
 
 .providerGrid {
-  display: grid;
-  gap: 0.65rem;
-  margin-top: 0.9rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 
 .providerPill {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  border: 1px solid rgb(13 13 13 / 0.05);
+  gap: 0.5rem;
+  border: 1px solid var(--sc-rule);
   border-radius: 999px;
-  padding: 0.5rem 0.7rem;
-  background: color-mix(in oklab, var(--background) 97%, var(--primary) 3%);
-  min-width: 0;
-  font-size: 0.84rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 .agentLaneList {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .agentLane {
-  padding: 0.95rem;
+  padding: 1rem;
 }
 
-.agentLaneHeader {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
+.agentLaneHeader,
 .agentMeta {
   display: flex;
+  align-items: center;
   gap: 0.75rem;
-  align-items: start;
-}
-
-.agentRole {
-  margin-top: 0.2rem;
-  font-size: 0.84rem;
-  line-height: 1.6;
 }
 
 .instanceStrip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 0.85rem;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
 }
 
 .instancePill,
 .dungeonStatus {
-  display: inline-flex;
-  align-items: center;
+  border: 1px solid var(--sc-rule);
   border-radius: 999px;
-  padding: 0.32rem 0.7rem;
-  background: color-mix(in oklab, var(--accent) 48%, white 52%);
-  color: color-mix(in oklab, var(--foreground) 62%, var(--primary) 38%);
-  font-size: 0.78rem;
-  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  color: var(--sc-muted);
 }
 
 .matrixStatus {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.55rem;
-  color: color-mix(in oklab, var(--primary) 72%, var(--foreground) 28%);
-  font-size: 0.85rem;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--sc-muted);
 }
 
 .statusDot {
-  width: 0.65rem;
-  height: 0.65rem;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgb(15 167 110), rgb(24 226 153));
-  box-shadow: 0 0 0.8rem rgb(24 226 153 / 0.28);
+  background: var(--sc-accent);
 }
 
 .featurePills {
   display: grid;
-  gap: 0.8rem;
-  margin-top: 1.2rem;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
 }
 
 .leftDungeonCards {
@@ -418,39 +388,30 @@
 }
 
 .featurePillCard {
-  display: grid;
-  grid-template-columns: auto 1fr;
+  display: flex;
   gap: 0.75rem;
-  padding: 0.95rem;
+  padding: 0.9rem;
 }
 
-.featurePillLabel {
-  font-size: 0.95rem;
-}
-
-.featurePillDescription,
-.dungeonDescription,
-.battleNote,
-.rosterRole {
-  margin-top: 0.28rem;
-  font-size: 0.84rem;
-  line-height: 1.65;
+.featurePillCard .icon {
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  color: var(--sc-accent);
 }
 
 .interestingGrid,
 .galleryGrid {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .dungeonCardGrid {
   display: grid;
-  gap: 0.8rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
 }
 
 .dungeonCard {
-  padding: 0.95rem;
+  padding: 0.9rem;
 }
 
 .dungeonCardHeader {
@@ -458,86 +419,61 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  margin-bottom: 0.6rem;
 }
 
 .dungeonTitle {
-  margin-top: 0.85rem;
-  font-size: 0.96rem;
+  margin-bottom: 0.25rem;
 }
 
 .battleMetrics {
   display: grid;
-  gap: 0.75rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 1rem;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .battleMetric {
-  border-radius: 1rem;
-  padding: 0.8rem;
-  background: color-mix(in oklab, var(--background) 78%, white 22%);
-  text-align: center;
+  min-width: 0;
 }
 
 .battleMetricValue {
-  font-size: 1.15rem;
-}
-
-.battleMeter {
-  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--sc-accent);
 }
 
 .battleMeterFill {
-  width: 72%;
+  width: 64%;
   animation: pulse-width 6s ease-in-out infinite;
 }
 
 .battleNote {
-  margin-top: 0.8rem;
+  margin-top: 0.9rem;
 }
 
 .galleryPanel {
-  padding: 1rem;
-  overflow: hidden;
+  min-width: 0;
 }
 
 .galleryHeading {
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
 }
 
 .galleryViewport {
   position: relative;
   overflow: hidden;
-  border-radius: 1.2rem;
-  background: color-mix(in oklab, var(--secondary) 82%, white 18%);
-}
-
-.galleryViewport::before,
-.galleryViewport::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 3rem;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.galleryViewport::before {
-  left: 0;
-  background: linear-gradient(90deg, color-mix(in oklab, var(--secondary) 78%, white 22%), transparent);
-}
-
-.galleryViewport::after {
-  right: 0;
-  background: linear-gradient(270deg, color-mix(in oklab, var(--secondary) 78%, white 22%), transparent);
+  border-radius: 0.75rem;
+  border: 1px solid var(--sc-rule);
+  background: var(--sc-tint);
 }
 
 .galleryTrack {
   display: flex;
-  gap: 0.8rem;
+  gap: 0.75rem;
   width: max-content;
-  padding: 0.9rem;
+  padding: 0.75rem;
   animation: gallery-scroll 40s linear infinite;
 }
 
@@ -554,32 +490,27 @@
   width: clamp(9.5rem, 18vw, 12rem);
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 1rem;
-  background: color-mix(in oklab, var(--background) 96%, var(--primary) 4%);
-  border: 1px solid rgb(13 13 13 / 0.05);
+  border-radius: 0.5rem;
+  background: var(--sc-tint);
 }
 
 .galleryImage {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .rosterList {
   display: grid;
-  gap: 0.75rem;
-  margin-top: 0.9rem;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
 }
 
 .rosterHero {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.75rem;
+  display: flex;
   align-items: center;
-  border-radius: 1.2rem;
-  padding: 0.85rem;
-  background: color-mix(in oklab, var(--background) 76%, white 24%);
+  gap: 0.75rem;
 }
 
 @keyframes gallery-scroll {
@@ -605,97 +536,44 @@
 
 @media (min-width: 900px) {
   .panel {
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 4rem;
     align-items: start;
-    padding: 1.75rem;
   }
 
   .interestingGrid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .galleryGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .leftDungeonCards .dungeonCardGrid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 899px) {
-  .title {
-    font-size: clamp(2rem, 10vw, 3rem);
-  }
-
   .workflowGrid,
-  .providerGrid,
-  .battleMetrics,
-  .dungeonCardGrid {
+  .battleMetrics {
     grid-template-columns: 1fr;
   }
 
   .comparisonBarRow {
     grid-template-columns: 1fr;
+    gap: 0.35rem;
   }
 
   .comparisonLabels {
     flex-direction: column;
-    gap: 0.45rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .featureShowcase {
-    padding-inline: 0.75rem;
-  }
-
-  .panel {
-    padding: 1.15rem;
-    border-radius: 1.5rem;
-  }
-
-  .smartMetricCard,
-  .efficientSummary,
-  .providerPanel,
-  .battlePanel,
-  .rosterPanel,
-  .galleryPanel {
-    padding: 0.9rem;
+    gap: 0.4rem;
   }
 
   .galleryCard {
     width: 8.5rem;
   }
+}
 
+@media (prefers-reduced-motion: reduce) {
   .galleryTrack,
-  .galleryTrackReverse {
+  .battleMeterFill {
     animation: none;
   }
-}
-
-:global(.dark) .panel {
-  background: color-mix(in oklab, var(--card) 94%, black 6%);
-}
-
-:global(.dark) .smartMetricCard,
-:global(.dark) .efficientSummary,
-:global(.dark) .providerPanel,
-:global(.dark) .battlePanel,
-:global(.dark) .rosterPanel,
-:global(.dark) .galleryPanel,
-:global(.dark) .workflowCard,
-:global(.dark) .dungeonCard,
-:global(.dark) .featurePillCard,
-:global(.dark) .agentLane {
-  background: color-mix(in oklab, var(--background) 88%, white 12%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
-}
-
-:global(.dark) .galleryViewport,
-:global(.dark) .battleMetric,
-:global(.dark) .rosterHero,
-:global(.dark) .providerPill {
-  background: color-mix(in oklab, var(--secondary) 82%, black 18%);
 }

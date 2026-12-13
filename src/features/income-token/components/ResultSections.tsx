@@ -16,7 +16,7 @@ interface ResultSectionsProps {
 
 export function ResultSections({ result, baseInput, selectedCurrency, region }: ResultSectionsProps) {
   return (
-    <div className="mx-auto max-w-7xl space-y-6 pt-10">
+    <div className="mx-auto max-w-[88rem] pt-20">
       <AgentVerdictSection data={result.summarySection} />
       <HagicodeBoostSection baseInput={baseInput} selectedCurrency={selectedCurrency} region={region} />
       <CostImpactSection data={result.costSection} />

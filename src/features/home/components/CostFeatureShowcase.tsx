@@ -81,9 +81,6 @@ export function CostFeatureShowcase() {
     <section aria-labelledby="cost-feature-showcase-title" className={styles.featureShowcase}>
       <div className={styles.inner}>
         <div className={styles.header}>
-          <span className={styles.eyebrow}>
-            <LinkHagicode>{content.section.eyebrow}</LinkHagicode>
-          </span>
           <h2 id="cost-feature-showcase-title" className={styles.title}>
             <LinkHagicode>{content.section.title}</LinkHagicode>
           </h2>
@@ -92,7 +89,6 @@ export function CostFeatureShowcase() {
         <div className={styles.panelStack}>
           <article aria-labelledby={panelIds.smart} className={styles.panel} data-panel-id="smart">
             <div className={styles.panelCopy}>
-              <span className={styles.panelBadge}>{content.panels.smart.badge}</span>
               <h3 id={panelIds.smart} className={styles.panelTitle}>
                 {content.panels.smart.title}
               </h3>
@@ -151,7 +147,6 @@ export function CostFeatureShowcase() {
 
           <article aria-labelledby={panelIds.efficient} className={styles.panel} data-panel-id="efficient">
             <div className={styles.panelCopy}>
-              <span className={styles.panelBadge}>{content.panels.efficient.badge}</span>
               <h3 id={panelIds.efficient} className={styles.panelTitle}>
                 {content.panels.efficient.title}
               </h3>
@@ -235,7 +230,6 @@ export function CostFeatureShowcase() {
 
           <article aria-labelledby={panelIds.interesting} className={styles.panel} data-panel-id="interesting">
             <div className={styles.panelCopy}>
-              <span className={styles.panelBadge}>{content.panels.interesting.badge}</span>
               <h3 id={panelIds.interesting} className={styles.panelTitle}>
                 {content.panels.interesting.title}
               </h3>

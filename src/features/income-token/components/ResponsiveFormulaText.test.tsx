@@ -80,18 +80,17 @@ const tokenListData = {
 } as ResultViewModel["tokenListSection"]
 
 describe("responsive formula copy", () => {
-  it("keeps cost formulas at text-xs on mobile with desktop overrides", async () => {
+  it("keeps cost formulas at text-xs on every breakpoint", async () => {
     await i18n.changeLanguage("en-US")
     renderWithProviders(<CostImpactSection data={costSectionData} />)
 
     fireEvent.click(screen.getByRole("button", { name: /Expand to view model cost and token budget details/i }))
 
-    expect(screen.getByText("mixed-price-formula")).toHaveClass("text-xs")
-    expect(screen.getByText("mixed-price-formula")).toHaveClass("max-md:text-xs")
-    expect(screen.getByText("mixed-price-formula")).toHaveClass("md:text-[11px]")
-    expect(screen.getByText("daily-ai-cost-formula")).toHaveClass("md:text-[11px]")
-    expect(screen.getByText("annual-ai-cost-formula")).toHaveClass("md:text-[11px]")
-    expect(screen.getByText("workday-average-formula")).toHaveClass("md:text-[11px]")
+    // Formulas stay at text-xs (12px) on every breakpoint; the redesign no longer shrinks them to 11px on desktop.
+    for (const formula of ["mixed-price-formula", "daily-ai-cost-formula", "annual-ai-cost-formula", "workday-average-formula"]) {
+      expect(screen.getByText(formula)).toHaveClass("text-xs")
+      expect(screen.getByText(formula)).not.toHaveClass("md:text-[11px]")
+    }
   })
 
   it("shows a standalone cache-read rate without requiring a cache-write price", async () => {
@@ -105,7 +104,7 @@ describe("responsive formula copy", () => {
     expect(screen.queryByText("Cache write / 1M tokens")).not.toBeInTheDocument()
   })
 
-  it("upgrades token ceiling copy to text-xs on mobile while preserving desktop sizes", async () => {
+  it("keeps token ceiling copy at a readable size on every breakpoint", async () => {
     await i18n.changeLanguage("en-US")
     renderWithProviders(<TokenCeilingListSection data={tokenListData} />)
 
@@ -114,14 +113,13 @@ describe("responsive formula copy", () => {
     fireEvent.click(screen.getByRole("button", { name: /Full Token Purchasing Power List/i }))
 
     expect(screen.getByText(/Standard pricing/)).toHaveClass("text-xs")
-    expect(screen.getByText(/Standard pricing/)).toHaveClass("md:text-[11px]")
-    expect(screen.getByText(/Average across 240 workdays/)).toHaveClass("md:text-[11px]")
+    expect(screen.getByText(/Average across 240 workdays/)).toHaveClass("text-xs")
     expect(screen.getByText("Cache read / 1M tokens")).toBeInTheDocument()
     expect(screen.getByText("$0.003")).toBeInTheDocument()
     expect(screen.queryByText("Cache write / 1M tokens")).not.toBeInTheDocument()
+    // The mix formulas sit inside a text-xs list, at 12px minimum.
     expect(screen.getByText("mix-input-formula")).toHaveClass("text-xs")
-    expect(screen.getByText("mix-input-formula")).toHaveClass("md:text-[10px]")
-    expect(screen.getByText("mix-output-formula")).toHaveClass("md:text-[10px]")
+    expect(screen.getByText("mix-output-formula")).toHaveClass("text-xs")
   })
 
   it("renders one token-disclosure card for every configured model tier", async () => {
@@ -138,7 +136,7 @@ describe("responsive formula copy", () => {
     renderWithProviders(<TokenCeilingListSection data={viewModel.tokenListSection} />)
     fireEvent.click(screen.getByRole("button", { name: /Full Token Purchasing Power List/i }))
 
-    const cards = document.querySelectorAll("#token-ceiling-list-content > div > div.grid > div")
+    const cards = document.querySelectorAll("#token-ceiling-list-content > div > div.paper > div")
     expect(cards).toHaveLength(pricingData.models.length)
   })
 })

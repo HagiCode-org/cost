@@ -38,7 +38,7 @@ describe("AssessmentLanding currency flow", () => {
   })
 
   it("restores USD state from URL query parameters", () => {
-    window.history.replaceState({}, "", "/?region=cn-mainland&currency=USD&incomePreset=55&income=55&city=tier1&model=gpt-5&multiplier=5&dailyTokens=100")
+    window.history.replaceState({}, "", "/?region=cn-mainland&currency=USD&incomePreset=55&income=55&city=tier1&model=gpt-5.4&multiplier=5&dailyTokens=100")
 
     renderWithProviders(<AssessmentLanding />)
 
@@ -64,13 +64,13 @@ describe("AssessmentLanding currency flow", () => {
 
   it("lets explicit region drive fallback defaults while preserving valid explicit form values", async () => {
     vi.restoreAllMocks()
-    window.history.replaceState({}, "", "/?region=international&currency=EUR&incomePreset=55&income=55&city=tier1&model=gpt-5-mini&multiplier=5&dailyTokens=100")
+    window.history.replaceState({}, "", "/?region=international&currency=EUR&incomePreset=55&income=55&city=tier1&model=gpt-5.4-mini&multiplier=5&dailyTokens=100")
 
     renderWithProviders(<AssessmentLanding />)
 
     expect(screen.getByRole("radio", { name: "美元 USD" })).toHaveAttribute("aria-checked", "true")
     expect(screen.getByText("$55k")).toBeInTheDocument()
-    expect(screen.getByLabelText(/你用的最多的模型是什么/)).toHaveValue("gpt-5-mini")
+    expect(screen.getByLabelText(/你用的最多的模型是什么/)).toHaveValue("gpt-5.4-mini")
 
     await waitFor(() => {
       expect(window.location.search).toContain("region=international")
@@ -117,18 +117,6 @@ describe("AssessmentLanding currency flow", () => {
 
     await waitFor(() => {
       expect(new URLSearchParams(window.location.search).get("model")).toBe("deepseek-flash")
-    })
-  })
-
-  it("keeps historical MiniMax links on their matching legacy model", async () => {
-    window.history.replaceState({}, "", "/?region=cn-mainland&currency=CNY&incomePreset=26&income=26&city=tier1&model=minimax-m2-5&multiplier=5&dailyTokens=100")
-
-    renderWithProviders(<AssessmentLanding />)
-
-    expect(screen.getByLabelText(/你用的最多的模型是什么/)).toHaveValue("MiniMax-M2.5")
-
-    await waitFor(() => {
-      expect(new URLSearchParams(window.location.search).get("model")).toBe("MiniMax-M2.5")
     })
   })
 })

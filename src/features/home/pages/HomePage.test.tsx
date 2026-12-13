@@ -131,7 +131,7 @@ describe("HomePage", () => {
     await waitFor(() => expect(localStorage.getItem("cost-special-titles")).toContain("craftsman-spirit"))
 
     cleanup()
-    window.history.replaceState({}, "", "/?incomePreset=26&income=26&city=tier1&model=gpt-5&multiplier=5&dailyTokens=0")
+    window.history.replaceState({}, "", "/?incomePreset=26&income=26&city=tier1&model=gpt-5.4&multiplier=5&dailyTokens=0")
 
     renderWithProviders(<HomePage />)
 
@@ -149,10 +149,10 @@ describe("HomePage", () => {
     expect(await screen.findByRole("button", { name: "复制当前页面链接" })).toHaveTextContent("链接已复制")
   })
 
-  it("renders share buttons for the agent report and Hagicode boost panels", () => {
+  it("renders share buttons for the readout, the agent report and the Hagicode boost panels", () => {
     renderWithProviders(<HomePage />)
 
-    expect(screen.getAllByRole("button", { name: "复制当前页面链接，并包含语言与主题设置" })).toHaveLength(3)
+    expect(screen.getAllByRole("button", { name: "复制当前页面链接，并包含语言与主题设置" })).toHaveLength(4)
   })
 
   it("renders snapshot-backed related sites, GitHub, and pricing in the shared footer", () => {

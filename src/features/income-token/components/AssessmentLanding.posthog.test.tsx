@@ -35,9 +35,9 @@ function setUrl(query: string) {
 
 // Zero daily tokens produces no result. The first valid value typed after that is the first
 // produced result after an interaction, which is the event trigger.
-const INVALID_START = "?region=cn-mainland&currency=CNY&incomePreset=26&income=26&city=tier1&model=gpt-5&multiplier=5&dailyTokens=0"
+const INVALID_START = "?region=cn-mainland&currency=CNY&incomePreset=26&income=26&city=tier1&model=gpt-5.4&multiplier=5&dailyTokens=0"
 // Daily tokens above zero already shows a result on the initial render, so no event is expected until an input changes.
-const VALID_START = "?region=cn-mainland&currency=CNY&incomePreset=26&income=26&city=tier1&model=gpt-5&multiplier=5&dailyTokens=100"
+const VALID_START = "?region=cn-mainland&currency=CNY&incomePreset=26&income=26&city=tier1&model=gpt-5.4&multiplier=5&dailyTokens=100"
 
 function typeDailyTokens(value: string) {
   const input = document.getElementById("daily-token-usage") as HTMLInputElement
@@ -172,7 +172,7 @@ describe("AssessmentLanding assessment_completed", () => {
   it.each(["1", "45", "1234567", "250000000"])("reports a typed custom income of %s only as the literal custom", (amount) => {
     cleanup()
     fake.capture.mockClear()
-    setUrl(`?region=cn-mainland&currency=CNY&incomePreset=custom&income=${amount}&city=tier1&model=gpt-5&multiplier=5&dailyTokens=0`)
+    setUrl(`?region=cn-mainland&currency=CNY&incomePreset=custom&income=${amount}&city=tier1&model=gpt-5.4&multiplier=5&dailyTokens=0`)
     renderWithProviders(<AssessmentLanding />)
 
     typeDailyTokens("100")

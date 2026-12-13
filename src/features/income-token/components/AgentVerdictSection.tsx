@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ChevronDown, Share2, TrendingUp } from "lucide-react"
+import { Plus, Share2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 
@@ -29,10 +29,10 @@ interface MetricValueProps extends DetailTooltipProps {
 }
 
 const mobileTooltipTriggerClassName =
-  "inline-flex size-6 items-center justify-center rounded-full border border-primary/15 bg-primary/8 text-xs font-medium text-primary transition-colors hover:bg-primary/12"
+  "inline-flex size-6 items-center justify-center rounded-full border border-foreground/30 text-xs font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
 
 const desktopTooltipTriggerClassName =
-  "inline-flex size-5 items-center justify-center rounded-full border border-primary/15 bg-primary/8 text-[11px] font-medium text-primary transition-colors hover:bg-primary/12"
+  "inline-flex size-5 items-center justify-center rounded-full border border-foreground/30 text-[11px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
 
 function MobileDetailTooltip({ label, formula, explanation }: DetailTooltipProps) {
   const { t } = useTranslation()
@@ -110,6 +110,15 @@ function MetricValue({ label, value, formula, explanation, className }: MetricVa
   )
 }
 
+function DetailCell({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="space-y-1.5 p-5">
+      <p className="text-sm text-muted-foreground">{label}</p>
+      {children}
+    </div>
+  )
+}
+
 export function AgentVerdictSection({ data }: AgentVerdictSectionProps) {
   const { t } = useTranslation()
   const { shareState, shareCurrentSite } = useShareCurrentSite({ hasResult: true })
@@ -118,25 +127,20 @@ export function AgentVerdictSection({ data }: AgentVerdictSectionProps) {
   const shareLabel = shareState === "copied" ? t("share.copied") : shareState === "error" ? t("share.failed") : t("share.currentSite")
 
   return (
-    <section className="glass-panel surface-outline mx-auto min-w-0 w-full max-w-7xl rounded-[1.5rem] p-5 sm:rounded-[2rem] sm:p-8" aria-labelledby="agent-verdict-heading">
-      <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-        <div className="flex min-w-0 items-start gap-4">
-          <div className="min-w-0 space-y-2">
-            <p className="mono-label text-primary">{t("results.summary.detailCollapseLabel")}</p>
-            <h2 id="agent-verdict-heading" className="display-type text-3xl sm:text-4xl">
-              {t("results.summary.heading", {
-                model: data.selectedModelName,
-                equivalent: data.effectivePeopleEquivalentFormatted,
-              })}
-            </h2>
-            <p className="max-w-3xl text-sm text-muted-foreground">{data.selectedModelDescription}</p>
-          </div>
-        </div>
+    <section className="band reveal grid min-w-0 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16" aria-labelledby="agent-verdict-heading">
+      <div className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <h2 id="agent-verdict-heading" className="display-type text-3xl sm:text-4xl">
+          {t("results.summary.heading", {
+            model: data.selectedModelName,
+            equivalent: data.effectivePeopleEquivalentFormatted,
+          })}
+        </h2>
+        <p className="max-w-[52ch] text-base leading-7 text-muted-foreground">{data.selectedModelDescription}</p>
+        <p className="max-w-[52ch] text-base leading-7">{data.verdictBody}</p>
         <Button
           type="button"
           size="sm"
           variant={shareState === "error" ? "destructive" : "outline"}
-          className="w-full justify-center md:mt-3 md:w-auto md:shrink-0"
           onClick={() => {
             void shareCurrentSite(data.shareCopy).then(() => toast.success(t("share.copied")))
           }}
@@ -147,155 +151,97 @@ export function AgentVerdictSection({ data }: AgentVerdictSectionProps) {
         </Button>
       </div>
 
-      <Collapsible open={detailOpen} onOpenChange={setDetailOpen}>
-        <CollapsibleTrigger
-          className="mb-6 flex w-full items-center justify-between rounded-[1.25rem] border border-border/80 bg-background px-4 py-3 text-sm font-medium transition-colors hover:text-primary"
-          aria-label={t("results.summary.detailCollapseAria")}
-        >
-          <span>{t("results.summary.detailCollapseLabel")}</span>
-          <ChevronDown className={cn("size-4 shrink-0 transition-transform", detailOpen && "rotate-180")} aria-hidden="true" />
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <div className="grid gap-4 md:grid-cols-3">
-            <div className="rounded-[1.25rem] border border-border/80 bg-background p-4">
-              <p className="mono-label text-muted-foreground">{t("results.summary.annualIncome")}</p>
-              <p className="mt-1 display-type text-2xl font-bold">{data.annualIncomeFormatted}</p>
-              <p className="mt-2 text-xs text-muted-foreground">
-                {data.cityLabel} · {t("results.summary.totalEmploymentCost")}: {data.annualTotalCostFormatted}
-              </p>
-              <div className="mt-3">
+      <div className="min-w-0 space-y-6">
+        <div className="paper grid gap-px overflow-hidden bg-border md:grid-cols-2">
+          <div className="space-y-4 bg-background p-5">
+            <p className="text-sm text-muted-foreground">
+              {t("results.hagicode.currentLabel")} · {data.effectivePeopleEquivalentFormatted}
+            </p>
+            <AgentScaleIndicator
+              title={t("results.summary.dangerScale")}
+              value={data.effectivePeopleEquivalentFormatted}
+              badge={data.dangerScaleLabel}
+              summary={data.dangerScaleSummary}
+              position={data.dangerScalePosition}
+              direction="danger"
+              ticks={["1.0x", "1.5x", "2.0x", "3.0x"]}
+            />
+          </div>
+          <div className="space-y-4 bg-background p-5">
+            <p className="text-sm text-muted-foreground">
+              {t("results.hagicode.currentLabel")} · {data.costEffectivenessFormatted}
+            </p>
+            <AgentScaleIndicator
+              title={t("results.summary.costEffectivenessScale")}
+              value={data.costEffectivenessFormatted}
+              badge={data.costEffectivenessScaleLabel}
+              summary={data.costEffectivenessScaleSummary}
+              position={data.costEffectivenessScalePosition}
+              direction="value"
+              ticks={["0x", "1x", "2x", "3x+"]}
+            />
+          </div>
+        </div>
+
+        <Collapsible open={detailOpen} onOpenChange={setDetailOpen}>
+          <CollapsibleTrigger
+            className="flex w-full items-center justify-between gap-4 border-y border-foreground/40 py-4 text-left text-base font-semibold transition-colors hover:bg-accent"
+            aria-label={t("results.summary.detailCollapseAria")}
+          >
+            <span>{t("results.summary.detailCollapseLabel")}</span>
+            <Plus className={cn("size-5 shrink-0 transition-transform duration-300 ease-out", detailOpen && "rotate-45")} aria-hidden="true" />
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <div className="paper mt-4 grid gap-px overflow-hidden bg-border sm:grid-cols-2 [&>*]:bg-background">
+              <DetailCell label={t("results.summary.annualIncome")}>
+                <p className="display-type text-2xl font-bold">{data.annualIncomeFormatted}</p>
+                <p className="text-sm text-muted-foreground">{data.cityLabel}</p>
+              </DetailCell>
+              <DetailCell label={t("results.summary.totalEmploymentCost")}>
+                <MetricValue label={t("results.summary.totalEmploymentCost")} value={data.annualTotalCostFormatted} formula={data.annualTotalCostFormula} explanation={data.annualTotalCostExplanation} />
+              </DetailCell>
+              <DetailCell label={t("results.summary.performanceMultiplier")}>
+                <MetricValue label={t("results.summary.performanceMultiplier")} value={data.performanceMultiplierFormatted} explanation={data.performanceMultiplierExplanation} />
+              </DetailCell>
+              <DetailCell label={t("results.summary.dailyTokenUsage")}>
+                <MetricValue label={t("results.summary.dailyTokenUsage")} value={data.dailyTokenUsageFormatted} explanation={data.dailyTokenUsageExplanation} />
+              </DetailCell>
+              <DetailCell label={t("results.summary.annualAiCost")}>
+                <MetricValue label={t("results.summary.annualAiCost")} value={data.annualAiCostFormatted} formula={data.annualAiCostFormula} explanation={data.annualAiCostExplanation} />
+              </DetailCell>
+              <DetailCell label={t("results.summary.salaryShare")}>
+                <MetricValue label={t("results.summary.salaryShare")} value={data.aiCostShareFormatted} formula={data.aiCostShareFormula} explanation={data.aiCostShareExplanation} />
+              </DetailCell>
+              <DetailCell label={t("results.summary.affordableWorkflow")}>
                 <MetricValue
-                  label={t("results.summary.totalEmploymentCost")}
-                  value={data.annualTotalCostFormatted}
-                  formula={data.annualTotalCostFormula}
-                  explanation={data.annualTotalCostExplanation}
+                  label={t("results.summary.affordableWorkflow")}
+                  value={data.affordableWorkflowCountFormatted}
+                  formula={data.affordableWorkflowFormula}
+                  explanation={data.affordableWorkflowExplanation}
                 />
-              </div>
+              </DetailCell>
+              <DetailCell label={t("results.summary.dailyAiCost")}>
+                <MetricValue label={t("results.summary.dailyAiCost")} value={data.dailyAiCostFormatted} formula={data.dailyAiCostFormula} explanation={data.dailyAiCostExplanation} />
+              </DetailCell>
+              <DetailCell label={t("results.summary.costEffectiveness")}>
+                <MetricValue
+                  label={t("results.summary.costEffectiveness")}
+                  value={data.costEffectivenessFormatted}
+                  formula={data.costEffectivenessFormula}
+                  explanation={data.costEffectivenessExplanation}
+                />
+              </DetailCell>
+              <DetailCell label={t("results.summary.peopleEquivalent")}>
+                <MetricValue
+                  label={t("results.summary.peopleEquivalent")}
+                  value={data.effectivePeopleEquivalentFormatted}
+                  formula={data.effectivePeopleEquivalentFormula}
+                  explanation={data.effectivePeopleEquivalentExplanation}
+                />
+              </DetailCell>
             </div>
-
-            <div className="rounded-[1.25rem] border border-border/80 bg-background p-4">
-              <p className="mono-label text-muted-foreground">{t("results.summary.performanceMultiplier")}</p>
-              <MetricValue className="mt-1" label={t("results.summary.performanceMultiplier")} value={data.performanceMultiplierFormatted} explanation={data.performanceMultiplierExplanation} />
-              <div className="mt-4">
-                <p className="text-xs text-muted-foreground">{t("results.summary.dailyTokenUsage")}</p>
-                <MetricValue className="mt-1" label={t("results.summary.dailyTokenUsage")} value={data.dailyTokenUsageFormatted} explanation={data.dailyTokenUsageExplanation} />
-              </div>
-            </div>
-
-            <div className="rounded-[1.25rem] border border-border/80 bg-background p-4">
-              <p className="mono-label text-muted-foreground">{t("results.summary.annualAiCost")}</p>
-              <MetricValue
-                className="mt-1"
-                label={t("results.summary.annualAiCost")}
-                value={data.annualAiCostFormatted}
-                formula={data.annualAiCostFormula}
-                explanation={data.annualAiCostExplanation}
-              />
-              <div className="mt-4 space-y-3">
-                <div>
-                  <p className="text-xs text-muted-foreground">{t("results.summary.salaryShare")}</p>
-                  <MetricValue
-                    className="mt-1"
-                    label={t("results.summary.salaryShare")}
-                    value={data.aiCostShareFormatted}
-                    formula={data.aiCostShareFormula}
-                    explanation={data.aiCostShareExplanation}
-                  />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">{t("results.summary.affordableWorkflow")}</p>
-                  <MetricValue
-                    className="mt-1"
-                    label={t("results.summary.affordableWorkflow")}
-                    value={data.affordableWorkflowCountFormatted}
-                    formula={data.affordableWorkflowFormula}
-                    explanation={data.affordableWorkflowExplanation}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <div className="rounded-[1.25rem] border border-border/80 bg-muted/45 p-4">
-              <div className="mb-2 flex items-center gap-2">
-                <TrendingUp className="size-4 text-primary" aria-hidden="true" />
-                <p className="font-medium">{t("results.summary.dailyAiCost")}</p>
-              </div>
-              <MetricValue label={t("results.summary.dailyAiCost")} value={data.dailyAiCostFormatted} formula={data.dailyAiCostFormula} explanation={data.dailyAiCostExplanation} />
-            </div>
-
-            <div className="rounded-[1.25rem] border border-border/80 bg-muted/45 p-4">
-              <div className="mb-2 flex items-center gap-2">
-                <TrendingUp className="size-4 text-primary" aria-hidden="true" />
-                <p className="font-medium">{t("results.summary.costEffectiveness")}</p>
-              </div>
-              <MetricValue
-                label={t("results.summary.costEffectiveness")}
-                value={data.costEffectivenessFormatted}
-                formula={data.costEffectivenessFormula}
-                explanation={data.costEffectivenessExplanation}
-              />
-            </div>
-
-            <div className="rounded-[1.25rem] border border-border/80 bg-muted/45 p-4">
-              <div className="mb-2 flex items-center gap-2">
-                <TrendingUp className="size-4 text-primary" aria-hidden="true" />
-                <p className="font-medium">{t("results.summary.peopleEquivalent")}</p>
-              </div>
-              <MetricValue
-                label={t("results.summary.peopleEquivalent")}
-                value={data.effectivePeopleEquivalentFormatted}
-                formula={data.effectivePeopleEquivalentFormula}
-                explanation={data.effectivePeopleEquivalentExplanation}
-              />
-            </div>
-          </div>
-        </CollapsibleContent>
-      </Collapsible>
-
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-[1.5rem] border border-border/80 bg-background p-4">
-          <div className="mb-4">
-            <p className="mono-label text-muted-foreground">{t("results.hagicode.currentLabel")}</p>
-            <p className="mt-1 text-sm font-semibold text-foreground">{data.effectivePeopleEquivalentFormatted}</p>
-          </div>
-          <AgentScaleIndicator
-            title={t("results.summary.dangerScale")}
-            value={data.effectivePeopleEquivalentFormatted}
-            badge={data.dangerScaleLabel}
-            summary={data.dangerScaleSummary}
-            position={data.dangerScalePosition}
-            direction="danger"
-            ticks={["1.0x", "1.5x", "2.0x", "3.0x"]}
-          />
-        </div>
-        <div className="rounded-[1.5rem] border border-border/80 bg-background p-4">
-          <div className="mb-4">
-            <p className="mono-label text-muted-foreground">{t("results.hagicode.currentLabel")}</p>
-            <p className="mt-1 text-sm font-semibold text-foreground">{data.costEffectivenessFormatted}</p>
-          </div>
-          <AgentScaleIndicator
-            title={t("results.summary.costEffectivenessScale")}
-            value={data.costEffectivenessFormatted}
-            badge={data.costEffectivenessScaleLabel}
-            summary={data.costEffectivenessScaleSummary}
-            position={data.costEffectivenessScalePosition}
-            direction="value"
-            ticks={["0x", "1x", "2x", "3x+"]}
-          />
-        </div>
-      </div>
-
-      <div className="mt-6 rounded-[1.5rem] border border-border/80 bg-background p-5">
-        <p className="mono-label text-muted-foreground">
-          {t("results.summary.heading", {
-            model: data.selectedModelName,
-            equivalent: data.effectivePeopleEquivalentFormatted,
-          })}
-        </p>
-        <p className="mt-3 display-type text-2xl">{data.verdictHeadline}</p>
-        <p className="mt-2 text-sm leading-7 text-muted-foreground">{data.verdictBody}</p>
+          </CollapsibleContent>
+        </Collapsible>
       </div>
     </section>
   )

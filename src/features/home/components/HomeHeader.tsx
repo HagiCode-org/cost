@@ -1,5 +1,5 @@
 import { forwardRef, useMemo, useState, type ForwardedRef } from "react"
-import { ExternalLink, Globe2, Menu, MoonStar, Share2, Sparkles, SunMedium } from "lucide-react"
+import { ArrowUpRight, ExternalLink, Globe2, Menu, MoonStar, Share2, SunMedium } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 import { Button } from "@/components/ui/button"
@@ -38,13 +38,14 @@ interface MobileHomeHeaderProps {
 
 function BrandMark({ compact = false, name, tagline }: { compact?: boolean; name: string; tagline: string }) {
   return (
-    <div className={compact ? "flex items-center gap-2.5" : "flex items-center gap-3"}>
-      <div className="flex size-10 items-center justify-center rounded-2xl border border-border/80 bg-accent/55 text-primary shadow-[var(--shadow-soft)]">
-        <Sparkles className="size-4" aria-hidden="true" />
-      </div>
+    <div className={compact ? "flex items-center gap-2.5" : "flex items-center gap-3.5"}>
+      <span aria-hidden="true" className="flex items-end gap-0.5">
+        <span className="person" style={{ width: "0.95rem", "--person-color": "var(--foreground)" } as React.CSSProperties} />
+        <span className="person" style={{ width: "0.95rem", "--person-color": "var(--background)", "--fill": "100%" } as React.CSSProperties} />
+      </span>
       <div className="min-w-0">
-        <p className={compact ? "display-type truncate text-base" : "display-type truncate text-lg"}>{name}</p>
-        {!compact ? <p className="mt-1 text-sm text-muted-foreground">{tagline}</p> : null}
+        <p className={compact ? "display-type truncate text-base font-bold" : "display-type truncate text-lg font-bold"}>{name}</p>
+        {!compact ? <p className="mt-0.5 hidden max-w-[34ch] truncate text-sm text-muted-foreground 2xl:block">{tagline}</p> : null}
       </div>
     </div>
   )
@@ -67,8 +68,8 @@ function LanguageControls({
     <div
       className={
         compact
-          ? "inline-flex items-center gap-2 rounded-full border border-border/80 bg-background px-2.5 shadow-[var(--shadow-button)]"
-          : "inline-flex items-center gap-2 rounded-full border border-border/80 bg-background px-3 shadow-[var(--shadow-button)]"
+          ? "inline-flex items-center gap-2 rounded-full border border-input bg-background px-2.5"
+          : "inline-flex items-center gap-2 rounded-full border border-input bg-background px-3"
       }
     >
       <Globe2 className={compact ? "size-3.5 text-muted-foreground" : "size-4 text-muted-foreground"} aria-hidden="true" />
@@ -112,8 +113,8 @@ function MobileHomeHeader({
   const [isNavigationOpen, setIsNavigationOpen] = useState(false)
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-border/80 bg-background/92 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-rule bg-ground">
+      <div className="mx-auto flex h-16 max-w-[88rem] items-center justify-between gap-3 px-4 sm:px-6">
         <BrandMark compact name={t("site.name")} tagline={t("site.tagline")} />
 
         <div className="flex shrink-0 items-center gap-2">
@@ -130,14 +131,14 @@ function MobileHomeHeader({
                 <Menu className="size-[18px]" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[min(88vw,22rem)] gap-0 border-r border-border/80 bg-background px-0">
-              <SheetHeader className="border-b border-border/80 px-6 py-5 text-left">
+            <SheetContent side="left" className="w-[min(88vw,22rem)] gap-0 border-r border-rule bg-ground px-0">
+              <SheetHeader className="border-b border-rule px-6 py-5 text-left">
                 <div className="space-y-4">
                   <BrandMark name={t("site.name")} tagline={t("site.tagline")} />
                   <div className="space-y-2">
                     <SheetTitle className="sr-only">{t("header.navigationLabel")}</SheetTitle>
                     <SheetDescription>{t("site.tagline")}</SheetDescription>
-                    <span className="inline-flex rounded-full border border-border/80 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                    <span className="inline-flex font-mono text-xs text-muted-foreground">
                       {`${t("header.versionLabel")} ${appVersion}`}
                     </span>
                   </div>
@@ -146,7 +147,7 @@ function MobileHomeHeader({
 
               <div className="flex flex-1 flex-col gap-8 overflow-y-auto px-6 py-6">
                 <section className="space-y-3">
-                  <p className="mono-label text-muted-foreground">
+                  <p className="text-sm font-medium text-muted-foreground">
                     <LinkHagicode>{t("header.poweredBy")}</LinkHagicode>
                   </p>
                   <div className="flex flex-col gap-2">
@@ -157,7 +158,7 @@ function MobileHomeHeader({
                         target="_blank"
                         rel={getExternalLinkRel(link.href)}
                         {...gaEventAttributes({ category: "navigation", label: link.id, location: "cost_mobile_menu" })}
-                        className="flex items-center justify-between rounded-2xl border border-border/80 bg-background px-4 py-3 text-sm text-foreground shadow-[var(--shadow-soft)] transition-colors hover:text-primary"
+                        className="flex items-center justify-between rounded-2xl border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors hover:bg-accent"
                       >
                         <span>{link.label}</span>
                         <ExternalLink className="size-4" aria-hidden="true" />
@@ -167,7 +168,7 @@ function MobileHomeHeader({
                 </section>
 
                 <section className="space-y-3">
-                  <p className="mono-label text-muted-foreground">{t("header.share")}</p>
+                  <p className="text-sm font-medium text-muted-foreground">{t("header.share")}</p>
                   <Button
                     type="button"
                     variant={shareState === "error" ? "destructive" : "outline"}
@@ -253,16 +254,16 @@ export const HomeHeader = forwardRef<HTMLElement, { hasResult?: boolean }>(funct
   }
 
   return (
-    <header ref={ref} className="sticky top-0 z-40 border-b border-border/80 bg-background/92 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
+    <header ref={ref} className="sticky top-0 z-40 border-b border-rule bg-ground">
+      <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-6 px-4 py-3.5 sm:px-6 lg:px-10">
         <div className="flex items-center gap-3">
           <BrandMark name={t("site.name")} tagline={t("site.tagline")} />
-          <span className="hidden rounded-full border border-border/80 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground lg:inline-flex">
+          <span className="hidden whitespace-nowrap font-mono text-xs text-muted-foreground 2xl:inline-flex">
             {`${t("header.versionLabel")} ${appVersion}`}
           </span>
         </div>
 
-        <nav className="hidden items-center gap-2 xl:flex" aria-label={t("header.navigationLabel")}>
+        <nav className="hidden items-center gap-6 xl:flex" aria-label={t("header.navigationLabel")}>
           {productLinks.map((link) => (
             <a
               key={link.href}
@@ -270,10 +271,10 @@ export const HomeHeader = forwardRef<HTMLElement, { hasResult?: boolean }>(funct
               target="_blank"
               rel={getExternalLinkRel(link.href)}
               {...gaEventAttributes({ category: "navigation", label: link.id, location: "cost_header" })}
-              className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background px-4 py-2 text-sm text-muted-foreground shadow-[var(--shadow-button)] transition-colors hover:text-primary"
+              className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
             >
               <span>{link.label}</span>
-              <ExternalLink className="size-3.5" aria-hidden="true" />
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
           ))}
         </nav>

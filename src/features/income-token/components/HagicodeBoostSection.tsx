@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react"
-import { ArrowRight, ChevronDown, Share2, Sparkles } from "lucide-react"
+import { ArrowRight, Plus, Share2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 
@@ -54,12 +54,12 @@ function formatSignedCurrency(value: number, currency: SalaryCurrency) {
 
 function getDeltaTone(value: number, mode: "positive" | "negative" = "positive") {
   if (value > 0) {
-    return mode === "positive" ? "border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "border-destructive/30 bg-destructive/10 text-destructive"
+    return mode === "positive" ? "border-emerald-700/50 bg-emerald-500/20 text-foreground" : "border-destructive/50 bg-destructive/15 text-foreground"
   }
   if (value < 0) {
-    return mode === "positive" ? "border-destructive/30 bg-destructive/10 text-destructive" : "border-emerald-500/30 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"
+    return mode === "positive" ? "border-destructive/50 bg-destructive/15 text-foreground" : "border-emerald-700/50 bg-emerald-500/20 text-foreground"
   }
-  return "border-border bg-muted/25 text-muted-foreground"
+  return "border-border text-muted-foreground"
 }
 
 interface ComparisonMetricCardProps {
@@ -76,27 +76,27 @@ interface ComparisonMetricCardProps {
 
 function ComparisonMetricCard({ label, before, after, delta, deltaValue, deltaMode = "positive", formula, currentLabel, boostedLabel }: ComparisonMetricCardProps) {
   return (
-    <div className="min-w-0 rounded-[1.5rem] border border-border/80 bg-background p-4">
+    <div className="min-w-0 space-y-3 bg-background p-5">
       <div className="flex items-start justify-between gap-3">
-        <p className="min-w-0 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
-        <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${getDeltaTone(deltaValue, deltaMode)}`}>{delta}</span>
+        <p className="min-w-0 text-sm font-medium text-muted-foreground">{label}</p>
+        <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${getDeltaTone(deltaValue, deltaMode)}`}>{delta}</span>
       </div>
 
-      <div className="mt-3 flex items-center gap-3">
+      <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{currentLabel}</p>
+          <p className="text-xs text-muted-foreground">{currentLabel}</p>
           <p className="mt-1 truncate display-type text-xl font-bold">{before}</p>
         </div>
         <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div className="min-w-0 flex-1 text-right">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             <LinkHagicode>{boostedLabel}</LinkHagicode>
           </p>
-          <p className="mt-1 truncate display-type text-xl font-bold text-primary">{after}</p>
+          <p className="mt-1 truncate display-type text-xl font-bold">{after}</p>
         </div>
       </div>
 
-      <p className="mt-3 break-words text-xs leading-relaxed text-muted-foreground">{formula}</p>
+      <p className="break-words font-mono text-xs leading-relaxed text-muted-foreground">{formula}</p>
     </div>
   )
 }
@@ -111,13 +111,13 @@ interface BoostVerdictCardProps {
 
 function BoostVerdictCard({ label, headline, body, toneClass, compact = false }: BoostVerdictCardProps) {
   return (
-    <div className={`rounded-[1.5rem] border p-5 ${toneClass}`}>
-      <div className={compact ? "space-y-2" : "space-y-2"}>
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-current/85">
+    <div className={`rounded-2xl border p-5 ${toneClass}`}>
+      <div className="space-y-2">
+        <p className="text-sm font-medium opacity-80">
           <LinkHagicode>{label}</LinkHagicode>
         </p>
-        <p className={compact ? "text-base font-bold" : "text-lg font-bold"}>{headline}</p>
-        <p className={compact ? "text-sm leading-6 text-current/90" : "text-sm leading-7 text-current/90"}>{body}</p>
+        <p className={compact ? "display-type text-lg font-semibold" : "display-type text-xl font-semibold"}>{headline}</p>
+        <p className="max-w-[60ch] text-sm leading-7 opacity-90">{body}</p>
       </div>
     </div>
   )
@@ -164,119 +164,163 @@ export function HagicodeBoostSection({ baseInput, selectedCurrency, region }: Ha
 
   const verdictToneClass =
     boostedSummary.verdictTone === "danger"
-      ? "border-destructive/25 bg-destructive/8 text-destructive"
+      ? "border-destructive bg-background text-foreground"
       : boostedSummary.verdictTone === "warning"
-        ? "border-amber-500/25 bg-amber-500/8 text-amber-700 dark:text-amber-300"
-        : "border-primary/25 bg-primary/8 text-emerald-700 dark:text-emerald-300"
+        ? "border-amber-600 bg-background text-foreground"
+        : "border-emerald-700 bg-background text-foreground"
 
   const shareLabel = shareState === "copied" ? t("share.copied") : shareState === "error" ? t("share.failed") : t("share.currentSite")
 
   return (
-    <section className="glass-panel surface-outline mx-auto min-w-0 w-full max-w-7xl rounded-[1.5rem] p-5 sm:rounded-[2rem] sm:p-8" aria-labelledby="hagicode-boost-heading">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-        <div className="max-w-2xl space-y-3">
-          <div className="mint-chip">
-            <Sparkles className="size-3.5" aria-hidden="true" />
-            <LinkHagicode>Hagicode</LinkHagicode>
-          </div>
-          <div className="space-y-2">
-            <h2 id="hagicode-boost-heading" className="display-type text-3xl sm:text-4xl">
-              <LinkHagicode>{t("results.hagicode.heading")}</LinkHagicode>
-            </h2>
-            <p className="text-sm leading-7 text-muted-foreground sm:text-base">
-              <LinkHagicode>{t("results.hagicode.subtitle")}</LinkHagicode>
-            </p>
-          </div>
-        </div>
+    <section className="band reveal grid min-w-0 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16" aria-labelledby="hagicode-boost-heading">
+      <div className="min-w-0 space-y-5 lg:sticky lg:top-24 lg:self-start">
+        <h2 id="hagicode-boost-heading" className="display-type text-3xl sm:text-4xl">
+          <LinkHagicode>{t("results.hagicode.heading")}</LinkHagicode>
+        </h2>
+        <p className="max-w-[52ch] text-base leading-7 text-muted-foreground">
+          <LinkHagicode>{t("results.hagicode.subtitle")}</LinkHagicode>
+        </p>
 
-        <div className="min-w-0 space-y-3 rounded-[1.5rem] border border-border/80 bg-background px-4 py-4 text-left sm:min-w-[12rem] sm:text-right">
+        <div className="flex flex-wrap items-end gap-x-8 gap-y-4 pt-2">
           <div>
-            <p className="mono-label text-muted-foreground">
+            <p className="text-sm font-medium text-muted-foreground">
               <LinkHagicode>{t("results.hagicode.multiplierLabel")}</LinkHagicode>
             </p>
-            <p className="mt-2 display-type text-3xl font-bold text-primary">{boostFactor}</p>
-            <p className="mt-2 text-xs text-muted-foreground">{t("results.hagicode.utilizationCompact", { value: formatMultiplier(tokenEfficiencyFactor) })}</p>
+            <p className="display-type mt-1 text-6xl font-extrabold">{boostFactor}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("results.hagicode.utilizationCompact", { value: formatMultiplier(tokenEfficiencyFactor) })}</p>
           </div>
-          <div className="flex justify-start sm:justify-end">
-            <Button
-              type="button"
-              size="sm"
-              variant={shareState === "error" ? "destructive" : "outline"}
-              className="w-full rounded-full sm:w-auto"
-              onClick={() => {
-                captureSiteEvent("boost_cta_clicked")
-                void shareCurrentSite(boostedSummary.shareCopy).then(() => toast.success(t("share.copied")))
-              }}
-              aria-label={t("share.currentSiteAria")}
-            >
-              <Share2 className="size-3.5" aria-hidden="true" />
-              {shareLabel}
-            </Button>
-          </div>
+          <Button
+            type="button"
+            size="sm"
+            variant={shareState === "error" ? "destructive" : "outline"}
+            onClick={() => {
+              captureSiteEvent("boost_cta_clicked")
+              void shareCurrentSite(boostedSummary.shareCopy).then(() => toast.success(t("share.copied")))
+            }}
+            aria-label={t("share.currentSiteAria")}
+          >
+            <Share2 className="size-3.5" aria-hidden="true" />
+            {shareLabel}
+          </Button>
         </div>
       </div>
 
-      <div className="mt-6 min-w-0 overflow-hidden rounded-[1.75rem] border border-border/80 bg-background p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="min-w-0 space-y-8">
+        <div className="space-y-7">
           <div>
-            <p className="text-sm font-semibold text-foreground">
-              <LinkHagicode>{t("results.hagicode.sliderLabel")}</LinkHagicode>
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t("results.hagicode.sliderHint")}</p>
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <p className="text-base font-semibold">
+                <LinkHagicode>{t("results.hagicode.sliderLabel")}</LinkHagicode>
+              </p>
+              <p className="font-mono text-base font-semibold">{boostFactor}</p>
+            </div>
+            <p className="mt-1 max-w-[56ch] text-sm leading-6 text-muted-foreground">{t("results.hagicode.sliderHint")}</p>
+            <div className="mt-5 px-1">
+              <Slider value={hagicodeBoost} min={MIN_BOOST} max={MAX_BOOST} step={BOOST_STEP} onValueChange={setHagicodeBoost} aria-label={t("results.hagicode.sliderLabel")} className="cursor-pointer" />
+            </div>
+            <div className="mt-3 flex items-center justify-between font-mono text-xs text-muted-foreground">
+              <span>1.5</span>
+              <span>3</span>
+              <span>5</span>
+              <span>7.5</span>
+              <span>10</span>
+            </div>
           </div>
-          <p className="font-mono text-sm font-semibold text-primary">{boostFactor}</p>
-        </div>
 
-        <div className="mt-5 px-1">
-          <Slider value={hagicodeBoost} min={MIN_BOOST} max={MAX_BOOST} step={BOOST_STEP} onValueChange={setHagicodeBoost} aria-label={t("results.hagicode.sliderLabel")} className="cursor-pointer" />
-        </div>
-
-        <div className="mt-3 flex items-center justify-between text-[11px] font-medium text-muted-foreground">
-          <span>1.5</span>
-          <span>3</span>
-          <span>5</span>
-          <span>7.5</span>
-          <span>10</span>
-        </div>
-
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold text-foreground">{t("results.hagicode.utilizationLabel")}</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t("results.hagicode.utilizationHint")}</p>
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <p className="text-base font-semibold">{t("results.hagicode.utilizationLabel")}</p>
+              <p className="font-mono text-base font-semibold">{formatMultiplier(tokenEfficiencyFactor)}</p>
+            </div>
+            <p className="mt-1 max-w-[56ch] text-sm leading-6 text-muted-foreground">{t("results.hagicode.utilizationHint")}</p>
+            <div className="mt-5 px-1">
+              <Slider
+                value={tokenEfficiencyBoost}
+                min={MIN_TOKEN_EFFICIENCY}
+                max={MAX_TOKEN_EFFICIENCY}
+                step={TOKEN_EFFICIENCY_STEP}
+                onValueChange={setTokenEfficiencyBoost}
+                aria-label={t("results.hagicode.utilizationLabel")}
+                className="cursor-pointer"
+              />
+            </div>
+            <div className="mt-3 flex items-center justify-between font-mono text-xs text-muted-foreground">
+              <span>1.1x</span>
+              <span>1.25x</span>
+              <span>1.5x</span>
+              <span>1.75x</span>
+              <span>2.0x</span>
+            </div>
           </div>
-          <p className="font-mono text-sm font-semibold text-primary">{formatMultiplier(tokenEfficiencyFactor)}</p>
         </div>
 
-        <div className="mt-5 px-1">
-          <Slider
-            value={tokenEfficiencyBoost}
-            min={MIN_TOKEN_EFFICIENCY}
-            max={MAX_TOKEN_EFFICIENCY}
-            step={TOKEN_EFFICIENCY_STEP}
-            onValueChange={setTokenEfficiencyBoost}
-            aria-label={t("results.hagicode.utilizationLabel")}
-            className="cursor-pointer"
-          />
+        <div className="paper grid gap-px overflow-hidden bg-border md:grid-cols-2">
+          <div className="space-y-4 bg-background p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-sm text-muted-foreground">
+                  <LinkHagicode>{t("results.hagicode.beforeAfterLabel")}</LinkHagicode>
+                </p>
+                <p className="mt-1 text-sm font-semibold">
+                  {baseSummary.effectivePeopleEquivalentFormatted}
+                  {" -> "}
+                  {boostedSummary.effectivePeopleEquivalentFormatted}
+                </p>
+              </div>
+              <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${getDeltaTone(threatDelta)}`}>{formatSignedDelta(threatDelta, " 人")}</span>
+            </div>
+            <AgentScaleIndicator
+              title={t("results.summary.dangerScale")}
+              value={boostedSummary.effectivePeopleEquivalentFormatted}
+              badge={boostedSummary.dangerScaleLabel}
+              summary={boostedSummary.dangerScaleSummary}
+              position={boostedSummary.dangerScalePosition}
+              direction="danger"
+              ticks={["1.0x", "1.5x", "2.0x", "3.0x"]}
+              beforePosition={baseSummary.dangerScalePosition}
+              beforeValue={baseSummary.effectivePeopleEquivalentFormatted}
+            />
+          </div>
+          <div className="space-y-4 bg-background p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-sm text-muted-foreground">
+                  <LinkHagicode>{t("results.hagicode.beforeAfterLabel")}</LinkHagicode>
+                </p>
+                <p className="mt-1 text-sm font-semibold">
+                  {baseSummary.costEffectivenessFormatted}
+                  {" -> "}
+                  {boostedSummary.costEffectivenessFormatted}
+                </p>
+              </div>
+              <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${getDeltaTone(costEffectivenessDelta)}`}>{formatSignedDelta(costEffectivenessDelta, "x")}</span>
+            </div>
+            <AgentScaleIndicator
+              title={t("results.summary.costEffectivenessScale")}
+              value={boostedSummary.costEffectivenessFormatted}
+              badge={boostedSummary.costEffectivenessScaleLabel}
+              summary={boostedSummary.costEffectivenessScaleSummary}
+              position={boostedSummary.costEffectivenessScalePosition}
+              direction="value"
+              ticks={["0x", "1x", "2x", "3x+"]}
+              beforePosition={baseSummary.costEffectivenessScalePosition}
+              beforeValue={baseSummary.costEffectivenessFormatted}
+            />
+          </div>
         </div>
 
-        <div className="mt-3 flex items-center justify-between text-[11px] font-medium text-muted-foreground">
-          <span>1.1x</span>
-          <span>1.25x</span>
-          <span>1.5x</span>
-          <span>1.75x</span>
-          <span>2.0x</span>
-        </div>
+        <BoostVerdictCard label={t("results.hagicode.afterBoostLabel")} headline={boostedSummary.verdictHeadline} body={boostedSummary.verdictBody} toneClass={verdictToneClass} />
 
         <Collapsible open={detailOpen} onOpenChange={setDetailOpen}>
           <CollapsibleTrigger
-            className="mt-5 flex w-full items-center justify-between rounded-[1.25rem] border border-border/80 bg-background px-4 py-3 text-sm font-medium transition-colors hover:text-primary"
+            className="flex w-full items-center justify-between gap-4 border-y border-foreground/40 py-4 text-left text-base font-semibold transition-colors hover:bg-accent"
             aria-label={t("results.hagicode.detailCollapseAria")}
           >
             <span>{t("results.hagicode.detailCollapseLabel")}</span>
-            <ChevronDown className={cn("size-4 shrink-0 transition-transform", detailOpen && "rotate-180")} aria-hidden="true" />
+            <Plus className={cn("size-5 shrink-0 transition-transform duration-300 ease-out", detailOpen && "rotate-45")} aria-hidden="true" />
           </CollapsibleTrigger>
           <CollapsibleContent>
-            <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <div className="paper mt-4 grid gap-px overflow-hidden bg-border md:grid-cols-2">
               <ComparisonMetricCard
                 label={t("results.hagicode.scaledEfficiency")}
                 before={formatMultiplier(baseInput.performanceMultiplier)}
@@ -334,83 +378,23 @@ export function HagicodeBoostSection({ baseInput, selectedCurrency, region }: Ha
                 currentLabel={t("results.hagicode.currentLabel")}
                 boostedLabel={t("results.hagicode.boostedLabel")}
               />
-            </div>
-
-            <div className="mt-5 rounded-[1.5rem] border border-primary/15 bg-primary/6 p-4">
-              <p className="text-sm font-semibold text-foreground">{t("results.hagicode.modelLabel")}</p>
-              <p className="mt-2 text-xs leading-7 text-muted-foreground">
-                <LinkHagicode>
-                  {t("results.hagicode.modelFormula", {
-                    base: formatTokenUsage(baseInput.dailyTokenUsageM),
-                    boost: String(boostFactor),
-                    utilization: formatMultiplier(tokenEfficiencyFactor),
-                    raw: formatTokenUsage(rawScaledTokenUsage),
-                    final: formatTokenUsage(boostedTokenUsage),
-                  })}
-                </LinkHagicode>
-              </p>
+              <div className="bg-background p-5 md:col-span-2">
+                <p className="text-sm font-semibold">{t("results.hagicode.modelLabel")}</p>
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                  <LinkHagicode>
+                    {t("results.hagicode.modelFormula", {
+                      base: formatTokenUsage(baseInput.dailyTokenUsageM),
+                      boost: String(boostFactor),
+                      utilization: formatMultiplier(tokenEfficiencyFactor),
+                      raw: formatTokenUsage(rawScaledTokenUsage),
+                      final: formatTokenUsage(boostedTokenUsage),
+                    })}
+                  </LinkHagicode>
+                </p>
+              </div>
             </div>
           </CollapsibleContent>
         </Collapsible>
-      </div>
-
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-[1.5rem] border bg-background/75 p-4">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-xs text-muted-foreground">
-                <LinkHagicode>{t("results.hagicode.beforeAfterLabel")}</LinkHagicode>
-              </p>
-              <p className="mt-1 text-sm font-semibold text-foreground">
-                {baseSummary.effectivePeopleEquivalentFormatted}
-                {" -> "}
-                {boostedSummary.effectivePeopleEquivalentFormatted}
-              </p>
-            </div>
-            <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${getDeltaTone(threatDelta)}`}>{formatSignedDelta(threatDelta, " 人")}</span>
-          </div>
-          <AgentScaleIndicator
-            title={t("results.summary.dangerScale")}
-            value={boostedSummary.effectivePeopleEquivalentFormatted}
-            badge={boostedSummary.dangerScaleLabel}
-            summary={boostedSummary.dangerScaleSummary}
-            position={boostedSummary.dangerScalePosition}
-            direction="danger"
-            ticks={["1.0x", "1.5x", "2.0x", "3.0x"]}
-            beforePosition={baseSummary.dangerScalePosition}
-            beforeValue={baseSummary.effectivePeopleEquivalentFormatted}
-          />
-        </div>
-        <div className="rounded-[1.5rem] border bg-background/75 p-4">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-xs text-muted-foreground">
-                <LinkHagicode>{t("results.hagicode.beforeAfterLabel")}</LinkHagicode>
-              </p>
-              <p className="mt-1 text-sm font-semibold text-foreground">
-                {baseSummary.costEffectivenessFormatted}
-                {" -> "}
-                {boostedSummary.costEffectivenessFormatted}
-              </p>
-            </div>
-            <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${getDeltaTone(costEffectivenessDelta)}`}>{formatSignedDelta(costEffectivenessDelta, "x")}</span>
-          </div>
-          <AgentScaleIndicator
-            title={t("results.summary.costEffectivenessScale")}
-            value={boostedSummary.costEffectivenessFormatted}
-            badge={boostedSummary.costEffectivenessScaleLabel}
-            summary={boostedSummary.costEffectivenessScaleSummary}
-            position={boostedSummary.costEffectivenessScalePosition}
-            direction="value"
-            ticks={["0x", "1x", "2x", "3x+"]}
-            beforePosition={baseSummary.costEffectivenessScalePosition}
-            beforeValue={baseSummary.costEffectivenessFormatted}
-          />
-        </div>
-      </div>
-
-      <div className="mt-6">
-        <BoostVerdictCard label={t("results.hagicode.afterBoostLabel")} headline={boostedSummary.verdictHeadline} body={boostedSummary.verdictBody} toneClass={verdictToneClass} />
       </div>
     </section>
   )

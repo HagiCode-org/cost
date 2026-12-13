@@ -9,7 +9,7 @@ import type { EvaluationInput } from "@/features/income-token/lib/calculate-ai-r
 const baseInput: EvaluationInput = {
   annualIncomeCny: 300_000,
   cityTier: "tier1",
-  modelId: "gpt-5",
+  modelId: "gpt-5.4",
   performanceMultiplier: 2.5,
   dailyTokenUsageM: 12,
 }

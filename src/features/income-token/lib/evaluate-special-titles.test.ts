@@ -8,7 +8,7 @@ import type { SpecialTitleInput } from "./title-types"
 const baseEvaluationInput: EvaluationInput = {
   annualIncomeCny: 260000,
   cityTier: "tier1",
-  modelId: "gpt-5",
+  modelId: "gpt-5.4",
   performanceMultiplier: 5,
   dailyTokenUsageM: 100,
 }

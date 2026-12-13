@@ -38,10 +38,10 @@ describe("normalizeAnnualIncomeCny", () => {
 })
 
 describe("calculateMixedCostPer1mTokenCny", () => {
-  it("resolves legacy MiniMax IDs to canonical models before calculating", () => {
-    const cost = calculateMixedCostPer1mTokenCny("minimax-m2-5")
-    expect(resolveCanonicalModelId("minimax-m2-5")).toBe("MiniMax-M2.5")
-    expect(cost).toBeCloseTo(3.80625, 5)
+  it("resolves legacy DeepSeek IDs to canonical models before calculating", () => {
+    const cost = calculateMixedCostPer1mTokenCny("deepseek-v4-flash")
+    expect(resolveCanonicalModelId("deepseek-v4-flash")).toBe("deepseek-flash")
+    expect(cost).toBeCloseTo(calculateMixedCostPer1mTokenCny("deepseek-flash"), 7)
   })
 
   it("calculates distinct cache, peak, and native-currency pricing tiers", () => {
@@ -52,8 +52,8 @@ describe("calculateMixedCostPer1mTokenCny", () => {
   })
 
   it("converts USD-priced models to CNY", () => {
-    const cost = calculateMixedCostPer1mTokenCny("claude-sonnet-4-6")
-    expect(cost).toBeCloseTo(43.5, 4)
+    const cost = calculateMixedCostPer1mTokenCny("claude-sonnet-5")
+    expect(cost).toBeCloseTo(29, 4)
   })
 })
 
@@ -100,7 +100,7 @@ describe("calculateTokenCeilings", () => {
     const ceilings = calculateTokenCeilings(445000)
     expect(ceilings).toHaveLength(pricingData.models.length)
     expect(ceilings.some((item) => item.modelId === "deepseek-flash")).toBe(true)
-    expect(ceilings.some((item) => item.modelId === "claude-sonnet-4-6")).toBe(true)
+    expect(ceilings.some((item) => item.modelId === "claude-sonnet-5")).toBe(true)
     expect(ceilings.every((item) => item.sourceUrl.startsWith("https://"))).toBe(true)
   })
 })
@@ -111,7 +111,7 @@ describe("evaluate", () => {
 
     expect(result.selectedModel.modelId).toBe("deepseek-flash")
     expect(result.selectedModel.sourceLabel).toBe("DeepSeek Models & Pricing")
-    expect(result.selectedModel.sourceSyncedAt).toBe("2026-09-26")
+    expect(result.selectedModel.sourceSyncedAt).toBe("2026-12-13")
     expect(result.annualTotalCostCny).toBe(445000)
     expect(result.annualTokenUsage).toBe(10 * 1_000_000 * WORKING_DAYS_PER_YEAR)
     expect(result.dailyAiCostCny).toBeCloseTo(19.03125, 5)
@@ -132,7 +132,7 @@ describe("evaluate", () => {
       annualIncomeCny: 120000,
       performanceMultiplier: 1.2,
       dailyTokenUsageM: 120,
-      modelId: "claude-sonnet-4-6",
+      modelId: "claude-opus-5-5",
     })
 
     expect(result.efficiencyGainRatio).toBeCloseTo(0.2, 6)

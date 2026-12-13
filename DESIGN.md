@@ -1,326 +1,229 @@
-# Design System Inspiration of Mintlify
+---
+name: HagiCode Cost
+description: A live headcount console on a clean near-white canvas: one ink readout panel shows how many AI workers your setup equals, one emerald carries every action, and every other surface is a flat hairline-ruled band.
+colors:
+  ground: "oklch(0.985 0.006 160)"
+  ground-deep: "oklch(0.955 0.02 158)"
+  ground-dark: "oklch(0.16 0.014 160)"
+  paper: "oklch(1 0 0)"
+  ink: "oklch(0.21 0.03 160)"
+  ink-dark: "oklch(0.95 0.012 160)"
+  emerald: "oklch(0.5 0.125 160)"
+  emerald-dark: "oklch(0.8 0.16 155)"
+  mint: "oklch(0.84 0.16 154)"
+  link: "oklch(0.46 0.12 160)"
+  text-muted: "oklch(0.46 0.03 160)"
+  rule: "oklch(0.21 0.03 160 / 0.14)"
+  hairline: "oklch(0.21 0.03 160 / 0.12)"
+  panel: "oklch(0.2 0.036 160)"
+  panel-foreground: "oklch(0.96 0.03 155)"
+  panel-dot: "oklch(0.84 0.16 154)"
+  danger: "oklch(0.54 0.21 25)"
+  warning: "oklch(0.78 0.16 83)"
+typography:
+  display:
+    fontFamily: "Bricolage Grotesque, Inter Variable, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Noto Sans SC, system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 3.7vw, 3.5rem)"
+    fontWeight: 700
+    lineHeight: 1.04
+    letterSpacing: "-0.03em"
+  readout:
+    fontFamily: "Bricolage Grotesque, Inter Variable, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Noto Sans SC, system-ui, sans-serif"
+    fontSize: "clamp(3rem, 6vw, 5rem)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "Bricolage Grotesque, Inter Variable, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Noto Sans SC, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
+  body:
+    fontFamily: "Inter Variable, Inter, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Noto Sans SC, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.7
+  caption:
+    fontFamily: "Inter Variable, Inter, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Noto Sans SC, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  label:
+    fontFamily: "Geist Mono, JetBrains Mono, SFMono-Regular, Cascadia Code, ui-monospace, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: "0.04em"
+rounded:
+  xs: "8px"
+  sm: "12px"
+  md: "14px"
+  lg: "16px"
+  xl: "20px"
+  pill: "999px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "40px"
+  band: "80px"
+components:
+  button-primary:
+    backgroundColor: "{colors.emerald}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.pill}"
+    padding: "0 16px"
+    height: "40px"
+  button-outline:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0 16px"
+    height: "40px"
+  input-field:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "8px 20px"
+    height: "56px"
+  readout-panel:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.panel-foreground}"
+    rounded: "{rounded.xl}"
+    padding: "28px"
+  paper-block:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "20px"
+---
 
-## 1. Visual Theme & Atmosphere
+# Design System: HagiCode Cost
 
-Mintlify's website is a study in documentation-as-product design — a white, airy, information-rich surface that treats clarity as its highest aesthetic value. The page opens with a luminous white (`#ffffff`) background, near-black (`#0d0d0d`) text, and a signature green brand accent (`#18E299`) that signals freshness and intelligence without dominating the palette. The overall mood is calm, confident, and engineered for legibility — a design system that whispers "we care about your developer experience" in every pixel.
+## Overview
 
-The Inter font family carries the entire typographic load. At display sizes (40–64px), it uses tight negative letter-spacing (-0.8px to -1.28px) and semibold weight (600), creating headlines that feel focused and compressed like well-written documentation headers. Body text at 16–18px with 150% line-height provides generous reading comfort. Geist Mono appears exclusively for code and technical labels — uppercase, tracked-out, small — the voice of the terminal inside the marketing page.
+**Creative North Star: "The Live Headcount Console"**
 
-What distinguishes Mintlify from other documentation platforms is its atmospheric gradient hero. A soft, cloud-like green-to-white gradient wash behind the hero content creates a sense of ethereal intelligence — documentation that floats above the noise. Below the hero, the page settles into a disciplined alternation of white sections separated by subtle 5% opacity borders. Cards use generous padding (24px+) with large radii (16px–24px) and whisper-thin borders, creating containers that feel open rather than boxed.
+The page is a quiet near-white canvas with a faint green cast. A visitor types their salary, model, productivity multiplier and daily token demand on the left, and a single ink panel on the right answers in real time: a big number of AI "workers" your setup equals, and a crowd of people glyphs that fills in as the number grows. That readout is the product. Everything else (the verdict explanation, the Hagicode boost sliders, cost and price tables) is a flat band on the canvas, separated by hairline rules, with the question on the left and the evidence on the right.
+
+The page is deliberately not a stack of cards. Content sits directly on the canvas; only data blocks sit on a paper surface, and the readout is the one inverted (ink) object. Display type is Bricolage Grotesque, which gives the headings character; Inter carries the body, and Geist Mono carries measurement. The system must work in ten languages, including CJK, and in light and dark themes.
 
 **Key Characteristics:**
-- Inter with tight negative tracking at display sizes (-0.8px to -1.28px) — compressed yet readable
-- Geist Mono for code labels: uppercase, 12px, tracked-out, the terminal voice
-- Brand green (`#18E299`) used sparingly — CTAs, hover states, focus rings, and accent touches
-- Atmospheric gradient hero with cloud-like green-white wash
-- Ultra-round corners: 16px for containers, 24px for featured cards, full-round (9999px) for buttons and pills
-- Subtle 5% opacity borders (`rgba(0,0,0,0.05)`) creating barely-there separation
-- 8px base spacing system with generous section padding (48px–96px)
-- Clean white canvas — no gray backgrounds, no color sections, depth through borders and whitespace alone
+- A neutral canvas (`--ground`), white paper, near-black green ink, and one emerald (`--primary`) for every action: default buttons, selected chips, slider fills, checkboxes and the focus ring. Vivid mint (`--panel-dot`) lives only on the readout and the showcase band.
+- One inverted object: the readout panel is ink on the canvas in light mode, mint on a dark ground in dark mode.
+- Flat everywhere: no shadows, no blur; depth comes from hairline rules and the paper/ground contrast.
+- Two-column bands: heading and explanation sticky on the left (desktop), evidence on the right.
+- The people-glyph isotype is the signature, built from a CSS mask so a fractional person fills partially.
 
-## 2. Color Palette & Roles
+## Colors
 
-### Primary
-- **Near Black** (`#0d0d0d`): Primary text, headings, dark surfaces. Not pure black — the micro-softness improves reading comfort.
-- **Pure White** (`#ffffff`): Page background, card surfaces, input backgrounds.
-- **Brand Green** (`#18E299`): The signature accent — CTAs, links on hover, focus rings, brand identity.
+All values are OKLCH and the canonical source is `src/index.css`.
 
-### Secondary Accents
-- **Brand Green Light** (`#d4fae8`): Tinted green surface for badges, hover states, subtle backgrounds.
-- **Brand Green Deep** (`#0fa76e`): Darker green for text on light-green badges, hover states on brand elements.
-- **Warm Amber** (`#c37d0d`): Warning states, caution badges — `--twoslash-warn-bg`.
-- **Soft Blue** (`#3772cf`): Tag backgrounds, informational annotations — `--twoslash-tag-bg`.
-- **Error Red** (`#d45656`): Error states, destructive actions — `--twoslash-error-bg`.
+- **Canvas** (`--ground`, `oklch(0.985 0.006 160)`; dark `oklch(0.16 0.014 160)`): the page ground. `--ground-deep` is the subtle step for hovers and pressed chips.
+- **Paper** (`--background`, `oklch(1 0 0)`; dark `oklch(0.21 0.02 160)`): data blocks, inputs and outline buttons. In dark mode surfaces step lighter than the canvas (canvas, paper, popover).
+- **Ink** (`--foreground`, `oklch(0.21 0.03 160)`): all text.
+- **Emerald** (`--primary`, `oklch(0.5 0.125 160)`; dark `oklch(0.8 0.16 155)`): the single action colour. Default buttons, selected chips, slider fills and checked controls, with `--primary-foreground` text (5.4:1 light, 10.8:1 dark). It is also the focus ring at 55% alpha. Text links use `--link` (`oklch(0.46 0.12 160)`).
+- **Readout Ink** (`--panel` and its `--panel-*` family): background, foreground, dot, dim, muted and rule colors for the readout and the showcase band. This is where vivid mint (`oklch(0.84 0.16 154)`) lives.
+- **Rule** (`--rule`, ink at 14%): band dividers and the hairline grids. `--border` (ink at 12%) is decoration-level; `--input` (`oklch(0.62 0.02 160)`, 3.6:1 on paper) is the control outline.
+- **Status:** `--destructive` coral, `amber-600` warning, `emerald-700` safe. They appear only when a result or an invalid field says so; they are border and tint, never a large fill.
 
-### Neutral Scale
-- **Gray 900** (`#0d0d0d`): Primary heading text, nav links.
-- **Gray 700** (`#333333`): Secondary text, descriptions, body copy.
-- **Gray 500** (`#666666`): Tertiary text, muted labels.
-- **Gray 400** (`#888888`): Placeholder text, disabled states, code annotations.
-- **Gray 200** (`#e5e5e5`): Borders, dividers, card outlines.
-- **Gray 100** (`#f5f5f5`): Subtle surface backgrounds, hover states.
-- **Gray 50** (`#fafafa`): Near-white surface tint.
+### Named Rules
+**The One Inverted Object Rule.** Exactly one surface is inverted against the page: the readout panel (and the dark showcase band beneath the calculator). Do not add more dark or mint panels.
 
-### Interactive
-- **Link Default** (`#0d0d0d`): Links match text color, relying on underline/context.
-- **Link Hover** (`#18E299`): Brand green on hover — `var(--color-brand)`.
-- **Focus Ring** (`#18E299`): Brand green focus outline for inputs and interactive elements.
+**The Verdict-Only Rule.** Red and amber mean a result or an error. They are never decoration.
 
-### Surface & Overlay
-- **Card Background** (`#ffffff`): White cards on white background, separated by borders.
-- **Border Subtle** (`rgba(0,0,0,0.05)`): 5% black opacity borders — the primary separation mechanism.
-- **Border Medium** (`rgba(0,0,0,0.08)`): Slightly stronger borders for interactive elements.
-- **Input Border Focus** (`var(--color-brand)`): Green ring on focused inputs.
+**The Tinted Neutral Rule.** Neutrals carry a faint green cast (hue 158 to 160, chroma 0.03 or less on the canvas). No pure gray or unrelated hue.
 
-### Shadows & Depth
-- **Card Shadow** (`rgba(0,0,0,0.03) 0px 2px 4px`): Barely-there ambient shadow for subtle lift.
-- **Button Shadow** (`rgba(0,0,0,0.06) 0px 1px 2px`): Micro-shadow for button depth.
-- **No heavy shadows**: Mintlify relies on borders, not shadows, for depth.
+## Typography
 
-## 3. Typography Rules
-
-### Font Family
-- **Primary**: `Inter`, with fallback: `Inter Fallback, system-ui, -apple-system, sans-serif`
-- **Monospace**: `Geist Mono`, with fallback: `Geist Mono Fallback, ui-monospace, SFMono-Regular, monospace`
+**Display Font:** Bricolage Grotesque (variable, self-hosted in `src/assets/fonts`, with Inter then CJK fallbacks PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Noto Sans SC)
+**Body Font:** Inter Variable with the same CJK fallbacks
+**Label/Data Font:** Geist Mono (with JetBrains Mono, SFMono-Regular, Cascadia Code)
 
 ### Hierarchy
+- **Display** (700, `clamp(2.5rem, 3.7vw, 3.5rem)`, line-height 1.04, tracking -0.03em, `text-wrap: balance`): the page title and the band titles. Never above 6rem.
+- **Readout** (700, `clamp(3rem, 6vw, 5rem)`, tabular numerals): the headline number in the readout panel.
+- **Headline** (700, 1.25rem): form questions and block titles, via `.display-type`.
+- **Body** (400, 1rem, line-height 1.7): explanations, capped near 48rem.
+- **Caption** (400, 0.875rem): hints and footnotes. Formulas and long notes use 0.75rem at minimum; nothing is smaller than 12px.
+- **Label / data** (Geist Mono, 500, 0.75rem, light tracking): tick labels, ledger values, chips. Labels are sentence-case, not a uppercase kicker above a heading.
 
-| Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
-|------|------|------|--------|-------------|----------------|-------|
-| Display Hero | Inter | 64px (4.00rem) | 600 | 1.15 (tight) | -1.28px | Maximum impact, hero headlines |
-| Section Heading | Inter | 40px (2.50rem) | 600 | 1.10 (tight) | -0.8px | Feature section titles |
-| Sub-heading | Inter | 24px (1.50rem) | 500 | 1.30 (tight) | -0.24px | Card headings, sub-sections |
-| Card Title | Inter | 20px (1.25rem) | 600 | 1.30 (tight) | -0.2px | Feature card titles |
-| Card Title Light | Inter | 20px (1.25rem) | 500 | 1.30 (tight) | -0.2px | Secondary card headings |
-| Body Large | Inter | 18px (1.13rem) | 400 | 1.50 | normal | Hero descriptions, introductions |
-| Body | Inter | 16px (1.00rem) | 400 | 1.50 | normal | Standard reading text |
-| Body Medium | Inter | 16px (1.00rem) | 500 | 1.50 | normal | Navigation, emphasized text |
-| Button | Inter | 15px (0.94rem) | 500 | 1.50 | normal | Button labels |
-| Link | Inter | 14px (0.88rem) | 500 | 1.50 | normal | Navigation links, small CTAs |
-| Caption | Inter | 14px (0.88rem) | 400–500 | 1.50–1.71 | normal | Metadata, descriptions |
-| Label Uppercase | Inter | 13px (0.81rem) | 500 | 1.50 | 0.65px | `text-transform: uppercase`, section labels |
-| Small | Inter | 13px (0.81rem) | 400–500 | 1.50 | -0.26px | Small body text |
-| Mono Code | Geist Mono | 12px (0.75rem) | 500 | 1.50 | 0.6px | `text-transform: uppercase`, technical labels |
-| Mono Badge | Geist Mono | 12px (0.75rem) | 600 | 1.50 | 0.6px | `text-transform: uppercase`, status badges |
-| Mono Micro | Geist Mono | 10px (0.63rem) | 500 | 1.50 | normal | `text-transform: uppercase`, tiny labels |
+### Named Rules
+**The Tight-But-Not-Crushed Rule.** Display tracking never goes below -0.04em; body is never tracked.
 
-### Principles
-- **Tight tracking at display sizes**: Inter at 40–64px uses -0.8px to -1.28px letter-spacing. This compression creates headlines that feel deliberate and space-efficient — documentation headings, not billboard copy.
-- **Relaxed reading at body sizes**: 16–18px body text uses normal tracking with 150% line-height, creating generous reading lanes. Documentation demands comfort.
-- **Two-font system**: Inter for all human-readable content, Geist Mono exclusively for technical/code contexts. The boundary is strict — no mixing.
-- **Uppercase as hierarchy signal**: Section labels and technical tags use uppercase + positive tracking (0.6px–0.65px) as a clear visual delimiter between content types.
-- **Three weights**: 400 (body/reading), 500 (UI/navigation/emphasis), 600 (headings/titles). No bold (700) in the system.
+**The CJK Fallback Rule.** Every role keeps the CJK fallbacks because zh-CN is the default locale. Test zh-CN and a long locale (de-DE, ru-RU).
 
-## 4. Component Stylings
+**The Tabular Rule.** Numbers that change (readout, ledger, slider values) use tabular numerals.
+
+## Layout
+
+A centered container, `max-w-[88rem]`, with `px-10` on desktop. The first viewport is a two-column grid (`5fr` form, `6fr` readout) so the title, the whole form and the readout are visible together at 1440x900. The readout column is sticky (`lg:sticky lg:top-24`). Below it the result bands repeat the same left-question / right-evidence rhythm, each separated by a `--rule` hairline with `pt-20` between bands. The left column of the verdict and boost bands is sticky on desktop.
+
+On mobile everything stacks, and a fixed `ReadoutDock` pill appears whenever the readout is scrolled out of view, so the live number is never lost. Long formulas wrap rather than overflow in all ten locales.
+
+### Named Rules
+**The Reading-Width Rule.** Prose never runs wider than about 48rem.
+
+**The Question-Left Rule.** In every band, the heading and the one-line meaning sit on the left; the numbers, controls and tables sit on the right.
+
+## Elevation & Depth
+
+Flat. There are no shadows and no blur anywhere. Separation is: hairline rules between bands, `.paper` blocks (paper fill with a 1px `--border`) on the canvas, and the inverted readout. Elevation is declared once, through border; never border plus shadow.
+
+### Named Rules
+**The No-Shadow Rule.** If a surface needs to feel raised, give it paper or ink, not a shadow.
+
+## Shapes
+
+Content blocks use 16px (`--radius`), the readout 20px, the showcase hairline cells 8px. Anything pressed or typed into (buttons, inputs, chips, selects, the language selector) is a pill (999px). Borders are 1px.
+
+### Named Rules
+**The Pill-For-Action Rule.** Controls are pills; content holders are 8 to 20px rounded rectangles. Do not mix square corners into either group.
+
+## Components
+
+### Readout panel (signature)
+`AssessmentReadout`. Label and tone chip on top; the headline number tweened over about 520ms; the people-glyph crowd; the verdict sentence; a three-row dotted-leader ledger (annual AI cost, share of salary, cost effectiveness); a share button. The crowd is up to 24 glyphs sized by count, the first glyph is "you", and the last glyph fills fractionally through a CSS mask and a registered `--fill` property. Beyond 24 a `+N` chip appears. New glyphs animate in once; `prefers-reduced-motion` snaps instead of tweening.
+
+### Readout dock
+A fixed pill on mobile (`lg:hidden`) that mirrors the live number and scrolls back to the readout. It appears only while the readout is off-screen (IntersectionObserver).
 
 ### Buttons
+Pill, 0.94rem, weight 500. **Default:** emerald fill, white text, hover at 90%. **Outline:** paper fill, 1px border. **Link:** `--link` text, underline on hover. No shadows. Focus is a 3px emerald ring.
 
-**Primary Brand (Full-round)**
-- Background: `#0d0d0d` (near-black)
-- Text: `#ffffff`
-- Padding: 8px 24px
-- Radius: 9999px (full pill)
-- Font: Inter 15px weight 500
-- Shadow: `rgba(0,0,0,0.06) 0px 1px 2px`
-- Hover: opacity 0.9
-- Use: Primary CTA ("Get Started", "Start Building")
+### Chips and segmented controls
+Currency is a segmented radio group; salary presets are pill chips (selected = emerald fill). Hit targets are at least 44px.
 
-**Secondary / Ghost (Full-round)**
-- Background: `#ffffff`
-- Text: `#0d0d0d`
-- Padding: 4.5px 12px
-- Radius: 9999px (full pill)
-- Border: `1px solid rgba(0,0,0,0.08)`
-- Font: Inter 15px weight 500
-- Hover: opacity 0.9
-- Use: Secondary actions ("Request Demo", "View Docs")
+### Inputs and selects
+Pill, 56px high (`h-14`), 20px horizontal padding, paper fill, `--input` border. Error uses a coral border and a coral 20% ring.
 
-**Transparent / Nav Button**
-- Background: transparent
-- Text: `#0d0d0d`
-- Padding: 5px 6px
-- Radius: 8px
-- Border: none or `1px solid rgba(0,0,0,0.05)`
-- Use: Navigation items, icon buttons
+### Bands
+`.band` sections: a top `--rule` hairline, two columns on desktop, scroll-revealed with `animation-timeline: view()` where supported (static elsewhere and under reduced motion). Collapsible details use a rotating "+" trigger over a hairline grid.
 
-**Brand Accent Button**
-- Background: `#18E299`
-- Text: `#0d0d0d`
-- Padding: 8px 24px
-- Radius: 9999px
-- Use: Special promotional CTAs
+### Showcase band
+The Hagicode capabilities section is a flat dark ink band (`CostFeatureShowcase.module.css`) with mint accents and hairline frames, unchanged by the canvas palette. It is the page's closing contrast before the footer and shares the readout's ink.
 
-### Cards & Containers
+## Motion
 
-**Standard Card**
-- Background: `#ffffff`
-- Border: `1px solid rgba(0,0,0,0.05)`
-- Radius: 16px
-- Padding: 24px
-- Shadow: `rgba(0,0,0,0.03) 0px 2px 4px`
-- Hover: subtle border darkening to `rgba(0,0,0,0.08)`
+One authored moment: the readout. The number tweens and the crowd fills. The scroll reveal on bands is a quiet supporting fade, and the marquee in the showcase gallery pauses under reduced motion. Nothing else animates.
 
-**Featured Card**
-- Background: `#ffffff`
-- Border: `1px solid rgba(0,0,0,0.05)`
-- Radius: 24px
-- Padding: 32px
-- Inner content areas may have their own 16px radius containers
+## Do's and Don'ts
 
-**Logo/Trust Card**
-- Background: `#fafafa` or `#ffffff`
-- Border: `1px solid rgba(0,0,0,0.05)`
-- Radius: 16px
-- Centered logo/icon with consistent sizing
+### Do:
+- **Do** use the tokens in `src/index.css` (`bg-ground`, `bg-background`, `text-foreground`, `--panel-*`) rather than literal colors, so light and dark stay in sync.
+- **Do** keep text on the field at `--foreground` or `--muted-foreground`; use `--link` for links.
+- **Do** put the question on the left and the evidence on the right in every band.
+- **Do** keep the initial React render deterministic (default locale, light theme, default values) and go through hagi18n for all copy.
+- **Do** keep a visible emerald focus ring on every interactive control.
+- **Do** honor `prefers-reduced-motion`.
 
-### Inputs & Forms
-
-**Email Input**
-- Background: transparent or `#ffffff`
-- Text: `#0d0d0d`
-- Padding: 0px 12px (height controlled by line-height)
-- Border: `1px solid rgba(0,0,0,0.08)`
-- Radius: 9999px (full pill, matching buttons)
-- Focus: `1px solid var(--color-brand)` + `outline: 1px solid var(--color-brand)`
-- Placeholder: `#888888`
-
-### Navigation
-- Clean horizontal nav on white, sticky with backdrop blur
-- Brand logotype left-aligned
-- Links: Inter 14–15px weight 500, `#0d0d0d` text
-- Hover: color shifts to brand green `var(--color-brand)`
-- CTA: dark pill button right-aligned ("Get Started")
-- Mobile: hamburger menu collapse at 768px
-
-### Image Treatment
-- Product screenshots with subtle 1px borders
-- Rounded containers: 16px–24px radius
-- Atmospheric gradient backgrounds behind hero images
-- Cloud/sky imagery with soft green tinting
-
-### Distinctive Components
-
-**Atmospheric Hero**
-- Full-width gradient wash: soft green-to-white cloud-like gradient
-- Centered headline with tight tracking
-- Subtitle in muted gray
-- Dual CTA buttons (dark primary + ghost secondary)
-- The gradient creates a sense of elevation and intelligence
-
-**Trust Bar / Logo Grid**
-- "Loved by your favorite companies" section
-- Company logos in muted grayscale
-- Grid or horizontal layout with consistent sizing
-- Subtle border separation between logos
-
-**Feature Cards with Icons**
-- Icon or illustration at top
-- Title at 20px weight 600
-- Description at 14–16px in gray
-- Consistent padding and border treatment
-- Grid layout: 2–3 columns on desktop
-
-**CTA Footer Section**
-- Dark or gradient background
-- Large headline: "Make documentation your winning advantage"
-- Email input with pill styling
-- Brand green accent on CTAs
-
-## 5. Layout Principles
-
-### Spacing System
-- Base unit: 8px
-- Scale: 2px, 4px, 5px, 6px, 7px, 8px, 10px, 12px, 16px, 24px, 32px, 48px, 64px
-- Section padding: 48px–96px vertical
-- Card padding: 24px–32px
-- Component gaps: 8px–16px
-
-### Grid & Container
-- Max content width: approximately 1200px
-- Hero: centered single-column with generous top padding (96px+)
-- Feature sections: 2–3 column CSS Grid for cards
-- Full-width sections with contained content
-- Consistent horizontal padding: 24px (mobile) to 32px (desktop)
-
-### Whitespace Philosophy
-- **Documentation-grade breathing room**: Every element has generous surrounding whitespace. Mintlify sells documentation, so the marketing page itself demonstrates reading comfort.
-- **Sections as chapters**: Each feature section is a self-contained unit with 48px–96px vertical padding, creating clear "chapter breaks."
-- **Content density is low**: Unlike developer tools that pack the page, Mintlify uses 1–2 key messages per section with supporting imagery.
-
-### Border Radius Scale
-- Small (4px): Inline code, small tags, tooltips
-- Medium (8px): Nav buttons, transparent buttons, small containers
-- Standard (16px): Cards, content containers, image wrappers
-- Large (24px): Featured cards, hero containers, section panels
-- Full Pill (9999px): Buttons, inputs, badges, pills — the signature shape
-
-## 6. Depth & Elevation
-
-| Level | Treatment | Use |
-|-------|-----------|-----|
-| Flat (Level 0) | No shadow, no border | Page background, text blocks |
-| Subtle Border (Level 1) | `1px solid rgba(0,0,0,0.05)` | Standard card borders, dividers |
-| Medium Border (Level 1b) | `1px solid rgba(0,0,0,0.08)` | Interactive elements, input borders |
-| Ambient Shadow (Level 2) | `rgba(0,0,0,0.03) 0px 2px 4px` | Cards with subtle lift |
-| Button Shadow (Level 2b) | `rgba(0,0,0,0.06) 0px 1px 2px` | Button micro-depth |
-| Focus Ring (Accessibility) | `1px solid #18E299` outline | Focused inputs, active interactive elements |
-
-**Shadow Philosophy**: Mintlify barely uses shadows. The depth system is almost entirely border-driven — ultra-subtle 5% opacity borders create separation without visual weight. When shadows appear, they're atmospheric whispers (`0.03 opacity, 2px blur, 4px spread`) that add the barest sense of lift. This restraint keeps the page feeling flat and paper-like — appropriate for a documentation company whose product is about clarity and readability.
-
-### Decorative Depth
-- Hero gradient: atmospheric green-white cloud gradient behind hero content
-- No background color alternation — white on white throughout
-- Depth comes from border opacity variation (5% → 8%) and whitespace
-
-## 7. Dark Mode
-
-### Color Inversions
-- **Background**: `#0d0d0d` (near-black)
-- **Text Primary**: `#ededed` (near-white)
-- **Text Secondary**: `#a0a0a0` (muted gray)
-- **Brand Green**: `#18E299` (unchanged — the green works on both backgrounds)
-- **Border**: `rgba(255,255,255,0.08)` (white at 8% opacity)
-- **Card Background**: `#141414` (slightly lighter than page)
-- **Shadow**: `rgba(0,0,0,0.4) 0px 2px 4px` (stronger shadow for contrast)
-
-### Key Adjustments
-- Buttons invert: white background dark text becomes dark background light text
-- Badge backgrounds shift to deeper tones with lighter text
-- Focus ring remains brand green
-- Hero gradient shifts to dark-tinted green atmospheric wash
-
-## 8. Responsive Behavior
-
-### Breakpoints
-| Name | Width | Key Changes |
-|------|-------|-------------|
-| Mobile | <768px | Single column, stacked layout, hamburger nav |
-| Tablet | 768–1024px | Two-column grids begin, expanded padding |
-| Desktop | >1024px | Full layout, 3-column grids, maximum content width |
-
-### Touch Targets
-- Buttons with full-pill shape have comfortable 8px+ vertical padding
-- Navigation links spaced with adequate 16px+ gaps
-- Mobile menu provides full-width tap targets
-
-### Collapsing Strategy
-- Hero: 64px → 40px headline, maintains tight tracking proportionally
-- Navigation: horizontal links + CTA → hamburger menu at 768px
-- Feature cards: 3-column → 2-column → single column stacked
-- Section spacing: 96px → 48px on mobile
-- Footer: multi-column → stacked single column
-- Trust bar: grid → horizontal scroll or stacked
-
-### Image Behavior
-- Product screenshots maintain aspect ratio with responsive containers
-- Hero gradient simplifies on mobile
-- Full-width sections maintain edge-to-edge treatment
-
-## 9. Agent Prompt Guide
-
-### Quick Color Reference
-- Primary CTA: Near Black (`#0d0d0d`)
-- Background: Pure White (`#ffffff`)
-- Heading text: Near Black (`#0d0d0d`)
-- Body text: Gray 700 (`#333333`)
-- Border: `rgba(0,0,0,0.05)` (5% opacity)
-- Brand accent: Green (`#18E299`)
-- Link hover: Brand Green (`#18E299`)
-- Focus ring: Brand Green (`#18E299`)
-
-### Example Component Prompts
-- "Create a hero section on white background with atmospheric green-white gradient wash. Headline at 64px Inter weight 600, line-height 1.15, letter-spacing -1.28px, color #0d0d0d. Subtitle at 18px Inter weight 400, line-height 1.50, color #666666. Dark pill CTA (#0d0d0d, 9999px radius, 8px 24px padding) and ghost pill button (white, 1px solid rgba(0,0,0,0.08), 9999px radius)."
-- "Design a card: white background, 1px solid rgba(0,0,0,0.05) border, 16px radius, 24px padding, shadow rgba(0,0,0,0.03) 0px 2px 4px. Title at 20px Inter weight 600, letter-spacing -0.2px. Body at 14px weight 400, #666666."
-- "Build a pill badge: #d4fae8 background, #0fa76e text, 9999px radius, 4px 12px padding, 13px Inter weight 500, uppercase."
-- "Create navigation: white sticky header with backdrop-filter blur(12px). Inter 15px weight 500 for links, #0d0d0d text. Dark pill CTA 'Get Started' right-aligned, 9999px radius. Bottom border: 1px solid rgba(0,0,0,0.05)."
-- "Design a trust section showing company logos in muted gray. Grid layout with 16px radius containers, 1px border at 5% opacity. Label above: 'Loved by your favorite companies' at 13px Inter weight 500, uppercase, tracking 0.65px."
-
-### Iteration Guide
-1. Always use full-pill radius (9999px) for buttons and inputs — this is Mintlify's signature shape
-2. Keep borders at 5% opacity (`rgba(0,0,0,0.05)`) — stronger borders break the airy feeling
-3. Letter-spacing scales with font size: -1.28px at 64px, -0.8px at 40px, -0.24px at 24px, normal at 16px
-4. Three weights only: 400 (read), 500 (interact), 600 (announce)
-5. Brand green (`#18E299`) is used sparingly — CTAs and hover states only, never for decorative fills
-6. Geist Mono uppercase for technical labels, Inter for everything else
-7. Section padding is generous: 64px–96px on desktop, 48px on mobile
-8. No gray background sections — white throughout, separation through borders and whitespace
+### Don't:
+- **Don't** use shadows, glass, gradient text, side-stripe borders or decorative blur.
+- **Don't** wrap bands in cards or nest cards; sections sit directly on the canvas.
+- **Don't** add a second inverted panel or a second chromatic accent.
+- **Don't** put a mono uppercase kicker above a heading, or number the sections.
+- **Don't** use red or amber as ornament.
+- **Don't** set Geist Mono on paragraphs.
+- **Don't** reintroduce the removed utilities (`glass-panel`, `surface-outline`, `mint-chip`, `mint-card`, `hero-orb`, `editorial-grid`, `mint-divider`).

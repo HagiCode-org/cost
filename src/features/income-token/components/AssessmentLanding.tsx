@@ -10,7 +10,7 @@ import { defaultIncomePresetByCurrency, getCityOptions, getIncomeOptions, getMod
 import { benchmarkData, type CityTier } from "@/features/income-token/content/benchmark-data"
 import { pricingData, resolveCanonicalModelId } from "@/features/income-token/content/pricing-data"
 import { buildResultViewModel, type ResultViewModel } from "@/features/income-token/lib/build-result-view-model"
-import { convertAnnualCnyToSalaryInput, formatSalaryInputValue, getDefaultSalaryCurrency, isSalaryCurrency, type SalaryCurrency } from "@/features/income-token/lib/currency"
+import { convertAnnualCnyToSalaryInput, formatSalaryInputValue, getAllExchangeRateTexts, getDefaultSalaryCurrency, isSalaryCurrency, type SalaryCurrency } from "@/features/income-token/lib/currency"
 import { evaluate, normalizeAnnualIncomeCny, type EvaluationInput } from "@/features/income-token/lib/calculate-ai-risk"
 import { buildAssessmentCompletedProperties } from "@/features/income-token/lib/analytics-properties"
 import { evaluateSpecialTitles } from "@/features/income-token/lib/evaluate-special-titles"
@@ -198,7 +198,7 @@ function AssessmentLandingForm({
   const hasValidDailyTokens = dailyTokenUsage !== "" && Number.isFinite(tokenValue) && tokenValue >= 0
   const isZeroTokenSpecialPath = hasValidIncome && hasValidMultiplier && hasValidDailyTokens && tokenValue === 0
   const isValid = hasValidIncome && hasValidMultiplier && hasValidDailyTokens && tokenValue > 0
-  const incomeUnitKey = selectedCurrency === "CNY" ? "assessment.form.units.cny" : "assessment.form.units.usd"
+  const incomeUnitKey = `assessment.form.units.${selectedCurrency.toLowerCase()}`
 
   const evaluationInput: EvaluationInput | null = useMemo(() => {
     if (!isValid || normalizedAnnualIncomeCny === null) return null
@@ -373,7 +373,7 @@ function AssessmentLandingForm({
               <Label id="currency-label" className={fieldLabelClass}>
                 {t("assessment.form.currency")}
               </Label>
-              <div className="mt-4 grid max-w-sm grid-cols-2 gap-2" role="radiogroup" aria-labelledby="currency-label">
+              <div className="mt-4 grid max-w-xl grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-labelledby="currency-label">
                 {salaryCurrencyOptions.map((option) => {
                   const isActive = selectedCurrency === option.value
 
@@ -441,7 +441,7 @@ function AssessmentLandingForm({
                     type="number"
                     min="1"
                     step="any"
-                    placeholder={t("assessment.form.incomePlaceholder", { example: selectedCurrency === "USD" ? "45" : "30" })}
+                    placeholder={t("assessment.form.incomePlaceholder", { example: defaultIncomePresetByCurrency[selectedCurrency] })}
                     value={incomeAmount}
                     onChange={(e) => {
                       setHasInteracted(true)
@@ -542,7 +542,7 @@ function AssessmentLandingForm({
             <div className="space-y-1.5 border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
               <p>{t("assessment.form.regionHint", { region: t(`assessment.regions.${region}`) })}</p>
               <p>{t("assessment.form.currencyHint", { unit: t(incomeUnitKey) })}</p>
-              <p>{t("assessment.form.exchangeRateHint", { rate: pricingData.exchangeRateUsdToCny })}</p>
+              <p>{t("assessment.form.exchangeRateHint", { rates: getAllExchangeRateTexts().join(" · ") })}</p>
             </div>
           </div>
 

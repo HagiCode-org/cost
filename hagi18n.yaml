@@ -38,6 +38,12 @@ auditIdenticalAllowlist:
     - header.versionLabel # de/fr 通用借词
     - assessment.form.units.usd # es/fr 单位
     - assessment.form.units.cny # es 单位
+    - assessment.form.units.eur # es/fr 单位（与英文同形的金额缩写）
+    - assessment.form.units.jpy # es/fr 单位（与英文同形的金额缩写）
+    - assessment.form.units.krw # es/fr 单位（与英文同形的金额缩写）
+    - assessment.form.units.gbp # es/fr 单位（与英文同形的金额缩写）
+    - assessment.form.units.hkd # es/fr 单位（与英文同形的金额缩写）
+    - assessment.form.units.twd # es/fr 单位（与英文同形的金额缩写）
     - assessment.regions.international # de/fr 同形词
     - assessment.cities.new-tier1 # 地名拉丁转写
     - assessment.cities.tier2 # 地名拉丁转写

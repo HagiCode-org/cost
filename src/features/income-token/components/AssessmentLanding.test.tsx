@@ -28,7 +28,7 @@ describe("AssessmentLanding currency flow", () => {
     fireEvent.click(usdButton)
 
     expect(usdButton).toHaveAttribute("aria-checked", "true")
-    expect(screen.getByText("$18k")).toBeInTheDocument()
+    expect(screen.getByText("$19k")).toBeInTheDocument()
     expect(screen.getByText(/当前输入单位：千美元/)).toBeInTheDocument()
 
     await waitFor(() => {
@@ -38,12 +38,12 @@ describe("AssessmentLanding currency flow", () => {
   })
 
   it("restores USD state from URL query parameters", () => {
-    window.history.replaceState({}, "", "/?region=cn-mainland&currency=USD&incomePreset=55&income=55&city=tier1&model=gpt-5.4&multiplier=5&dailyTokens=100")
+    window.history.replaceState({}, "", "/?region=cn-mainland&currency=USD&incomePreset=60&income=60&city=tier1&model=gpt-5.4&multiplier=5&dailyTokens=100")
 
     renderWithProviders(<AssessmentLanding />)
 
     expect(screen.getByRole("radio", { name: "美元 USD" })).toHaveAttribute("aria-checked", "true")
-    expect(screen.getByText("$55k")).toBeInTheDocument()
+    expect(screen.getByText("$60k")).toBeInTheDocument()
   })
 
   it("uses international defaults on first visit when region detection resolves international", async () => {
@@ -52,7 +52,7 @@ describe("AssessmentLanding currency flow", () => {
     renderWithProviders(<AssessmentLanding />)
 
     expect(screen.getByRole("radio", { name: "美元 USD" })).toHaveAttribute("aria-checked", "true")
-    expect(screen.getByText("$18k")).toBeInTheDocument()
+    expect(screen.getByText("$19k")).toBeInTheDocument()
     expect(screen.getByText(/当前默认地区：国际场景/)).toBeInTheDocument()
     expect(screen.getByRole("option", { name: /国际一线都市/ })).toBeInTheDocument()
 
@@ -64,12 +64,12 @@ describe("AssessmentLanding currency flow", () => {
 
   it("lets explicit region drive fallback defaults while preserving valid explicit form values", async () => {
     vi.restoreAllMocks()
-    window.history.replaceState({}, "", "/?region=international&currency=EUR&incomePreset=55&income=55&city=tier1&model=gpt-5.4-mini&multiplier=5&dailyTokens=100")
+    window.history.replaceState({}, "", "/?region=international&currency=XYZ&incomePreset=60&income=60&city=tier1&model=gpt-5.4-mini&multiplier=5&dailyTokens=100")
 
     renderWithProviders(<AssessmentLanding />)
 
     expect(screen.getByRole("radio", { name: "美元 USD" })).toHaveAttribute("aria-checked", "true")
-    expect(screen.getByText("$55k")).toBeInTheDocument()
+    expect(screen.getByText("$60k")).toBeInTheDocument()
     expect(screen.getByLabelText(/你用的最多的模型是什么/)).toHaveValue("gpt-5.4-mini")
 
     await waitFor(() => {

@@ -1,3 +1,4 @@
+import { SALARY_CURRENCY_CODES } from "../content/pricing-data"
 import { describe, expect, it } from "vite-plus/test"
 
 import { getIncomeOptions } from "../content/form-options"
@@ -7,7 +8,7 @@ import { buildAssessmentCompletedProperties, resolveIncomePresetKey, resolveVerd
 const PRESET_KEYS = ["starter", "growth", "senior", "staff", "principal"]
 
 describe("resolveIncomePresetKey", () => {
-  it.each(["CNY", "USD"] as const)("maps every %s preset value to its tier key", (currency) => {
+  it.each(SALARY_CURRENCY_CODES)("maps every %s preset value to its tier key", (currency) => {
     const options = getIncomeOptions(currency)
     expect(options.map((option) => option.id)).toEqual(PRESET_KEYS)
     for (const option of options) {
@@ -15,7 +16,7 @@ describe("resolveIncomePresetKey", () => {
     }
   })
 
-  it.each(["CNY", "USD"] as const)("maps custom income to the literal custom for %s at several magnitudes", (currency) => {
+  it.each(SALARY_CURRENCY_CODES)("maps custom income to the literal custom for %s at several magnitudes", (currency) => {
     for (const amount of ["1", "45", "1234567", "250000000"]) {
       expect(resolveIncomePresetKey(currency, amount)).toBe("custom")
     }
@@ -63,8 +64,8 @@ describe("buildAssessmentCompletedProperties", () => {
   it("only ever produces values that the event table allows", () => {
     const table = SITE_POSTHOG_EVENTS.assessment_completed as Record<string, { values?: readonly string[] }>
     const allowed = Object.fromEntries(Object.entries(table).map(([key, spec]) => [key, spec.values ?? []]))
-    const samples = [...getIncomeOptions("CNY").map((option) => option.value), ...getIncomeOptions("USD").map((option) => option.value), "custom", "999"]
-    for (const currency of ["CNY", "USD"] as const) {
+    const samples = [...SALARY_CURRENCY_CODES.flatMap((code) => getIncomeOptions(code).map((option) => option.value)), "custom", "999"]
+    for (const currency of SALARY_CURRENCY_CODES) {
       for (const incomePreset of samples) {
         for (const verdictTone of ["safe", "warning", "danger"]) {
           const props = buildAssessmentCompletedProperties({ currency, incomePreset, verdictTone })

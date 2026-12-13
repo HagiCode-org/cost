@@ -32,7 +32,7 @@ assessment:
     currency: Which salary currency do you use?
     regionHint: 'Current default region: {{region}}. Explicit URL values and manual edits still win.'
     currencyHint: 'Income presets and custom input switch with the selected currency. Current input unit: {{unit}}.'
-    exchangeRateHint: If you choose USD, the calculator normalizes with 1 USD = {{rate}} CNY.
+    exchangeRateHint: "Amounts in other currencies are normalized to CNY at static rates: {{rates}}."
     incomeAmount: What is your annual salary? ({{unit}})
     incomePlaceholder: e.g. {{example}}
     incomeCustom: Custom amount
@@ -41,6 +41,12 @@ assessment:
     units:
       cny: 10k CNY
       usd: k USD
+      eur: k EUR
+      jpy: 10k JPY
+      krw: 10k KRW
+      gbp: k GBP
+      hkd: k HKD
+      twd: 10k TWD
     city: Which typical city is closest to yours?
     job: Job Role
     selectPlaceholder: Select...

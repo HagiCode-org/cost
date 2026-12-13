@@ -17,7 +17,7 @@ Visitors come in many languages and regions (see Capabilities and Constraints).
 
 ## Product Purpose
 
-An interactive calculator for the Agent era (site name: 我会被AI替代吗, "Will I be replaced by AI?"). The visitor enters annual salary (CNY or USD), a nearby city tier, a job role, the model they use most, a self-estimated efficiency multiplier, and daily token usage in M. The site returns:
+An interactive calculator for the Agent era (site name: 我会被AI替代吗, "Will I be replaced by AI?"). The visitor enters annual salary (CNY, USD, EUR, JPY, KRW, GBP, HKD or TWD), a nearby city tier, a job role, the model they use most, a self-estimated efficiency multiplier, and daily token usage in M. The site returns:
 
 - an equivalent-headcount result for "you + AI";
 - annual AI cost compared with the employer's fully loaded annual cost, with the ratio;
@@ -44,7 +44,7 @@ A light, shareable interactive tool that doubles as brand reach for HagiCode. It
 - **Static site.** Astro static output with one React island; no application server may be added. Initial render must stay deterministic (default locale, light theme, default form values), with URL, stored, browser-language, theme and region preferences applied after hydration.
 - **Internationalization.** 10 locales: en-US (base), zh-CN (default), zh-Hant, ja-JP, ko-KR, de-DE, fr-FR, es-ES, pt-BR, ru-RU. All user-facing copy goes through `hagi18n` and `src/i18n/locales/<locale>/translation.yml`.
 - **Themes.** Light and dark.
-- **Currency.** CNY and USD, with a fixed in-product conversion rate disclosed to the visitor.
+- **Currency.** Salary input and results are shown in CNY, USD, EUR, JPY, KRW, GBP, HKD or TWD. Each is converted to CNY at a fixed in-product rate (`exchangeRatesToCny` in `pricing-data.ts`) that is disclosed to the visitor. Model prices stay in their native currency (USD or CNY).
 - **Pricing.** Model pricing and its source links are shown to the visitor (data in `src/features/income-token/content/pricing-data.ts`).
 - **Tone of results.** Results and titles are subjective estimates with an entertaining, reference-only character. They must not read as a real prediction of anyone's career or as financial or HR advice.
 - **Shareable links** carry language and theme.

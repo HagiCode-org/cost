@@ -27,7 +27,7 @@ const FORBIDDEN_KEYS: ReadonlySet<string> = new Set(["site_id", "site_framework"
 export const SITE_POSTHOG_EVENTS: SiteEventTable = Object.freeze({
   // `as const` keeps `kind` a literal; Object.freeze alone widens it to string and breaks SitePropertySpec.
   assessment_completed: Object.freeze({
-    currency: { kind: "enum", values: ["CNY", "USD"] },
+    currency: { kind: "enum", values: ["CNY", "USD", "EUR", "JPY", "KRW", "GBP", "HKD", "TWD"] },
     income_preset: { kind: "enum", values: ["starter", "growth", "senior", "staff", "principal", "custom"] },
     verdict_tone: { kind: "enum", values: ["safe", "warning", "danger"] },
   } as const),

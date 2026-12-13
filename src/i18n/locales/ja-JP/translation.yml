@@ -32,7 +32,7 @@ assessment:
     currency: 給与の通貨は?
     regionHint: '現在のデフォルト地域: {{region}}。明示的な URL 値と手動編集が引き続き有効です。'
     currencyHint: '収入のプリセットとカスタム入力は、選択した通貨に応じて切り替わります。現在の入力ユニット: {{unit}}。'
-    exchangeRateHint: USD を選ぶと、内部では 1 USD = {{rate}} CNY で換算します。
+    exchangeRateHint: "人民元以外を選ぶと、固定レートで人民元に換算します：{{rates}}"
     incomeAmount: あなたの年収はいくらですか？ ({{unit}})
     incomePlaceholder: 例えば{{example}}
     incomeCustom: カスタム金額
@@ -41,6 +41,12 @@ assessment:
     units:
       cny: 1万 CNY
       usd: 千 USD
+      eur: 千 EUR
+      jpy: 1万 JPY
+      krw: 1万 KRW
+      gbp: 千 GBP
+      hkd: 千 HKD
+      twd: 1万 TWD
     city: あなたの働き方に最も近い都市区分は?
     job: 職種
     selectPlaceholder: 選択してください

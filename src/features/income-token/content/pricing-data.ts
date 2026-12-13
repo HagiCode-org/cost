@@ -1,6 +1,10 @@
 import type { SupportedLanguage } from "@/i18n/config"
 
 export type PricingCurrency = "USD" | "CNY"
+// Every currency the calculator accepts as salary input and displays results in.
+// Model prices stay in PricingCurrency (each provider's native currency).
+export const SALARY_CURRENCY_CODES = ["CNY", "USD", "EUR", "JPY", "KRW", "GBP", "HKD", "TWD"] as const
+export type SalaryCurrencyCode = (typeof SALARY_CURRENCY_CODES)[number]
 export type ModelAvailabilityStatus = "available" | "coming-soon" | "legacy-mapped"
 
 export interface PricingProvider {
@@ -44,6 +48,10 @@ export interface PricingData {
   models: ModelPricing[]
   inputOutputRatio: number
   exchangeRateUsdToCny: number
+  // Static rates: how many CNY one unit of each currency is worth. CNY is 1.
+  exchangeRatesToCny: Record<SalaryCurrencyCode, number>
+  // The date each static rate was taken from (YYYY-MM-DD), shown next to the rate.
+  exchangeRatesAsOf: Record<SalaryCurrencyCode, string>
   updatedAt: string
   catalogRefreshDate: string
   source: string
@@ -136,7 +144,31 @@ export const pricingData: PricingData = {
   source: "第一方服务商定价文档静态快照（复核日期：2026-12-13）",
   sourceEn: "Static snapshot from first-party provider pricing documents (checked 2026-12-13)",
   inputOutputRatio: 3,
-  exchangeRateUsdToCny: 7.25,
+  // USD/CNY is the CFETS (中国外汇交易中心) central parity midpoint of 2026-12-10 (6.7053).
+  exchangeRateUsdToCny: 6.7053,
+  // Rates are CFETS central parity midpoints (per 100 units, published via 新华网) unless noted.
+  // EUR/JPY/KRW/GBP/HKD: midpoints of 2026-12-07. KRW: 100 CNY = 19750 KRW.
+  // TWD: Bank of China conversion rate (中行折算价) of 2026-12-04, because CFETS does not publish TWD.
+  exchangeRatesToCny: {
+    CNY: 1,
+    USD: 6.7053,
+    EUR: 7.2364,
+    JPY: 0.041609,
+    KRW: 0.0050633,
+    GBP: 8.683,
+    HKD: 0.85616,
+    TWD: 0.2023,
+  },
+  exchangeRatesAsOf: {
+    CNY: "2026-12-10",
+    USD: "2026-12-10",
+    EUR: "2026-12-07",
+    JPY: "2026-12-07",
+    KRW: "2026-12-07",
+    GBP: "2026-12-07",
+    HKD: "2026-12-07",
+    TWD: "2026-12-04",
+  },
   providers,
   models: [
     createModel({

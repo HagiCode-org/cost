@@ -37,7 +37,7 @@ assessment:
       преимущество.
     currencyHint: >-
       Пресеты дохода и ручной ввод переключаются вместе с выбранной валютой. Текущая единица ввода: {{unit}}.
-    exchangeRateHint: Если вы выберете USD, калькулятор нормализуется как 1 USD = {{rate}} CNY.
+    exchangeRateHint: "Для сумм не в CNY калькулятор пересчитывает их в CNY по фиксированным курсам: {{rates}}."
     incomeAmount: Какая у вас годовая зарплата? ({{unit}})
     incomePlaceholder: например {{example}}
     incomeCustom: Пользовательская сумма
@@ -46,6 +46,12 @@ assessment:
     units:
       cny: 10 тыс. CNY
       usd: тыс. USD
+      eur: тыс. EUR
+      jpy: 10 тыс. JPY
+      krw: 10 тыс. KRW
+      gbp: тыс. GBP
+      hkd: тыс. HKD
+      twd: 10 тыс. TWD
     city: Какой типичный город вам ближе всего?
     job: Должность
     selectPlaceholder: Выберите...

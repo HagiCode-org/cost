@@ -370,11 +370,12 @@ function formatPeopleEquivalent(value: number, language: SupportedLanguage) {
 }
 
 function buildExchangeRateDisclosure(language: SupportedLanguage, selectedCurrency: SalaryCurrency) {
-  if (selectedCurrency !== "USD") return undefined
+  if (selectedCurrency === "CNY") return undefined
 
+  const rateText = getExchangeRateText(selectedCurrency)
   return language === "zh-CN"
-    ? `用户预算金额按美元显示，内部统一按 ${getExchangeRateText(language)} 折算；模型价格继续保留官方原生币种。`
-    : `Budget amounts are shown in USD while the calculator normalizes with ${getExchangeRateText(language)}. Model pricing stays in each provider's native currency.`
+    ? `用户预算金额按${getCurrencyLabel(selectedCurrency, language)}（${selectedCurrency}）显示，内部统一按 ${rateText} 折算；模型价格继续保留官方原生币种。`
+    : `Budget amounts are shown in ${selectedCurrency} while the calculator normalizes with ${rateText}. Model pricing stays in each provider's native currency.`
 }
 
 export function buildResultViewModel(result: CalculationResult, language: SupportedLanguage, selectedCurrency: SalaryCurrency, region: SiteRegion): ResultViewModel {
@@ -440,7 +441,7 @@ export function buildResultViewModel(result: CalculationResult, language: Suppor
       modelName: result.selectedModel.modelName,
       verdictHeadline: buildVerdict(result, language),
       exchangeRateText:
-        selectedCurrency === "USD" ? (language === "zh-CN" ? `按 ${getExchangeRateText(language)} 静态汇率估算。` : `Estimated with the static rate ${getExchangeRateText(language)}.`) : undefined,
+        selectedCurrency !== "CNY" ? (language === "zh-CN" ? `按 ${getExchangeRateText(selectedCurrency)} 静态汇率估算。` : `Estimated with the static rate ${getExchangeRateText(selectedCurrency)}.`) : undefined,
     }),
   }
 

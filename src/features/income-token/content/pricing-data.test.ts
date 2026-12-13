@@ -82,6 +82,6 @@ describe("pricingData canonical catalog", () => {
     expect(modelsById.get("gpt-5.5")?.availabilityStatus).toBe("available")
     expect(modelsById.get("MiniMax-M4")?.currency).toBe("USD")
     expect(modelsById.get("glm-5.3")?.currency).toBe("CNY")
-    expect(pricingData.exchangeRateUsdToCny).toBe(7.25)
+    expect(pricingData.exchangeRateUsdToCny).toBe(6.7053)
   })
 })

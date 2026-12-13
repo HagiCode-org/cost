@@ -11,13 +11,13 @@ describe("buildShareCopy", () => {
       effectivePeopleEquivalent: "2.40 workers",
       modelName: "GPT-5",
       verdictHeadline: "The threat is already high.",
-      exchangeRateText: "Estimated with the static rate 1 USD = 7.25 CNY.",
+      exchangeRateText: "Estimated with the static rate 1 USD = 6.7053 CNY.",
     })
 
     expect(copy).toContain("$58,276")
     expect(copy).toContain("$4,831")
     expect(copy).toContain("GPT-5")
-    expect(copy).toContain("1 USD = 7.25 CNY")
+    expect(copy).toContain("1 USD = 6.7053 CNY")
   })
 
   it("keeps CNY formatting in Chinese share copy", () => {

@@ -48,7 +48,7 @@ function formatSignedDelta(value: number, suffix: string) {
 function formatSignedCurrency(value: number, currency: SalaryCurrency) {
   const sign = value >= 0 ? "+" : "-"
   return `${sign}${formatCurrencyAmountFromCny(Math.abs(value), currency, {
-    maximumFractionDigits: currency === "USD" ? 2 : 0,
+    maximumFractionDigits: currency === "CNY" || currency === "JPY" || currency === "KRW" || currency === "TWD" ? 0 : 2,
   })}`
 }
 

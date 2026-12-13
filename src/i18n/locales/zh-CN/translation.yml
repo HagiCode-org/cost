@@ -32,7 +32,7 @@ assessment:
     currency: 你的薪资单位是？
     regionHint: 当前默认地区：{{region}}。显式 URL 参数与手动选择仍会优先保留。
     currencyHint: 收入预设与自定义输入会随币种切换。当前输入单位：{{unit}}。
-    exchangeRateHint: 若选择 USD，内部统一按 1 USD = {{rate}} CNY 折算。
+    exchangeRateHint: "非人民币金额按固定汇率折算为人民币：{{rates}}。"
     incomeAmount: 你的年薪是？（{{unit}}）
     incomePlaceholder: 例如：{{example}}
     incomeCustom: 自定义输入
@@ -41,6 +41,12 @@ assessment:
     units:
       cny: 万元
       usd: 千美元
+      eur: 千欧元
+      jpy: 万日元
+      krw: 万韩元
+      gbp: 千英镑
+      hkd: 千港元
+      twd: 万新台币
     city: 你的城市更接近哪座典型城市？
     job: 所属岗位
     selectPlaceholder: 请选择

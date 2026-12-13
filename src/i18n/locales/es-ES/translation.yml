@@ -34,7 +34,7 @@ assessment:
     currencyHint: >-
       Ajustes preestablecidos de ingresos y cambio de entrada personalizado con la moneda seleccionada. Unidad de
       entrada actual: {{unit}}.
-    exchangeRateHint: Si elige USD, la calculadora se normaliza con 1 USD = {{rate}} CNY.
+    exchangeRateHint: "Para importes que no sean en CNY, la calculadora convierte a CNY con tipos de cambio fijos: {{rates}}."
     incomeAmount: ¿Cuál es su salario anual? ({{unit}})
     incomePlaceholder: p.ej. {{example}}
     incomeCustom: Cantidad personalizada
@@ -43,6 +43,12 @@ assessment:
     units:
       cny: 10k CNY
       usd: k USD
+      eur: k EUR
+      jpy: 10k JPY
+      krw: 10k KRW
+      gbp: k GBP
+      hkd: k HKD
+      twd: 10k TWD
     city: ¿Qué ciudad típica está más cerca de la tuya?
     job: Rol laboral
     selectPlaceholder: Seleccionar...

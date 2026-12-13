@@ -33,7 +33,7 @@ describe("normalizeAnnualIncomeCny", () => {
   })
 
   it("converts USD salary input to the shared CNY baseline", () => {
-    expect(normalizeAnnualIncomeCny({ annualIncomeInput: 40, salaryCurrency: "USD" })).toBe(290000)
+    expect(normalizeAnnualIncomeCny({ annualIncomeInput: 40, salaryCurrency: "USD" })).toBeCloseTo(268212, 4)
   })
 })
 
@@ -45,15 +45,15 @@ describe("calculateMixedCostPer1mTokenCny", () => {
   })
 
   it("calculates distinct cache, peak, and native-currency pricing tiers", () => {
-    expect(calculateMixedCostPer1mTokenCny("deepseek-flash-cache-hit")).toBeCloseTo(1.1038125, 7)
-    expect(calculateMixedCostPer1mTokenCny("deepseek-flash-peak")).toBeCloseTo(3.80625, 5)
+    expect(calculateMixedCostPer1mTokenCny("deepseek-flash-cache-hit")).toBeCloseTo(1.020881925, 7)
+    expect(calculateMixedCostPer1mTokenCny("deepseek-flash-peak")).toBeCloseTo(3.5202825, 6)
     expect(calculateMixedCostPer1mTokenCny("glm-5.3")).toBe(13)
     expect(() => calculateMixedCostPer1mTokenCny("deepseek-chat")).toThrow(RangeError)
   })
 
   it("converts USD-priced models to CNY", () => {
     const cost = calculateMixedCostPer1mTokenCny("claude-sonnet-5")
-    expect(cost).toBeCloseTo(29, 4)
+    expect(cost).toBeCloseTo(26.8212, 4)
   })
 })
 
@@ -61,9 +61,9 @@ describe("calculateAiCost", () => {
   it("calculates daily and annual AI cost from daily token usage", () => {
     const result = calculateAiCost(baseInput)
 
-    expect(result.mixedCostPer1mTokenCny).toBeCloseTo(1.903125, 6)
-    expect(result.dailyAiCostCny).toBeCloseTo(19.03125, 5)
-    expect(result.annualAiCostCny).toBeCloseTo(19.03125 * WORKING_DAYS_PER_YEAR, 5)
+    expect(result.mixedCostPer1mTokenCny).toBeCloseTo(1.76014125, 6)
+    expect(result.dailyAiCostCny).toBeCloseTo(17.6014125, 5)
+    expect(result.annualAiCostCny).toBeCloseTo(17.6014125 * WORKING_DAYS_PER_YEAR, 5)
   })
 })
 
@@ -114,12 +114,12 @@ describe("evaluate", () => {
     expect(result.selectedModel.sourceSyncedAt).toBe("2026-12-13")
     expect(result.annualTotalCostCny).toBe(445000)
     expect(result.annualTokenUsage).toBe(10 * 1_000_000 * WORKING_DAYS_PER_YEAR)
-    expect(result.dailyAiCostCny).toBeCloseTo(19.03125, 5)
+    expect(result.dailyAiCostCny).toBeCloseTo(17.6014125, 5)
     expect(result.efficiencyGainRatio).toBe(1.5)
-    expect(result.aiCostShareOfSalary).toBeCloseTo((19.03125 * WORKING_DAYS_PER_YEAR) / 445000, 6)
+    expect(result.aiCostShareOfSalary).toBeCloseTo((17.6014125 * WORKING_DAYS_PER_YEAR) / 445000, 6)
     expect(result.costEffectivenessRatio).toBeGreaterThan(1)
     expect(result.isCostInefficient).toBe(false)
-    expect(result.affordableWorkflowCount).toBeCloseTo(445000 / (19.03125 * WORKING_DAYS_PER_YEAR), 6)
+    expect(result.affordableWorkflowCount).toBeCloseTo(445000 / (17.6014125 * WORKING_DAYS_PER_YEAR), 6)
     expect(result.effectivePeopleEquivalent).toBe(2.5)
     expect(result.fullBudgetTotalTokens).toBeGreaterThan(0)
     expect(result.fullBudgetWorkdayTokens).toBeGreaterThan(0)

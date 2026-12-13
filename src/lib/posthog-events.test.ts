@@ -63,7 +63,7 @@ describe("captureSiteEvent", () => {
 
   it("drops enumerated values that are not in the enumeration", () => {
     const posthog = fakePostHog()
-    captureSiteEvent("assessment_completed", { currency: "EUR", income_preset: "45000", verdict_tone: "neutral" }, { posthog })
+    captureSiteEvent("assessment_completed", { currency: "XYZ", income_preset: "45000", verdict_tone: "neutral" }, { posthog })
     expect(posthog.capture).toHaveBeenCalledWith("assessment_completed", {})
   })
 

@@ -34,7 +34,7 @@ assessment:
     currency: Quelle devise de salaire utilisez-vous ?
     regionHint: "Région par défaut actuelle\_: {{region}}. Les valeurs d'URL explicites et les modifications manuelles gagnent toujours."
     currencyHint: "Préréglages de revenus et commutateur d'entrée personnalisé avec la devise sélectionnée. Unité d'entrée actuelle\_: {{unit}}."
-    exchangeRateHint: Si vous choisissez USD, la calculatrice normalise avec 1 USD = {{rate}} CNY.
+    exchangeRateHint: "Pour les montants hors CNY, la calculatrice convertit en CNY à des taux fixes : {{rates}}."
     incomeAmount: Quel est votre salaire annuel ? ({{unit}})
     incomePlaceholder: par ex. {{example}}
     incomeCustom: Montant personnalisé
@@ -43,6 +43,12 @@ assessment:
     units:
       cny: 10 000 CNY
       usd: k USD
+      eur: k EUR
+      jpy: 10 000 JPY
+      krw: 10 000 KRW
+      gbp: k GBP
+      hkd: k HKD
+      twd: 10 000 TWD
     city: Quelle ville typique est la plus proche de la vôtre ?
     job: Rôle professionnel
     selectPlaceholder: Sélectionner...

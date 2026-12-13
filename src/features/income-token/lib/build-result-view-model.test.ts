@@ -30,7 +30,7 @@ describe("buildResultViewModel", () => {
     expect(viewModel.costSection.cacheReadPriceFormatted).toBe("$0.2")
     expect(viewModel.costSection.cacheWritePriceFormatted).toBe("$2.5")
     expect(viewModel.costSection.mixedPriceFormatted).toMatch(/^\$.*\/ 1M$/)
-    expect(viewModel.costSection.exchangeRateDisclosure).toContain("1 USD = 7.25 CNY")
+    expect(viewModel.costSection.exchangeRateDisclosure).toContain("1 USD = 6.7053 CNY（2026-12-10）")
     expect(viewModel.dataDisclaimer.pricingSource).toContain("2026-12-13")
     expect(viewModel.dataDisclaimer.pricingReferences.some((reference) => reference.sourceLabel === "OpenAI API Pricing")).toBe(true)
     expect(viewModel.dataDisclaimer.pricingReferences.some((reference) => reference.sourceLabel === "BigModel API Pricing (China)")).toBe(true)

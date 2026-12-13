@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T23:00:39Z",
+  "title": "Design System: HagiCode Cost",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "primary",
+        "displayName": "Mint Field",
+        "canonical": "oklch(0.915 0.098 155)",
+        "tonalRamp": [
+          "oklch(0.22 0.095 155)",
+          "oklch(0.32 0.106 155)",
+          "oklch(0.44 0.12 155)",
+          "oklch(0.56 0.13 155)",
+          "oklch(0.7 0.13 155)",
+          "oklch(0.84 0.13 155)",
+          "oklch(0.93 0.13 155)",
+          "oklch(0.98 0.13 155)"
+        ]
+      },
+      "ground-deep": {
+        "role": "secondary",
+        "displayName": "Deep Mint",
+        "canonical": "oklch(0.86 0.125 155)",
+        "tonalRamp": [
+          "oklch(0.22 0.109 155)",
+          "oklch(0.32 0.123 155)",
+          "oklch(0.44 0.139 155)",
+          "oklch(0.56 0.15 155)",
+          "oklch(0.7 0.15 155)",
+          "oklch(0.84 0.15 155)",
+          "oklch(0.93 0.15 155)",
+          "oklch(0.98 0.15 155)"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Night Field",
+        "canonical": "oklch(0.17 0.028 160)",
+        "tonalRamp": [
+          "oklch(0.22 0.029 160)",
+          "oklch(0.32 0.033 160)",
+          "oklch(0.44 0.037 160)",
+          "oklch(0.56 0.04 160)",
+          "oklch(0.7 0.04 160)",
+          "oklch(0.84 0.04 160)",
+          "oklch(0.93 0.04 160)",
+          "oklch(0.98 0.04 160)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(0.985 0.016 155)",
+        "tonalRamp": [
+          "oklch(0.22 0.022 155)",
+          "oklch(0.32 0.025 155)",
+          "oklch(0.44 0.028 155)",
+          "oklch(0.56 0.03 155)",
+          "oklch(0.7 0.03 155)",
+          "oklch(0.84 0.03 155)",
+          "oklch(0.93 0.03 155)",
+          "oklch(0.98 0.03 155)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.2 0.036 160)",
+        "tonalRamp": [
+          "oklch(0.22 0.036 160)",
+          "oklch(0.32 0.041 160)",
+          "oklch(0.44 0.046 160)",
+          "oklch(0.56 0.05 160)",
+          "oklch(0.7 0.05 160)",
+          "oklch(0.84 0.05 160)",
+          "oklch(0.93 0.05 160)",
+          "oklch(0.98 0.05 160)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink on Dark",
+        "canonical": "oklch(0.95 0.02 155)",
+        "tonalRamp": [
+          "oklch(0.22 0.022 155)",
+          "oklch(0.32 0.025 155)",
+          "oklch(0.44 0.028 155)",
+          "oklch(0.56 0.03 155)",
+          "oklch(0.7 0.03 155)",
+          "oklch(0.84 0.03 155)",
+          "oklch(0.93 0.03 155)",
+          "oklch(0.98 0.03 155)"
+        ]
+      },
+      "mint": {
+        "role": "accent",
+        "displayName": "Signal Mint",
+        "canonical": "oklch(0.84 0.16 154)",
+        "tonalRamp": [
+          "oklch(0.22 0.124 154)",
+          "oklch(0.32 0.139 154)",
+          "oklch(0.44 0.157 154)",
+          "oklch(0.56 0.17 154)",
+          "oklch(0.7 0.17 154)",
+          "oklch(0.84 0.17 154)",
+          "oklch(0.93 0.17 154)",
+          "oklch(0.98 0.17 154)"
+        ]
+      },
+      "link": {
+        "role": "accent",
+        "displayName": "Link Green",
+        "canonical": "oklch(0.38 0.1 158)",
+        "tonalRamp": [
+          "oklch(0.22 0.087 158)",
+          "oklch(0.32 0.098 158)",
+          "oklch(0.44 0.111 158)",
+          "oklch(0.56 0.12 158)",
+          "oklch(0.7 0.12 158)",
+          "oklch(0.84 0.12 158)",
+          "oklch(0.93 0.12 158)",
+          "oklch(0.98 0.12 158)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(0.4 0.05 158)",
+        "tonalRamp": [
+          "oklch(0.22 0.044 158)",
+          "oklch(0.32 0.049 158)",
+          "oklch(0.44 0.056 158)",
+          "oklch(0.56 0.06 158)",
+          "oklch(0.7 0.06 158)",
+          "oklch(0.84 0.06 158)",
+          "oklch(0.93 0.06 158)",
+          "oklch(0.98 0.06 158)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(0.2 0.036 160 / 0.2)",
+        "tonalRamp": [
+          "oklch(0.22 0.029 160)",
+          "oklch(0.32 0.033 160)",
+          "oklch(0.44 0.037 160)",
+          "oklch(0.56 0.04 160)",
+          "oklch(0.7 0.04 160)",
+          "oklch(0.84 0.04 160)",
+          "oklch(0.93 0.04 160)",
+          "oklch(0.98 0.04 160)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.2 0.036 160 / 0.16)",
+        "tonalRamp": [
+          "oklch(0.22 0.029 160)",
+          "oklch(0.32 0.033 160)",
+          "oklch(0.44 0.037 160)",
+          "oklch(0.56 0.04 160)",
+          "oklch(0.7 0.04 160)",
+          "oklch(0.84 0.04 160)",
+          "oklch(0.93 0.04 160)",
+          "oklch(0.98 0.04 160)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Readout Ink",
+        "canonical": "oklch(0.2 0.036 160)",
+        "tonalRamp": [
+          "oklch(0.22 0.036 160)",
+          "oklch(0.32 0.041 160)",
+          "oklch(0.44 0.046 160)",
+          "oklch(0.56 0.05 160)",
+          "oklch(0.7 0.05 160)",
+          "oklch(0.84 0.05 160)",
+          "oklch(0.93 0.05 160)",
+          "oklch(0.98 0.05 160)"
+        ]
+      },
+      "panel-foreground": {
+        "role": "neutral",
+        "displayName": "Readout Text",
+        "canonical": "oklch(0.96 0.03 155)",
+        "tonalRamp": [
+          "oklch(0.22 0.029 155)",
+          "oklch(0.32 0.033 155)",
+          "oklch(0.44 0.037 155)",
+          "oklch(0.56 0.04 155)",
+          "oklch(0.7 0.04 155)",
+          "oklch(0.84 0.04 155)",
+          "oklch(0.93 0.04 155)",
+          "oklch(0.98 0.04 155)"
+        ]
+      },
+      "panel-dot": {
+        "role": "accent",
+        "displayName": "Readout Dot",
+        "canonical": "oklch(0.84 0.16 154)",
+        "tonalRamp": [
+          "oklch(0.22 0.124 154)",
+          "oklch(0.32 0.139 154)",
+          "oklch(0.44 0.157 154)",
+          "oklch(0.56 0.17 154)",
+          "oklch(0.7 0.17 154)",
+          "oklch(0.84 0.17 154)",
+          "oklch(0.93 0.17 154)",
+          "oklch(0.98 0.17 154)"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Alarm Coral",
+        "canonical": "oklch(0.54 0.21 25)",
+        "tonalRamp": [
+          "oklch(0.22 0.16 25)",
+          "oklch(0.32 0.18 25)",
+          "oklch(0.44 0.204 25)",
+          "oklch(0.56 0.22 25)",
+          "oklch(0.7 0.22 25)",
+          "oklch(0.84 0.22 25)",
+          "oklch(0.93 0.22 25)",
+          "oklch(0.98 0.22 25)"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Caution Amber",
+        "canonical": "oklch(0.78 0.16 83)",
+        "tonalRamp": [
+          "oklch(0.22 0.124 83)",
+          "oklch(0.32 0.139 83)",
+          "oklch(0.44 0.157 83)",
+          "oklch(0.56 0.17 83)",
+          "oklch(0.7 0.17 83)",
+          "oklch(0.84 0.17 83)",
+          "oklch(0.93 0.17 83)",
+          "oklch(0.98 0.17 83)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title and band titles in Bricolage Grotesque; weight 700, tracking -0.03em, balanced wrapping, never above 6rem."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "The live headcount number in the readout panel; tabular numerals, tweened on change."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Form questions and block titles via .display-type at about 1.25rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations in Inter, capped at about 48rem."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Hints and footnotes in muted ink; formulas never below 12px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Geist Mono tick labels, ledger values and chips; sentence-case, never an uppercase kicker."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px oklch(0.84 0.16 154 / 0.5)",
+        "purpose": "Keyboard focus on controls; the only box-shadow in the system."
+      }
+    ],
+    "motion": [
+      {
+        "name": "readout-tween",
+        "value": "520ms ease-out expo",
+        "purpose": "Headline number tween and fractional person fill; snaps under reduced motion."
+      },
+      {
+        "name": "person-in",
+        "value": "one-shot entry",
+        "purpose": "Newly added people glyphs animate in once; existing ones stay still."
+      },
+      {
+        "name": "band-reveal",
+        "value": "animation-timeline: view()",
+        "purpose": "Quiet scroll fade for bands where supported; static elsewhere and under reduced motion."
+      },
+      {
+        "name": "control-transition",
+        "value": "200ms ease-out",
+        "purpose": "Color, border and opacity changes on controls."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "container",
+        "value": "88rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled pill; the one filled control.",
+      "html": "<button class=\"ds-btn-primary\">Share this view</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid transparent;border-radius:999px;background:oklch(0.2 0.036 160);color:oklch(0.985 0.016 155);font-size:.94rem;font-weight:500;cursor:pointer;transition:opacity 200ms ease-out,transform 200ms ease-out;font-family:'Inter Variable',Inter,'PingFang SC','Noto Sans SC',system-ui,sans-serif;}.ds-btn-primary:hover{opacity:.9}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px oklch(0.84 0.16 154 / 0.5)}.ds-btn-primary:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Paper pill with a hairline border for secondary actions.",
+      "html": "<button class=\"ds-btn-outline\">Share this page</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid oklch(0.2 0.036 160 / .16);border-radius:999px;background:oklch(0.985 0.016 155);color:oklch(0.2 0.036 160);font-size:.94rem;font-weight:500;cursor:pointer;transition:background 200ms ease-out;font-family:'Inter Variable',Inter,'PingFang SC','Noto Sans SC',system-ui,sans-serif;}.ds-btn-outline:hover{background:oklch(0.92 0.06 155)}.ds-btn-outline:focus-visible{outline:none;box-shadow:0 0 0 3px oklch(0.84 0.16 154 / 0.5)}"
+    },
+    {
+      "name": "Preset Chip",
+      "kind": "chip",
+      "refersTo": "button-outline",
+      "description": "Salary preset pill; selected state is an ink fill.",
+      "html": "<button class=\"ds-chip\">$18k</button> <button class=\"ds-chip ds-chip-on\">$36k</button>",
+      "css": ".ds-chip{height:44px;padding:0 20px;border:1px solid oklch(0.2 0.036 160 / .16);border-radius:999px;background:oklch(0.985 0.016 155);color:oklch(0.2 0.036 160);font-size:.94rem;cursor:pointer;font-family:'Inter Variable',Inter,'PingFang SC','Noto Sans SC',system-ui,sans-serif;}.ds-chip-on{background:oklch(0.2 0.036 160);color:oklch(0.985 0.016 155)}.ds-chip:focus-visible{outline:none;box-shadow:0 0 0 3px oklch(0.84 0.16 154 / 0.5)}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Pill input, 56px high, on the paper surface.",
+      "html": "<input class=\"ds-input\" value=\"100\" aria-label=\"Daily tokens\">",
+      "css": ".ds-input{height:56px;width:100%;box-sizing:border-box;padding:0 20px;border:1px solid oklch(0.2 0.036 160 / .16);border-radius:999px;background:oklch(0.985 0.016 155);color:oklch(0.2 0.036 160);font-size:1rem;font-family:'Inter Variable',Inter,'PingFang SC','Noto Sans SC',system-ui,sans-serif;}.ds-input:focus-visible{outline:none;border-color:oklch(0.84 0.16 154);box-shadow:0 0 0 3px oklch(0.84 0.16 154 / 0.5)}"
+    },
+    {
+      "name": "Paper Block",
+      "kind": "card",
+      "refersTo": "paper-block",
+      "description": "Data block on the mint field: paper fill, 1px border, no shadow.",
+      "html": "<div class=\"ds-paper\"><div class=\"ds-paper-label\">AI cost effectiveness</div><div class=\"ds-paper-value\">0.51x</div></div>",
+      "css": ".ds-paper{padding:20px;border:1px solid oklch(0.2 0.036 160 / .16);border-radius:16px;background:oklch(0.985 0.016 155);color:oklch(0.2 0.036 160);font-family:'Inter Variable',Inter,'PingFang SC','Noto Sans SC',system-ui,sans-serif;}.ds-paper-label{font-size:.875rem;color:oklch(0.4 0.05 158)}.ds-paper-value{margin-top:4px;font-size:1.75rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-family:'Bricolage Grotesque','Inter Variable','PingFang SC','Noto Sans SC',system-ui,sans-serif;}"
+    },
+    {
+      "name": "Readout Panel",
+      "kind": "custom",
+      "refersTo": "readout-panel",
+      "description": "The signature: ink panel with the live headcount, people glyphs and a dotted-leader ledger.",
+      "html": "<section class=\"ds-readout\"><div class=\"ds-r-label\">You + AI workforce equivalent</div><div class=\"ds-r-num\">1.51 workers</div><div class=\"ds-people\"><i></i><i class=\"ds-half\"></i></div><dl><div><dt>Estimated yearly AI cost</dt><dd>$422,400</dd></div><div><dt>AI cost effectiveness</dt><dd>0.51x</dd></div></dl></section>",
+      "css": ".ds-readout{box-sizing:border-box;width:100%;max-width:420px;padding:28px;border-radius:20px;background:oklch(0.2 0.036 160);color:oklch(0.96 0.03 155);font-family:'Inter Variable',Inter,'PingFang SC','Noto Sans SC',system-ui,sans-serif;}.ds-r-label{font-size:.875rem;color:oklch(0.96 0.03 155 / .68)}.ds-r-num{margin:12px 0 16px;font-size:3.5rem;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-family:'Bricolage Grotesque','Inter Variable','PingFang SC','Noto Sans SC',system-ui,sans-serif;}.ds-people{display:flex;gap:12px;margin-bottom:20px}.ds-people i{width:44px;height:64px;border-radius:22px 22px 6px 6px;background:oklch(0.96 0.03 155)}.ds-people i.ds-half{background:linear-gradient(90deg,oklch(0.84 0.16 154) 51%,oklch(0.96 0.03 155 / .16) 51%)}.ds-readout dl{margin:0}.ds-readout dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:.875rem;border-top:1px dotted oklch(0.96 0.03 155 / .2)}.ds-readout dd{margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Live Headcount Console",
+    "overview": "The whole page is the mint field. A visitor types their salary, model, productivity multiplier and daily token demand on the left, and a single ink panel on the right answers in real time: a big number of AI workers their setup equals, and a crowd of people glyphs that fills in as the number grows. That readout is the product.\n\nEverything else (the verdict explanation, the Hagicode boost sliders, the cost and price tables) is a flat band on the field, separated by hairline rules, with the question on the left and the evidence on the right. Content sits directly on the ground; only data blocks sit on a paper surface, and the readout is the one inverted object. Display type is Bricolage Grotesque, body is Inter, measurement is Geist Mono, all with CJK fallbacks, in light and dark themes.",
+    "keyCharacteristics": [
+      "Drenched mint ground, near-black green ink, one vivid mint for fills, dots and the focus ring.",
+      "One inverted object: the readout panel (plus the dark showcase band).",
+      "Flat everywhere: no shadows, no blur; depth from hairline rules and paper against ground.",
+      "Two-column bands with the question on the left and the evidence on the right.",
+      "People-glyph isotype built from a CSS mask so a fractional person fills partially."
+    ],
+    "rules": [
+      {
+        "name": "The One Inverted Object Rule",
+        "body": "Exactly one surface is inverted against the page: the readout panel (and the dark showcase band). Do not add more dark or mint panels.",
+        "section": "colors"
+      },
+      {
+        "name": "The Verdict-Only Rule",
+        "body": "Red and amber mean a result or an error. They are never decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Neutral Rule",
+        "body": "Neutrals carry the mint hue (155 to 160). No pure gray or unrelated hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tight-But-Not-Crushed Rule",
+        "body": "Display tracking never goes below -0.04em; body is never tracked.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Numbers that change use tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Shadow Rule",
+        "body": "If a surface needs to feel raised, give it paper or ink, not a shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill-For-Action Rule",
+        "body": "Controls are pills; content holders are 8 to 20px rounded rectangles.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do use the tokens in src/index.css rather than literal colors, so light and dark stay in sync.",
+      "Do put the question on the left and the evidence on the right in every band.",
+      "Do keep the initial React render deterministic and route all copy through hagi18n.",
+      "Do keep a visible mint focus ring on every interactive control.",
+      "Do honor prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't use shadows, glass, gradient text, side-stripe borders or decorative blur.",
+      "Don't wrap bands in cards or nest cards.",
+      "Don't add a second inverted panel or a second chromatic accent.",
+      "Don't put a mono uppercase kicker above a heading or number the sections.",
+      "Don't use red or amber as ornament.",
+      "Don't set Geist Mono on paragraphs."
+    ]
+  }
+}

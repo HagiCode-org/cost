@@ -71,7 +71,7 @@ Three site-level events go through `captureSiteEvent` in `src/lib/posthog-events
 | `assessment_shared` | The clipboard write of a share succeeds (`use-share-current-site`). A failed share sends nothing. | `has_result`: boolean, true when a result existed when the share ran. |
 | `boost_cta_clicked` | The share button in the Hagicode boost section (`HagicodeBoostSection`) is activated, before the copy. | None. |
 
-Income preset keys map to the preset rows in `form-options.ts`: for every currency, the five preset rows (CNY 13, 26, 40, 60 and 100 万; USD 18, 36, 55, 83 and 138 k; and the other six currencies, each in its own input unit) map in that order to `starter`, `growth`, `senior`, `staff` and `principal`. Any typed amount is `custom`. No income amount, URL, free text or token count is ever sent.
+Income preset keys map to the preset rows in `src/features/income-token/content/form-options.ts`: for every currency, the five preset rows (CNY 13, 26, 40, 60 and 100 万; USD 19, 39, 60, 90 and 149 k; and the other six currencies, each in its own input unit) map in that order to `starter`, `growth`, `senior`, `staff` and `principal`. Any typed amount is `custom`. No income amount, URL, free text or token count is ever sent.
 
 Deduplication: a business event is the canonical record of its action. If a control also reports `cta_click`, dashboards must not add the business event to `cta_click` counts. The boost share button can send `boost_cta_clicked` and, on a successful copy, `assessment_shared`; these are two distinct actions and both are counted.
 

@@ -22,6 +22,7 @@ pnpm run lint
 pnpm test
 pnpm run i18n:check
 pnpm run i18n:generate
+pnpm run check:registry
 pnpm run build
 pnpm run preview
 ```
@@ -34,11 +35,13 @@ pnpm run preview
 - `src/pages/`: Astro file-based routes
 - `src/layouts/`: Astro document layout and static metadata
 - `src/components/IncomeTokenExperienceIsland.tsx`: server-rendered and hydrated calculator experience
+- `src/features/income-token/`: calculator feature; `content/pricing-data.ts` (model prices, source links, static `exchangeRatesToCny`), `content/form-options.ts` (salary preset rows per currency), `lib/` (calculation, currency, special titles)
 - `src/i18n/locales/`: i18n locale files (managed via `hagi18n`)
 - `src/i18n/generated-locales/`: runtime JSON generated from the YAML locales by `scripts/generate-i18n-resources.mjs`; git-ignored, never edit by hand
 - `src/test/`, `vitest.config.ts`: Vitest (jsdom) setup and render helpers; tests sit next to the code as `*.test.ts(x)`
 - `hagi18n.yaml`: i18n configuration
 - `DESIGN.md`: design-system reference for UI work
+- `PRODUCT.md`: product purpose, principles and constraints; read before changing copy or behavior
 - `docs/i18n-hagi18n.md`: i18n maintenance guide
 - `public/llms.txt`: hand-written; the only SEO file kept in `public/`
 - `scripts/check-built-site.mjs`: post-build verification run by `pnpm run build`
@@ -86,3 +89,8 @@ Deduplication: a business event is the canonical record of its action. If a cont
 - Settings live in `pnpm-workspace.yaml`. `allowBuilds` lists the dependencies whose install scripts may run (reviewed individually, `false` means reviewed and denied); review any new dependency that has an install script and add it there.
 - A local registry mirror belongs in `~/.npmrc` only. Never commit a `registry=` line or a mirror URL; `pnpm run check:registry` (also run in CI) fails on any non-`registry.npmjs.org` `tarball` in the lockfile and on mirror hosts in tracked files.
 - Undeclared imports fail under pnpm's strict layout: declare the package instead of hoisting it.
+
+## Currency and presets
+
+- The exchange rates in `exchangeRatesToCny` (`src/features/income-token/content/pricing-data.ts`) are static snapshots dated by `exchangeRatesAsOf`. Model prices stay in their native currency (USD or CNY).
+- The salary preset rows in `form-options.ts` are the CNY anchors (13, 26, 40, 60, 100 万) converted at those rates and rounded. When a rate changes, update that currency's rows and the preset numbers in the PostHog section above in the same change.

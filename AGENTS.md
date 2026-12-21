@@ -43,7 +43,7 @@ pnpm run preview
 - `DESIGN.md`: design-system reference for UI work
 - `PRODUCT.md`: product purpose, principles and constraints; read before changing copy or behavior
 - `docs/i18n-hagi18n.md`: i18n maintenance guide
-- `public/llms.txt`: hand-written; the only SEO file kept in `public/`
+- `public/llms.txt`: hand-written; `public/og-image.svg` (social-share image referenced by `src/config/seo.ts`) is the only other SEO file kept in `public/`
 - `scripts/check-built-site.mjs`: post-build verification run by `pnpm run build`
 - `.github/workflows/cost-deploy-gh-pages.yml`: builds on Node 24, then publishes `dist/` and `.github/gh-pages/esa.jsonc` to `gh-pages` (the payload copy, not the root `esa.jsonc`)
 - `.github/workflows/release-draft-action.yml`: drafts the next release via `hagi-release-drafter` (never publishes)

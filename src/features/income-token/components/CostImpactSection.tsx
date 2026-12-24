@@ -2,7 +2,7 @@ import { Plus } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@hagicode/ui/collapsible"
 import type { ResultViewModel } from "@/features/income-token/lib/build-result-view-model"
 import { getExternalLinkRel } from "@/lib/link-policy"
 import { cn } from "@/lib/utils"

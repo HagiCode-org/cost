@@ -1,9 +1,9 @@
 import { forwardRef, useMemo, useState, type ForwardedRef } from "react"
-import { ArrowUpRight, ExternalLink, Globe2, Menu, MoonStar, Share2, SunMedium } from "lucide-react"
+import { ArrowUpRight, ExternalLink, Globe2, Menu, MoonStar, Share2, SunMedium, XIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@hagicode/ui/sheet"
 
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { LinkHagicode } from "@/components/link-hagicode"
 import { gaEventAttributes } from "@hagicode/hagilight-core/analytics-events"
 import { getExternalLinkRel } from "@/lib/link-policy"
@@ -131,7 +131,12 @@ function MobileHomeHeader({
                 <Menu className="size-[18px]" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[min(88vw,22rem)] gap-0 border-r border-rule bg-ground px-0">
+            {/* The package's sheet close sits in the header row; this app keeps it pinned to the top-right corner. */}
+            <SheetContent
+              side="left"
+              showCloseButton={false}
+              className="data-[side=left]:w-[min(88vw,22rem)] data-[side=left]:border-r !border-rule !bg-ground !shadow-lg gap-0 px-0"
+            >
               <SheetHeader className="border-b border-rule px-6 py-5 text-left">
                 <div className="space-y-4">
                   <BrandMark name={t("site.name")} tagline={t("site.tagline")} />
@@ -181,6 +186,12 @@ function MobileHomeHeader({
                   </Button>
                 </section>
               </div>
+              <SheetClose asChild>
+                <Button type="button" variant="ghost" size="icon-sm" className="absolute top-3 right-3">
+                  <XIcon />
+                  <span className="sr-only">{t("accessibility.close")}</span>
+                </Button>
+              </SheetClose>
             </SheetContent>
           </Sheet>
         </div>

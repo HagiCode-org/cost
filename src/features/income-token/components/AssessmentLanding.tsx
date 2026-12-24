@@ -4,7 +4,7 @@ import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { Label } from "@hagicode/ui/label"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { defaultIncomePresetByCurrency, getCityOptions, getIncomeOptions, getModelOptions, salaryCurrencyOptions } from "@/features/income-token/content/form-options"
 import { benchmarkData, type CityTier } from "@/features/income-token/content/benchmark-data"

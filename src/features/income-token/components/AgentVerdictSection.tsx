@@ -3,10 +3,11 @@ import { Plus, Share2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@hagicode/ui/collapsible"
+import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@hagicode/ui/dialog"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@hagicode/ui/tooltip"
+
 import { Button } from "@/components/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { ResultViewModel } from "@/features/income-token/lib/build-result-view-model"
 import { useShareCurrentSite } from "@/hooks/use-share-current-site"
 import { useIsMobile } from "@/hooks/use-mobile"
@@ -48,8 +49,9 @@ function MobileDetailTooltip({ label, formula, explanation }: DetailTooltipProps
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}
+        closeLabel={t("accessibility.close")}
         aria-describedby={undefined}
-        className="!inset-2 !grid !h-[calc(100dvh-1rem)] !w-[calc(100vw-1rem)] !max-h-none !max-w-none !translate-x-0 !translate-y-0 !gap-0 !overflow-hidden !rounded-[1.75rem] !border-0 !bg-background !p-0 !ring-0"
+        className="!inset-2 !grid !h-[calc(100dvh-1rem)] !w-[calc(100vw-1rem)] !max-h-none !max-w-none !translate-x-0 !translate-y-0 !gap-0 !overflow-hidden !rounded-[1.75rem] !border-0 !bg-background !p-0 !ring-0 !shadow-none"
       >
         <div className="relative flex h-full min-h-0 flex-col">
           <DialogClose asChild>

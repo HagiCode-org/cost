@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { Progress } from "@/components/ui/progress"
+import { Progress } from "@hagicode/ui/progress"
 import { Loader2 } from "lucide-react"
 
 const loadingSteps = ["loading.steps.cost", "loading.steps.pricing", "loading.steps.replacement", "loading.steps.timeline"] as const

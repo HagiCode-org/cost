@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@hagicode/ui/collapsible"
 import { Slider } from "@/components/ui/slider"
 import { useShareCurrentSite } from "@/hooks/use-share-current-site"
 import { captureSiteEvent } from "@/lib/posthog-events"

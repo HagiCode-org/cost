@@ -19,6 +19,7 @@ header:
   languageMore: その他
 accessibility:
   skipToContent: メインコンテンツにスキップ
+  close: "閉じる"
 share:
   currentSite: このページを共有
   currentSiteAria: 言語とテーマの設定を含む現在のページのリンクをコピーします。

@@ -19,6 +19,7 @@ header:
   languageMore: 더
 accessibility:
   skipToContent: 주요 콘텐츠로 건너뛰기
+  close: "닫기"
 share:
   currentSite: 현재 페이지 공유
   currentSiteAria: 언어 및 테마 설정을 포함한 현재 페이지 링크 복사

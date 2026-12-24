@@ -19,6 +19,7 @@ header:
   languageMore: 更多
 accessibility:
   skipToContent: 跳到主要內容
+  close: "關閉"
 share:
   currentSite: 分享目前頁面
   currentSiteAria: 複製當前頁面連結，並包含語言與主題設定

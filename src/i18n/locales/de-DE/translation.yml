@@ -19,6 +19,7 @@ header:
   languageMore: Mehr
 accessibility:
   skipToContent: Zum Hauptinhalt springen
+  close: "Schließen"
 share:
   currentSite: Teilen Sie diese Ansicht
   currentSiteAria: Kopieren Sie den Link zur aktuellen Seite einschließlich der Sprach- und Designeinstellungen

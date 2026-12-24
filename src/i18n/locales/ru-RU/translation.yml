@@ -19,6 +19,7 @@ header:
   languageMore: Ещё
 accessibility:
   skipToContent: Перейти к основному содержанию
+  close: "Закрыть"
 share:
   currentSite: Поделиться этой страницей
   currentSiteAria: Скопируйте ссылку на текущую страницу, включая настройки языка и темы.

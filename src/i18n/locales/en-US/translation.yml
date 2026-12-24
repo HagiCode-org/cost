@@ -19,6 +19,7 @@ header:
   languageMore: More
 accessibility:
   skipToContent: Skip to main content
+  close: "Close"
 share:
   currentSite: Share this view
   currentSiteAria: Copy the current page link including language and theme settings

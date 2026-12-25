@@ -13,7 +13,7 @@ export default defineConfig({
   site: process.env.VITE_SITE_URL || "https://cost.hagicode.com",
   base: process.env.VITE_BASE_PATH || "/",
   output: "static",
-  integrations: [react(), hagilightFavicon(), hagilight()],
+  integrations: [react(), hagilightFavicon(), hagilight({ analytics: { posthog: { enabled: false } } })],
   vite: {
     plugins: [tailwindcss()],
     define: {

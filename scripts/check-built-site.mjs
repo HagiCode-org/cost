@@ -95,11 +95,13 @@ const expectOne = (count, label) => {
   }
 }
 
-expectOne(countOccurrences(html, "https://www.googletagmanager.com/gtag/js?id=G-EN03FMT2Q4"), "Google Analytics loader")
-expectOne(countOccurrences(html, `gtag('config', "G-EN03FMT2Q4")`), "Google Analytics gtag('config') initialization")
+// Consent gate: before a grant the page carries inert descriptors and no analytics loader.
+expectOne(countOccurrences(html, 'data-hagilight-analytics="googleAnalytics"'), "Google Analytics consent descriptor")
+if (html.includes("googletagmanager.com/gtag/js") || html.includes("sdk.51.la/js-sdk-pro.min.js")) {
+  throw new Error("Analytics must not load before consent")
+}
 expectOne(countMatches(html, /<script[^>]*GoogleAnalytics\.astro_astro_type_script[^>]*>/gu), "click-listener script")
-expectOne(countOccurrences(html, "sdk.51.la/js-sdk-pro.min.js"), "51LA SDK loader")
-expectOne(countOccurrences(html, "LA.init("), "51LA initialization")
+expectOne(countOccurrences(html, 'data-hagilight-analytics="fiftyOneLa"'), "51LA consent descriptor")
 expectOne(countOccurrences(visibleHtml, "<hagilight-promoto-banner"), "promotion banner")
 expectOne(countOccurrences(visibleHtml, "<footer"), "visible footer outside <template>")
 

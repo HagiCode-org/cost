@@ -9,6 +9,8 @@ import { buildAllSchemas } from "@/lib/seo/schema-generator"
 import { resolveSEOConfig, siteConfig } from "@/config/seo"
 import IncomeTokenExperienceIsland from "@/components/IncomeTokenExperienceIsland"
 import GoogleAnalytics from "@hagicode/hagilight-core/GoogleAnalytics"
+import CookieConsent from "@hagicode/hagilight-core/CookieConsent"
+import PostHog from "@hagicode/hagilight-core/PostHog"
 import Analytics51LA from "@hagicode/hagilight-core/Analytics51LA"
 import SEOHead from "@hagicode/hagilight/SEOHead"
 import { resolveFaviconHeadEntry } from "@hagicode/hagilight-core/favicon"
@@ -29,12 +31,6 @@ function buildCostFooterLinks(language: SupportedLanguage) {
     siteUrl: costSiteUrl,
     extraLinks: {
       quick: [
-        {
-          id: "cost-github",
-          label: t("footer.links.github"),
-          href: "https://github.com/HagiCode-org/site",
-          external: true,
-        },
         {
           id: "cost-pricing",
           label: t("footer.links.pricing"),
@@ -97,18 +93,20 @@ const secondaryLanguages = supportedLanguages.filter((language) => language !== 
     />
 
     <!-- Google Analytics 4 -->
-    <GoogleAnalytics measurementId="G-EN03FMT2Q4" />
-    <Analytics51LA siteId={import.meta.env.VITE_51LA_ID || "L6b88a5yK4h2Xnci"} />
+    <PostHog framework="astro" consent={true} />
+    <GoogleAnalytics measurementId="G-EN03FMT2Q4" consent={true} />
+    <Analytics51LA siteId={import.meta.env.VITE_51LA_ID || "L6b88a5yK4h2Xnci"} consent={true} />
   </head>
   <body>
     <IncomeTokenExperienceIsland client:load />
 
     <PromotoBanner locale={initialLanguage} />
-    <Footer locale={initialLanguage} links={initialFooterLinks} />
+    <Footer consent locale={initialLanguage} links={initialFooterLinks} />
+    <CookieConsent providers={['googleAnalytics', 'fiftyOneLa', 'posthog']} locale={initialLanguage} />
 
     {secondaryLanguages.map((language) => (
       <template data-locale={language}>
-        <Footer locale={language} links={buildCostFooterLinks(language)} />
+        <Footer consent locale={language} links={buildCostFooterLinks(language)} />
       </template>
     ))}
 

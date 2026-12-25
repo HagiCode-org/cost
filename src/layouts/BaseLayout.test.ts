@@ -26,7 +26,7 @@ describe("Cost BaseLayout Hagilight integration", () => {
     // The ICP and public-security filings come from the hagilight defaults; repeating them as overrides would lose the localized labels.
     expect(source).not.toMatch(/overrides\s*:/u)
     expect(source).not.toContain("beian.miit.gov.cn")
-    expect(source).toContain("footer.links.github")
+    expect(source).not.toContain("cost-github")
     expect(source).not.toContain("steampowered.com")
     expect(source).toContain("footer.links.pricing")
   })
@@ -69,7 +69,7 @@ describe("Cost BaseLayout Hagilight integration", () => {
     const source = await readFile(layoutPath, "utf8")
 
     expect(source).toContain('import Analytics51LA from "@hagicode/hagilight-core/Analytics51LA"')
-    expect(source).toContain('<Analytics51LA siteId={import.meta.env.VITE_51LA_ID || "L6b88a5yK4h2Xnci"} />')
+    expect(source).toContain('<Analytics51LA siteId={import.meta.env.VITE_51LA_ID || "L6b88a5yK4h2Xnci"} consent={true} />')
     expect(source).not.toContain("bootstrapAnalytics")
   })
 
@@ -84,6 +84,6 @@ describe("Cost BaseLayout Hagilight integration", () => {
     const source = await readFile(configPath, "utf8")
 
     expect(source).toMatch(/import \{ hagilight, hagilightFavicon \} from "@hagicode\/hagilight\/integration"/u)
-    expect(source).toMatch(/integrations:\s*\[react\(\),\s*hagilightFavicon\(\),\s*hagilight\(\)\]/u)
+    expect(source).toMatch(/integrations:\s*\[react\(\),\s*hagilightFavicon\(\),\s*hagilight\(\{ analytics: \{ posthog: \{ enabled: false \} \} \}\)\]/u)
   })
 })

@@ -1,7 +1,6 @@
 import type { TFunction } from "i18next"
 import { describe, expect, it } from "vite-plus/test"
 
-import { hagicodeCompliance } from "@/config/compliance"
 import { getHomePageContent } from "./home-content"
 
 const t = ((key: string) => key) as unknown as TFunction
@@ -12,18 +11,6 @@ describe("getHomePageContent", () => {
 
     expect(content.footer.disclaimerTitle).toBe("footer.disclaimerTitle")
     expect(content.footer.disclaimer).toBe("footer.disclaimer")
-    expect(content.footer.registrationItems).toEqual([
-      {
-        label: hagicodeCompliance.icp.label,
-        href: hagicodeCompliance.icp.href,
-        ariaLabel: "footer.registrationAria.icp",
-      },
-      {
-        label: hagicodeCompliance.publicSecurity.label,
-        href: hagicodeCompliance.publicSecurity.href,
-        ariaLabel: "footer.registrationAria.publicSecurity",
-      },
-    ])
     expect(content.footer.links).toEqual([
       {
         label: "footer.links.github",

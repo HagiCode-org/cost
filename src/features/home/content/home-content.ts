@@ -1,7 +1,5 @@
 import type { TFunction } from "i18next"
 
-import { hagicodeCompliance } from "@/config/compliance"
-
 export function getHomePageContent(t: TFunction) {
   return {
     footer: {
@@ -9,18 +7,6 @@ export function getHomePageContent(t: TFunction) {
       disclaimer: t("footer.disclaimer"),
       extensionNote: t("footer.extensionNote"),
       registrationLabel: t("footer.registrationLabel"),
-      registrationItems: [
-        {
-          label: hagicodeCompliance.icp.label,
-          href: hagicodeCompliance.icp.href,
-          ariaLabel: t("footer.registrationAria.icp"),
-        },
-        {
-          label: hagicodeCompliance.publicSecurity.label,
-          href: hagicodeCompliance.publicSecurity.href,
-          ariaLabel: t("footer.registrationAria.publicSecurity"),
-        },
-      ],
       linksTitle: t("footer.linksTitle"),
       links: [
         {

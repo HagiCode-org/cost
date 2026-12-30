@@ -294,9 +294,6 @@ footer:
     Les modèles de prix, de formules et de conclusions sur cette page servent uniquement à comprendre le coût et l'effet
     de levier du flux de travail Agent, et non à investir, à embaucher ou à donner des conseils de carrière.
   registrationLabel: Inscription
-  registrationAria:
-    icp: Afficher les informations de dépôt de ICP
-    publicSecurity: Afficher les informations de dépôt de sécurité publique
   linksTitle: Liens connexes
   links:
     website: Site Web HagiCode

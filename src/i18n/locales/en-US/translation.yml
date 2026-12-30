@@ -288,9 +288,6 @@ footer:
     The model prices, formulas, and conclusions on this page are for understanding Agent workflow cost and leverage
     only, not investment, hiring, or career advice.
   registrationLabel: Registration
-  registrationAria:
-    icp: View ICP filing information
-    publicSecurity: View public security filing information
   linksTitle: Related links
   links:
     website: HagiCode website

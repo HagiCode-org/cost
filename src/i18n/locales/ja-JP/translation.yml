@@ -252,9 +252,6 @@ footer:
   copyright: HAGICODE AI アプリケーションサイト · 2026
   extensionNote: このページのモデルの価格、計算式、結論は、Agent ワークフローのコストと活用のみを理解するためのものであり、投資、採用、またはキャリアに関するアドバイスではありません。
   registrationLabel: 登録
-  registrationAria:
-    icp: ICP の申請情報を表示する
-    publicSecurity: 公安申告情報の表示
   linksTitle: 関連リンク
   links:
     website: HagiCode ウェブサイト

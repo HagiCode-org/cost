@@ -252,9 +252,6 @@ footer:
   copyright: HAGICODE AI 应用站点 · 2026
   extensionNote: 本页展示的模型价格、公式和结论仅用于帮助理解 Agent 工作流的成本与杠杆，不构成任何投资、用工或职业决策建议。
   registrationLabel: 备案信息
-  registrationAria:
-    icp: 查看 ICP 备案信息
-    publicSecurity: 查看公安备案信息
   linksTitle: 相关链接
   links:
     website: HagiCode 官网

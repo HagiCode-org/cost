@@ -69,7 +69,7 @@ describe("Cost BaseLayout Hagilight integration", () => {
     const source = await readFile(layoutPath, "utf8")
 
     expect(source).toContain('import Analytics51LA from "@hagicode/hagilight-core/Analytics51LA"')
-    expect(source).toContain('<Analytics51LA siteId={import.meta.env.VITE_51LA_ID || "L6b88a5yK4h2Xnci"} consent={true} />')
+    expect(source).toContain('<Analytics51LA siteId={import.meta.env.VITE_51LA_ID || DEFAULT_FIFTY_ONE_LA_ID} consent={true} />')
     expect(source).not.toContain("bootstrapAnalytics")
   })
 

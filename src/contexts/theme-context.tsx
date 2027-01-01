@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react"
+import { setThemeMode } from "@hagicode/hagilight-core/theme"
 
 export type Theme = "light" | "dark"
 
@@ -55,6 +56,8 @@ function createThemeStore(defaultTheme: Theme): ThemeStore {
     },
     setTheme(theme) {
       themeSnapshot = theme
+      // Stores the choice under the existing `theme` key and applies it to <html>, through hagilight-core.
+      setThemeMode(theme, { storageKey: "theme" })
       listeners.forEach((listener) => listener())
     },
   }

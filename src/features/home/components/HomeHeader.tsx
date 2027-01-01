@@ -1,4 +1,4 @@
-import { forwardRef, useMemo, useState, type ForwardedRef } from "react"
+import { forwardRef, useMemo, useState, useSyncExternalStore, type ForwardedRef } from "react"
 import { ArrowUpRight, ExternalLink, Globe2, Menu, MoonStar, Share2, SunMedium, XIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@hagicode/ui/sheet"
@@ -6,9 +6,9 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTi
 import { Button } from "@/components/ui/button"
 import { LinkHagicode } from "@/components/link-hagicode"
 import { gaEventAttributes } from "@hagicode/hagilight-core/analytics-events"
+import { resolveHeader } from "@hagicode/hagilight-core/header"
 import { getExternalLinkRel } from "@/lib/link-policy"
 import { useTheme } from "@/contexts/theme-context"
-import { useIsMobile } from "@/hooks/use-mobile"
 import { useShareCurrentSite, type ShareState } from "@/hooks/use-share-current-site"
 import { applyLanguagePreference } from "@/i18n/apply-language"
 import { getResolvedLanguage, resolveSupportedLanguage, supportedLanguageMetadata, type SupportedLanguage } from "@/i18n/config"
@@ -22,11 +22,42 @@ type ProductLink = {
   href: string
 }
 
+// Below 1440px the desktop bar (nav, two built-in buttons, share, language, theme) does not fit, so the compact header
+// (links in the sheet) takes over. At 1440 and up the bar fits and keeps its layout.
+const COMPACT_HEADER_QUERY = "(max-width: 1439px)"
+
+function subscribeCompactHeader(onChange: () => void) {
+  const mql = window.matchMedia(COMPACT_HEADER_QUERY)
+  mql.addEventListener("change", onChange)
+  return () => mql.removeEventListener("change", onChange)
+}
+
+function getCompactHeaderSnapshot() {
+  return window.matchMedia(COMPACT_HEADER_QUERY).matches
+}
+
+const COST_SITE_ID = "cost-calculator"
+const COST_GITHUB_URL = "https://github.com/HagiCode-org/cost"
+
+// Built-in HagiCode buttons from hagilight-core. Product Docs is left out: the header's own docs link already points there.
+type BuiltInLink = ReturnType<typeof resolveHeader>["actions"][number] | NonNullable<ReturnType<typeof resolveHeader>["github"]>
+
+function BuiltInButton({ link, className }: { link: BuiltInLink; className?: string }) {
+  return (
+    <Button asChild variant={link.primary ? "default" : "outline"} size="sm" className={className ? `whitespace-nowrap ${className}` : "whitespace-nowrap"}>
+      <a href={link.href} target={link.target} rel={link.rel} {...link.analytics}>
+        {link.label}
+      </a>
+    </Button>
+  )
+}
+
 interface MobileHomeHeaderProps {
   headerRef: ForwardedRef<HTMLElement>
   appVersion: string
   currentLanguage: SupportedLanguage
   productLinks: ProductLink[]
+  builtIns: BuiltInLink[]
   shareLabel: string
   shareState: ShareState
   isApplyingLanguage: boolean
@@ -102,6 +133,7 @@ function MobileHomeHeader({
   appVersion,
   currentLanguage,
   productLinks,
+  builtIns,
   shareLabel,
   shareState,
   isApplyingLanguage,
@@ -173,6 +205,14 @@ function MobileHomeHeader({
                 </section>
 
                 <section className="space-y-3">
+                  <div className="flex flex-col gap-2">
+                    {builtIns.map((link) => (
+                      <BuiltInButton key={link.id} link={link} className="w-full justify-center" />
+                    ))}
+                  </div>
+                </section>
+
+                <section className="space-y-3">
                   <p className="text-sm font-medium text-muted-foreground">{t("header.share")}</p>
                   <Button
                     type="button"
@@ -204,12 +244,16 @@ export const HomeHeader = forwardRef<HTMLElement, { hasResult?: boolean }>(funct
   const { i18n, t } = useTranslation()
   const { theme, setTheme } = useTheme()
   const dispatch = useAppDispatch()
-  const isMobile = useIsMobile()
+  const isCompact = useSyncExternalStore(subscribeCompactHeader, getCompactHeaderSnapshot, () => false)
   const appVersion = formatAppVersion(getAppVersion())
   const { shareState, shareCurrentSite } = useShareCurrentSite({ hasResult })
   const [isApplyingLanguage, setIsApplyingLanguage] = useState(false)
 
   const currentLanguage = resolveSupportedLanguage(i18n.resolvedLanguage || i18n.language || getResolvedLanguage())
+  const builtIns = useMemo<BuiltInLink[]>(() => {
+    const shared = resolveHeader(currentLanguage, { links: { siteId: COST_SITE_ID, overrides: { github: { href: COST_GITHUB_URL } } } })
+    return [...shared.actions.filter((link) => link.id !== "productDocs"), ...(shared.github ? [shared.github] : [])]
+  }, [currentLanguage])
   const productLinks = useMemo<ProductLink[]>(
     () => [
       {
@@ -246,13 +290,14 @@ export const HomeHeader = forwardRef<HTMLElement, { hasResult?: boolean }>(funct
 
   const shareLabel = shareState === "copied" ? t("header.shareCopied") : shareState === "error" ? t("header.shareFailed") : t("header.share")
 
-  if (isMobile) {
+  if (isCompact) {
     return (
       <MobileHomeHeader
         headerRef={ref}
         appVersion={appVersion}
         currentLanguage={currentLanguage}
         productLinks={productLinks}
+        builtIns={builtIns}
         shareLabel={shareLabel}
         shareState={shareState}
         isApplyingLanguage={isApplyingLanguage}
@@ -291,6 +336,9 @@ export const HomeHeader = forwardRef<HTMLElement, { hasResult?: boolean }>(funct
         </nav>
 
         <div className="flex items-center gap-2">
+          {builtIns.map((link) => (
+            <BuiltInButton key={link.id} link={link} />
+          ))}
           <Button type="button" variant={shareState === "error" ? "destructive" : "outline"} className="px-4" onClick={() => void shareCurrentSite()} aria-label={t("header.shareAria")}>
             <Share2 className="size-4" aria-hidden="true" />
             {shareLabel}

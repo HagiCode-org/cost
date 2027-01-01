@@ -69,11 +69,11 @@ function PeopleCrowd({ value }: PeopleCrowdProps) {
   const total = Math.max(1, value)
   const glyphCount = Math.min(MAX_PEOPLE_GLYPHS, Math.ceil(total - 1e-9))
   const overflow = Math.max(0, Math.floor(total) - MAX_PEOPLE_GLYPHS)
-  const previousCountRef = useRef(glyphCount)
-
-  useEffect(() => {
-    previousCountRef.current = glyphCount
-  }, [glyphCount])
+  // The count before the latest change: glyphs at or after it are the newly added ones that animate in.
+  const [growth, setGrowth] = useState({ count: glyphCount, enterFrom: glyphCount })
+  if (growth.count !== glyphCount) {
+    setGrowth({ count: glyphCount, enterFrom: growth.count })
+  }
 
   // The fewer people there are, the larger each one is drawn.
   const glyphWidth = glyphCount <= 3 ? "4.75rem" : glyphCount <= 6 ? "3.5rem" : glyphCount <= 12 ? "2.4rem" : "1.6rem"
@@ -87,7 +87,7 @@ function PeopleCrowd({ value }: PeopleCrowdProps) {
         return (
           <span
             key={index}
-            className={cn("person", index === 0 && "person--you", index >= previousCountRef.current && "person--enter")}
+            className={cn("person", index === 0 && "person--you", index >= growth.enterFrom && "person--enter")}
             style={{ "--fill": `${fill}%`, "--i": Math.min(index, 12) } as React.CSSProperties}
           />
         )
